@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interactive Safe-Zone Map — LIFELINE</title>
+  <meta name="description" content="Interactive low-bandwidth emergency map displaying verified facilities, hazard warnings, road closures, and verified evacuation corridors." />
+  <link rel="stylesheet" href="../assets/css/variables.css" />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <link rel="stylesheet" href="../assets/css/app.css" />
+  <link rel="stylesheet" href="../assets/css/safezones.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <div class="utility-bar" role="region" aria-label="Official helplines and accessibility controls">
+    <div class="container utility-inner">
+      <div class="utility-helplines">
+        <strong>Official Helplines (India):</strong>
+        <span>Emergency: <strong>112</strong></span>
+        <span>Medical: <strong>108</strong></span>
+        <span>Fire: <strong>101</strong></span>
+        <span>Disaster Relief: <strong>1070 / 1077</strong></span>
+      </div>
+      <div class="utility-controls">
+        <button type="button" id="bandwidthToggle" class="bandwidth-toggle" aria-pressed="false">Low-Bandwidth: Off</button>
+        <div class="lang-switcher" role="group" aria-label="Select language">
+          <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="te" aria-pressed="false">తెలుగు</button>
+          <button type="button" class="lang-btn" data-lang="hi" aria-pressed="false">हिन्दी</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="../index.html" class="brand" aria-label="LIFELINE Home">
+        <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <rect width="40" height="40" rx="10" fill="#1D4ED8" />
+          <path d="M20 7L30 11.2V19.6C30 26.2 25.7 31.3 20 33.4C14.3 31.3 10 26.2 10 19.6V11.2L20 7Z" fill="#0B1F3A" stroke="#93C5FD" stroke-width="1.8" />
+          <path d="M13.5 20.5H17L19.2 15.8L21.8 24.4L23.8 20.5H26.5" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">LIFELINE</span>
+          <span class="brand-sub" data-i18n="brandSub">Emergency Management Platform</span>
+        </span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="emergency-intelligence.html">Intelligence</a></li>
+          <li><a href="safe-zones.html">Safe Zones</a></li>
+          <li><a href="interactive-map.html" class="active">Map</a></li>
+          <li><a href="resources.html">Resources</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </nav>
+
+      <div id="navActions" class="nav-actions"></div>
+
+      <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Toggle navigation menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobileDrawer" class="mobile-drawer" role="navigation" aria-label="Mobile navigation">
+      <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="safe-zones.html">Safe-Zone Finder</a></li>
+        <li><a href="interactive-map.html">Interactive Map</a></li>
+        <li><a href="emergency-intelligence.html">Emergency Intelligence</a></li>
+        <li><a href="user-dashboard.html">Dashboard</a></li>
+      </ul>
+      <div id="mobileDrawerActions" class="mobile-drawer-actions"></div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-hero" style="padding:2rem 0;">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="safe-zones.html">Safe-Zone Finder</a>
+          <span aria-hidden="true">/</span>
+          <span>Interactive Map</span>
+        </nav>
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:1rem;">
+          <div>
+            <h1>Interactive Safe-Zone &amp; Hazard Map</h1>
+            <p>Offline-friendly schematic map showing verified facilities, active hazard zones, and verified evacuation corridors. Connects to Google Maps API tiles in Phase 8.</p>
+          </div>
+          <a href="safe-zones.html" class="btn btn-outline-light btn-sm">&larr; Back to Directory View</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:2rem;">
+      <div class="container">
+        <div class="map-workspace">
+          <!-- Interactive Map Panel -->
+          <div class="map-panel">
+            <div class="map-topbar">
+              <span><strong>Demo Corridor:</strong> Visakhapatnam (17.69°–17.75°N, 83.27°–83.35°E) <span class="sample-tag" style="margin-left:0.4rem;">Sample Data</span></span>
+              <div class="map-controls">
+                <button type="button" class="map-ctrl-btn" id="zoomInBtn" title="Zoom in">+</button>
+                <button type="button" class="map-ctrl-btn" id="zoomOutBtn" title="Zoom out">&minus;</button>
+                <button type="button" class="map-ctrl-btn" id="zoomResetBtn">Reset</button>
+              </div>
+            </div>
+
+            <div class="map-layer-bar" role="group" aria-label="Map layer toggles">
+              <label><input type="checkbox" id="lyrVerified" checked /> Verified Facilities</label>
+              <label><input type="checkbox" id="lyrUnverified" checked /> Unverified Reports (?)</label>
+              <label><input type="checkbox" id="lyrHazards" checked /> Hazard / Road Closures</label>
+              <label><input type="checkbox" id="lyrRoutes" checked /> Verified Evacuation Route</label>
+            </div>
+
+            <div class="map-stage" id="mapStage">
+              <svg id="lifelineMapSvg" class="map-svg" viewBox="0 0 800 520" role="img" aria-label="Interactive schematic map of safe zones and hazard advisories">
+                <defs>
+                  <pattern id="gridPat" width="40" height="40" patternUnits="userSpaceOnUse">
+                    <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#D1DFEE" stroke-width="1" />
+                  </pattern>
+                </defs>
+
+                <g id="mapViewport">
+                  <!-- Land Base + Grid -->
+                  <rect x="0" y="0" width="800" height="520" fill="#EDF4FA" />
+                  <rect x="0" y="0" width="800" height="520" fill="url(#gridPat)" />
+
+                  <!-- Stylized Coastline (Bay of Bengal on East / South-East) -->
+                  <path d="M 595 520 C 610 420, 650 320, 710 210 C 745 140, 770 65, 800 0 L 800 520 Z" fill="#C7E0F4" stroke="#7FB2DA" stroke-width="2" />
+                  <text x="698" y="420" fill="#1D4E89" font-size="13" font-weight="700" transform="rotate(-60 698 420)" opacity="0.72">BAY OF BENGAL (DEMO)</text>
+
+                  <!-- Simplified Arterial Road Hints -->
+                  <path d="M 0 310 L 340 245 L 615 160 L 760 80" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" opacity="0.9" />
+                  <path d="M 210 0 L 300 220 L 370 520" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" opacity="0.9" />
+                  <path d="M 80 120 L 350 185 L 680 265" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.85" />
+                  <text x="90" y="280" fill="#64748B" font-size="10" font-weight="700">NH-16 Corridor</text>
+
+                  <!-- Dynamic Layers injected by JS -->
+                  <g id="layerRoutes"></g>
+                  <g id="layerHazards"></g>
+                  <g id="layerUserPin"></g>
+                  <g id="layerPins"></g>
+                </g>
+              </svg>
+            </div>
+
+            <div class="map-legend">
+              <span class="legend-item"><span class="legend-swatch" style="background:#DC2626;border-radius:50%;"></span> Hospital</span>
+              <span class="legend-item"><span class="legend-swatch" style="background:#16A34A;border-radius:50%;"></span> Shelter</span>
+              <span class="legend-item"><span class="legend-swatch" style="background:#2563EB;border-radius:50%;"></span> Relief / Evac</span>
+              <span class="legend-item"><span class="legend-swatch" style="background:#D97706;border-radius:50%;"></span> Fire Station</span>
+              <span class="legend-item"><span class="legend-swatch" style="background:#64748B;border-radius:50%;"></span> Unverified (?)</span>
+              <span class="legend-item"><span class="legend-swatch" style="background:rgba(220,38,38,0.28);border:1.5px dashed #DC2626;"></span> Hazard / Avoid</span>
+              <span class="legend-item"><span class="legend-swatch" style="background:#16A34A;height:4px;"></span> Verified Route</span>
+            </div>
+          </div>
+
+          <!-- Side Inspector Drawer -->
+          <aside class="map-inspector" aria-live="polite">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem;">
+              <h2 class="panel-title">Location Inspector</h2>
+              <span class="sample-tag">Offline Ready</span>
+            </div>
+
+            <div id="inspectorDetail">
+              <p style="font-size:var(--text-sm);color:var(--slate-600);margin:0;">Click any facility pin or dashed hazard area on the map to view verification status, capacity, source, timestamp, and directions.</p>
+            </div>
+
+            <div class="inspector-list" id="quickPinList" aria-label="Jump to facility"></div>
+          </aside>
+        </div>
+
+        <div class="info-alert" style="margin-top:1.5rem;margin-bottom:0;">
+          <div>
+            <strong>Why a built-in schematic map?</strong> During disasters or weak mobile networks, heavy map tiles often fail to load. This SVG map works offline and instantaneously. When connected in Phase 8, setting <code>GOOGLE_MAPS_API_KEY</code> in <code>backend/.env</code> enables optional live satellite/road tiles — while every pin still opens external Google Maps directions right now.
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-disclaimer">
+        <strong>Safety Notice:</strong> Only routes highlighted in solid green carry verified corridor status. Never drive through flooded roads or unverified shortcuts. Call <strong>112</strong> in immediate danger.
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 LIFELINE Project — Phase 4 Interactive Map</span>
+        <span><a href="safe-zones.html">Directory View</a> &middot; <a href="../index.html">Home</a> &middot; <a href="contact.html">Support</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/i18n.js"></script>
+  <script src="../assets/js/auth-store.js"></script>
+  <script src="../assets/js/safezone-data.js"></script>
+  <script src="../assets/js/layout.js"></script>
+  <script>
+    (function () {
+      const auth = window.LIFELINE_AUTH;
+      const sz = window.LIFELINE_SAFEZONES;
+
+      // Bounding box projection (Visakhapatnam demo corridor -> 800x520 SVG)
+      const BOUNDS = { minLat: 17.694, maxLat: 17.752, minLng: 83.274, maxLng: 83.350 };
+      const W = 800;
+      const H = 520;
+
+      function project(lat, lng) {
+        const x = ((lng - BOUNDS.minLng) / (BOUNDS.maxLng - BOUNDS.minLng)) * W;
+        const y = ((BOUNDS.maxLat - lat) / (BOUNDS.maxLat - BOUNDS.minLat)) * H;
+        return { x: Math.round(x), y: Math.round(y) };
+      }
+
+      const userPt = sz.defaultUserPoint;
+      let selectedId = null;
+      let selectedKind = null;
+      let zoom = 1;
+
+      const viewport = document.getElementById("mapViewport");
+      const layerRoutes = document.getElementById("layerRoutes");
+      const layerHazards = document.getElementById("layerHazards");
+      const layerUserPin = document.getElementById("layerUserPin");
+      const layerPins = document.getElementById("layerPins");
+      const inspectorDetail = document.getElementById("inspectorDetail");
+      const quickPinList = document.getElementById("quickPinList");
+
+      function applyZoom() {
+        const cx = W / 2;
+        const cy = H / 2;
+        viewport.setAttribute(
+          "transform",
+          `translate(${cx} ${cy}) scale(${zoom}) translate(${-cx} ${-cy})`
+        );
+      }
+
+      function renderMapLayers() {
+        const showVerified = document.getElementById("lyrVerified").checked;
+        const showUnverified = document.getElementById("lyrUnverified").checked;
+        const showHazards = document.getElementById("lyrHazards").checked;
+        const showRoutes = document.getElementById("lyrRoutes").checked;
+
+        // Verified Evacuation Routes
+        layerRoutes.innerHTML = showRoutes
+          ? sz.verifiedRoutes
+              .map((rt) => {
+                const pts = rt.points
+                  .map((p) => {
+                    const xy = project(p.lat, p.lng);
+                    return xy.x + "," + xy.y;
+                  })
+                  .join(" ");
+                return `
+                  <polyline points="${pts}" fill="none" stroke="#16A34A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity="0.88" />
+                  <polyline points="${pts}" fill="none" stroke="#DCFCE7" stroke-width="1.5" stroke-dasharray="6 6" />
+                `;
+              })
+              .join("")
+          : "";
+
+        // Hazard / Road-Closure Zones
+        layerHazards.innerHTML = showHazards
+          ? sz.hazards
+              .map((h) => {
+                const xy = project(h.lat, h.lng);
+                const r = Math.max(24, Math.round(h.radiusMeters / 11));
+                const isSel = selectedKind === "hazard" && selectedId === h.id;
+                const fill = h.severity === "high" ? "rgba(220,38,38,0.20)" : "rgba(217,119,6,0.20)";
+                const stroke = h.severity === "high" ? "#DC2626" : "#D97706";
+                return `
+                  <g class="map-hazard-zone" data-hazard-id="${auth.escapeHtml(h.id)}">
+                    <circle cx="${xy.x}" cy="${xy.y}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${isSel ? 3.5 : 2}" stroke-dasharray="6 4" />
+                    <text x="${xy.x}" y="${xy.y + 4}" text-anchor="middle" fill="${stroke}" font-size="11" font-weight="800">!</text>
+                  </g>
+                `;
+              })
+              .join("")
+          : "";
+
+        // User Reference Pin
+        const up = project(userPt.lat, userPt.lng);
+        layerUserPin.innerHTML = `
+          <g>
+            <circle cx="${up.x}" cy="${up.y}" r="14" fill="rgba(37,99,235,0.22)" />
+            <circle cx="${up.x}" cy="${up.y}" r="7" fill="#1D4ED8" stroke="#FFFFFF" stroke-width="2.5" />
+            <text x="${up.x}" y="${up.y - 14}" text-anchor="middle" fill="#0B1F3A" font-size="10" font-weight="800">YOU (DEMO)</text>
+          </g>
+        `;
+
+        // Facility Pins
+        layerPins.innerHTML = sz.facilities
+          .filter((f) => (f.verificationStatus === "verified" ? showVerified : showUnverified))
+          .map((f) => {
+            const xy = project(f.lat, f.lng);
+            const isSel = selectedKind === "facility" && selectedId === f.id;
+            return `
+              <g class="map-pin ${isSel ? "selected" : ""}" data-facility-id="${auth.escapeHtml(f.id)}" tabindex="0" role="button" aria-label="${auth.escapeHtml(f.name)}">
+                <circle class="pin-ring" cx="${xy.x}" cy="${xy.y}" r="15" fill="${auth.escapeHtml(f.color)}" stroke="#FFFFFF" stroke-width="2.5" />
+                <text x="${xy.x}" y="${xy.y + 4}" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="800">${auth.escapeHtml(f.shortCode)}</text>
+              </g>
+            `;
+          })
+          .join("");
+      }
+
+      function showFacilityDetail(id) {
+        const f = sz.facilities.find((x) => x.id === id);
+        if (!f) return;
+        selectedKind = "facility";
+        selectedId = f.id;
+        const dist = sz.getDistanceKm(userPt.lat, userPt.lng, f.lat, f.lng).toFixed(1);
+        const isVerified = f.verificationStatus === "verified";
+        const gmapsUrl = `https://www.google.com/maps/search/?api=1&query=${f.lat},${f.lng}`;
+
+        inspectorDetail.innerHTML = `
+          <div style="display:flex;flex-wrap:wrap;gap:0.35rem;margin-bottom:0.5rem;">
+            <span class="badge ${isVerified ? "badge-green" : "badge-orange"}">${isVerified ? "Verified Source" : "Unverified"}</span>
+            <span class="badge badge-slate">${auth.escapeHtml(f.typeLabel)}</span>
+          </div>
+          <h3 style="margin:0 0 0.25rem;font-size:var(--text-base);color:var(--navy-900);">${auth.escapeHtml(f.name)}</h3>
+          <p style="margin:0 0 0.65rem;font-size:var(--text-xs);color:var(--slate-600);">${auth.escapeHtml(f.address)}</p>
+
+          ${!isVerified ? '<div class="unverified-warning">CAUTION: Do NOT treat this unverified location as a safe zone.</div>' : ""}
+
+          <div style="display:grid;gap:0.35rem;font-size:var(--text-xs);color:var(--slate-700);margin-bottom:0.75rem;">
+            <span><strong>Distance (est.):</strong> ${dist} km from demo point</span>
+            <span><strong>Contact:</strong> ${auth.escapeHtml(f.contact)}</span>
+            ${f.capacityTotal && f.capacityAvailable !== null ? `<span><strong>Capacity:</strong> ${f.capacityAvailable} of ${f.capacityTotal} available</span>` : ""}
+            <span><strong>Amenities:</strong> Water (${f.hasWater ? "Yes" : "No"}) · Food (${f.hasFood ? "Yes" : "No"}) · Medical (${f.hasMedical ? "Yes" : "No"}) · Accessible (${f.accessible ? "Yes" : "No"})</span>
+          </div>
+
+          ${
+            f.verifiedRouteLabel
+              ? `<div class="success-alert" style="padding:0.5rem 0.65rem;font-size:var(--text-xs);margin-bottom:0.75rem;">${auth.escapeHtml(f.verifiedRouteLabel)}</div>`
+              : `<div style="font-size:0.72rem;color:var(--slate-500);margin-bottom:0.75rem;">No officially verified evacuation corridor assigned yet.</div>`
+          }
+
+          <div class="zone-meta-text" style="margin-bottom:0.85rem;">
+            <span><strong>Source:</strong> ${auth.escapeHtml(f.source)}</span>
+            <span><strong>Updated:</strong> ${auth.escapeHtml(f.lastUpdated)}</span>
+          </div>
+
+          ${
+            isVerified
+              ? `<a href="${gmapsUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" style="width:100%;">Open Location in Google Maps &nearr;</a>`
+              : `<span class="badge badge-orange" style="width:100%;justify-content:center;">External directions disabled until verified</span>`
+          }
+        `;
+        renderQuickList();
+        renderMapLayers();
+      }
+
+      function showHazardDetail(id) {
+        const h = sz.hazards.find((x) => x.id === id);
+        if (!h) return;
+        selectedKind = "hazard";
+        selectedId = h.id;
+        inspectorDetail.innerHTML = `
+          <div style="display:flex;gap:0.35rem;margin-bottom:0.5rem;">
+            <span class="badge ${auth.escapeHtml(h.badgeClass)}">${auth.escapeHtml(h.typeLabel)}</span>
+            <span class="sample-tag">Sample Data</span>
+          </div>
+          <h3 style="margin:0 0 0.3rem;font-size:var(--text-base);color:var(--navy-900);">${auth.escapeHtml(h.title)}</h3>
+          <p style="margin:0 0 0.5rem;font-size:var(--text-xs);color:var(--slate-700);"><strong>Area:</strong> ${auth.escapeHtml(h.area)}</p>
+          <div class="error-alert" style="padding:0.55rem 0.7rem;font-size:var(--text-xs);margin-bottom:0.75rem;">${auth.escapeHtml(h.avoidAdvice)}</div>
+          <div class="zone-meta-text">
+            <span><strong>Source:</strong> ${auth.escapeHtml(h.source)}</span>
+            <span><strong>Updated:</strong> ${auth.escapeHtml(h.lastUpdated)}</span>
+          </div>
+        `;
+        renderQuickList();
+        renderMapLayers();
+      }
+
+      function renderQuickList() {
+        quickPinList.innerHTML = sz.facilities
+          .map((f) => {
+            const dist = sz.getDistanceKm(userPt.lat, userPt.lng, f.lat, f.lng).toFixed(1);
+            const active = selectedKind === "facility" && selectedId === f.id;
+            return `
+              <button type="button" class="inspector-list-btn ${active ? "active" : ""}" data-jump-facility="${auth.escapeHtml(f.id)}">
+                <span style="display:inline-flex;align-items:center;gap:0.45rem;">
+                  <span class="pin-dot" style="background:${auth.escapeHtml(f.color)};width:18px;height:18px;font-size:0.65rem;">${auth.escapeHtml(f.shortCode)}</span>
+                  <strong>${auth.escapeHtml(f.typeLabel)}</strong>
+                </span>
+                <span style="color:var(--slate-500);">${dist} km</span>
+              </button>
+            `;
+          })
+          .join("");
+      }
+
+      // Event listeners
+      document.getElementById("lifelineMapSvg").addEventListener("click", (e) => {
+        const fac = e.target.closest("[data-facility-id]");
+        if (fac) return showFacilityDetail(fac.getAttribute("data-facility-id"));
+        const haz = e.target.closest("[data-hazard-id]");
+        if (haz) return showHazardDetail(haz.getAttribute("data-hazard-id"));
+      });
+
+      quickPinList.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-jump-facility]");
+        if (btn) showFacilityDetail(btn.getAttribute("data-jump-facility"));
+      });
+
+      ["lyrVerified", "lyrUnverified", "lyrHazards", "lyrRoutes"].forEach((id) => {
+        document.getElementById(id).addEventListener("change", renderMapLayers);
+      });
+
+      document.getElementById("zoomInBtn").addEventListener("click", () => {
+        zoom = Math.min(2.2, +(zoom + 0.25).toFixed(2));
+        applyZoom();
+      });
+      document.getElementById("zoomOutBtn").addEventListener("click", () => {
+        zoom = Math.max(0.9, +(zoom - 0.25).toFixed(2));
+        applyZoom();
+      });
+      document.getElementById("zoomResetBtn").addEventListener("click", () => {
+        zoom = 1;
+        applyZoom();
+      });
+
+      // Check query params ?focus= or ?hazard=
+      const params = new URLSearchParams(window.location.search);
+      const focusId = params.get("focus");
+      const hazardId = params.get("hazard");
+
+      renderQuickList();
+      renderMapLayers();
+
+      if (focusId && sz.facilities.some((f) => f.id === focusId)) {
+        showFacilityDetail(focusId);
+      } else if (hazardId && sz.hazards.some((h) => h.id === hazardId)) {
+        showHazardDetail(hazardId);
+      } else {
+        showFacilityDetail("sz-evac-1");
+      }
+    })();
+  </script>
+</body>
+</html>

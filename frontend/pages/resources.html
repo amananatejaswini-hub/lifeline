@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Emergency Resource Management — LIFELINE</title>
+  <meta name="description" content="Browse food, water, blood, medical supplies, shelter, clothing, and rescue equipment availability, update provider inventory, and match urgent requests." />
+  <link rel="stylesheet" href="../assets/css/variables.css" />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <link rel="stylesheet" href="../assets/css/app.css" />
+  <link rel="stylesheet" href="../assets/css/intelligence.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <div class="utility-bar" role="region" aria-label="Official helplines and accessibility controls">
+    <div class="container utility-inner">
+      <div class="utility-helplines">
+        <strong>Official Helplines (India):</strong>
+        <span>Emergency: <strong>112</strong></span>
+        <span>Medical: <strong>108</strong></span>
+        <span>Fire: <strong>101</strong></span>
+        <span>Disaster Relief: <strong>1070 / 1077</strong></span>
+      </div>
+      <div class="utility-controls">
+        <button type="button" id="bandwidthToggle" class="bandwidth-toggle" aria-pressed="false">Low-Bandwidth: Off</button>
+        <div class="lang-switcher" role="group" aria-label="Select language">
+          <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="te" aria-pressed="false">తెలుగు</button>
+          <button type="button" class="lang-btn" data-lang="hi" aria-pressed="false">हिन्दी</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="../index.html" class="brand" aria-label="LIFELINE Home">
+        <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <rect width="40" height="40" rx="10" fill="#1D4ED8" />
+          <path d="M20 7L30 11.2V19.6C30 26.2 25.7 31.3 20 33.4C14.3 31.3 10 26.2 10 19.6V11.2L20 7Z" fill="#0B1F3A" stroke="#93C5FD" stroke-width="1.8" />
+          <path d="M13.5 20.5H17L19.2 15.8L21.8 24.4L23.8 20.5H26.5" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">LIFELINE</span>
+          <span class="brand-sub" data-i18n="brandSub">Emergency Management Platform</span>
+        </span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="emergency-intelligence.html">Intelligence</a></li>
+          <li><a href="safe-zones.html">Safe Zones</a></li>
+          <li><a href="resources.html" class="active">Resources</a></li>
+          <li><a href="resource-request.html">Request Aid</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </nav>
+
+      <div id="navActions" class="nav-actions"></div>
+
+      <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Toggle navigation menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobileDrawer" class="mobile-drawer" role="navigation" aria-label="Mobile navigation">
+      <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="resources.html">Resource Directory</a></li>
+        <li><a href="resource-request.html">Request Resources</a></li>
+        <li><a href="safe-zones.html">Safe Zones</a></li>
+        <li><a href="user-dashboard.html">Dashboard</a></li>
+      </ul>
+      <div id="mobileDrawerActions" class="mobile-drawer-actions"></div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <span>Resource Management</span>
+        </nav>
+        <span class="badge badge-orange" style="margin-bottom:0.6rem;">Module 3 · Inventory &amp; Priority Matching</span>
+        <h1>Emergency Resource Management</h1>
+        <p>Check live-style availability across all 7 essential supply categories, publish updates as a provider, and match urgent requests to the nearest available centre.</p>
+        <div class="details-actions">
+          <a href="resource-request.html" class="btn btn-primary btn-sm">+ Submit Resource Request</a>
+          <button type="button" class="btn btn-outline-light btn-sm" id="jumpProviderBtn">Manage Provider Stock</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <!-- Quick Summary KPIs -->
+        <div class="kpi-grid" style="margin-bottom:1.5rem;">
+          <div class="kpi-card">
+            <div class="kpi-label">Available Centres</div>
+            <div class="kpi-value" style="color:var(--green-700);" id="kpiAvail">0</div>
+            <div class="kpi-note">Ready for distribution</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Limited Stock</div>
+            <div class="kpi-value" style="color:var(--orange-700);" id="kpiLimited">0</div>
+            <div class="kpi-note">Restocking advised</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Unavailable</div>
+            <div class="kpi-value" style="color:var(--red-700);" id="kpiUnavail">0</div>
+            <div class="kpi-note">Temporarily out of stock</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Pending Requests</div>
+            <div class="kpi-value" id="kpiPending">0</div>
+            <div class="kpi-note">Awaiting provider match</div>
+          </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs-bar" role="tablist" aria-label="Resource management views">
+          <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-res-tab="directory">Resource Directory</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-res-tab="matching">Requests &amp; Smart Matching</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-res-tab="provider">Provider Portal (Orgs)</button>
+        </div>
+
+        <!-- TAB 1: Directory -->
+        <div data-res-panel="directory">
+          <div class="intel-toolbar">
+            <div class="intel-search-wrap">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+              <input type="search" id="resSearch" class="intel-search" placeholder="Search food, water, blood, shelter, rescue..." aria-label="Search resources" />
+            </div>
+
+            <div class="intel-filters">
+              <select id="resCatFilter" class="intel-select" aria-label="Filter by resource category"></select>
+              <select id="resStatusFilter" class="intel-select" aria-label="Filter by availability">
+                <option value="all">All Statuses</option>
+                <option value="available">Available Only</option>
+                <option value="limited">Limited Stock</option>
+                <option value="unavailable">Unavailable</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="resGrid" class="cards-grid-3" aria-live="polite"></div>
+        </div>
+
+        <!-- TAB 2: Priority Matching & Requests Queue -->
+        <div data-res-panel="matching" hidden>
+          <div class="info-alert">
+            <div>
+              <strong>Priority Matching Engine:</strong> Urgent requests (<strong>Critical</strong> &rarr; <strong>High</strong> &rarr; <strong>Medium</strong> &rarr; <strong>Low</strong>) are sorted to the top. Click <strong>Auto-Match Best Provider</strong> to rank nearby <em>Available</em> and <em>Limited</em> sources with stock fit and distance scoring. Exact citizen addresses remain masked from public users.
+            </div>
+          </div>
+
+          <div id="matchFeedback" hidden></div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Active Resource Requests Queue</h2>
+                <p class="panel-subtitle">Synchronized with the Resource Request Form in this browser.</p>
+              </div>
+              <a href="resource-request.html" class="btn btn-primary btn-sm">+ New Request</a>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>ID / Urgency</th>
+                    <th>Category &amp; Need</th>
+                    <th>General Area</th>
+                    <th>Status / Matched Provider</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="requestsQueueBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: Provider Inventory Portal -->
+        <div data-res-panel="provider" hidden>
+          <div id="providerRoleNote" class="demo-alert"></div>
+
+          <div class="split-2" style="align-items:start;">
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title">Publish New Resource</h2>
+                  <p class="panel-subtitle">Adds a supply point immediately to the Directory &amp; Matcher.</p>
+                </div>
+              </div>
+              <form id="addResourceForm" novalidate>
+                <div class="form-grid">
+                  <div class="form-group span-2">
+                    <label class="form-label" for="newResName">Centre / Resource Name <span class="req">*</span></label>
+                    <input class="form-control" type="text" id="newResName" placeholder="e.g., Ward 7 Drinking Water Tanker" required />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="newResCat">Category <span class="req">*</span></label>
+                    <select class="form-control" id="newResCat"></select>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="newResArea">Service Area <span class="req">*</span></label>
+                    <input class="form-control" type="text" id="newResArea" placeholder="e.g., MVP Colony" required />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="newResQty">Quantity <span class="req">*</span></label>
+                    <input class="form-control" type="number" id="newResQty" min="0" value="100" required />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="newResUnit">Unit <span class="req">*</span></label>
+                    <input class="form-control" type="text" id="newResUnit" placeholder="litres / kits / beds" required />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="newResStatus">Availability Status</label>
+                    <select class="form-control" id="newResStatus">
+                      <option value="available">Available</option>
+                      <option value="limited">Limited</option>
+                      <option value="unavailable">Unavailable</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="newResContact">Contact Number</label>
+                    <input class="form-control" type="text" id="newResContact" placeholder="e.g., 0891-XXXXXXX" />
+                  </div>
+                </div>
+                <div class="form-actions">
+                  <span></span>
+                  <button type="submit" class="btn btn-primary">Publish Resource</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title">Update Existing Stock</h2>
+                  <p class="panel-subtitle">Adjust quantity and status as distribution occurs.</p>
+                </div>
+              </div>
+              <div id="providerStockList" style="display:grid;gap:0.75rem;max-height:480px;overflow-y:auto;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-disclaimer">
+        <strong>Note:</strong> In Phase 8, provider publish/update actions are strictly restricted server-side to Admin-verified <code>organisation</code> and <code>admin</code> accounts.
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 LIFELINE Project — Phase 5</span>
+        <span><a href="resource-request.html">Request Form</a> &middot; <a href="../index.html">Home</a> &middot; <a href="contact.html">Support</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/i18n.js"></script>
+  <script src="../assets/js/auth-store.js"></script>
+  <script src="../assets/js/resource-store.js"></script>
+  <script src="../assets/js/layout.js"></script>
+  <script>
+    (function () {
+      const auth = window.LIFELINE_AUTH;
+      const rs = window.LIFELINE_RESOURCES;
+
+      // Populate category dropdowns
+      const catOptions = rs.CATEGORIES.map((c) => `<option value="${auth.escapeHtml(c.key)}">${auth.escapeHtml(c.label)}</option>`).join("");
+      document.getElementById("resCatFilter").innerHTML = '<option value="all">All 7 Categories</option>' + catOptions;
+      document.getElementById("newResCat").innerHTML = catOptions;
+
+      // Role awareness note for Provider Portal
+      const user = auth.getCurrentUser();
+      const noteEl = document.getElementById("providerRoleNote");
+      if (user && user.role === "organisation") {
+        noteEl.className = "success-alert";
+        noteEl.innerHTML = `<div><strong>Signed in as Organisation:</strong> ${auth.escapeHtml(user.organisationName || user.fullName)}. You can publish resources and update stock levels below.</div>`;
+      } else {
+        noteEl.className = "demo-alert";
+        noteEl.innerHTML = `<div><strong>Demo Preview Mode:</strong> In production (Phase 8–9), only verified <strong>Organisation / Admin</strong> accounts can modify inventory. <a href="login.html" style="color:var(--orange-700);font-weight:700;text-decoration:underline;">Log in as Organisation</a> (<code>org@lifeline.demo</code>) to preview the full role.</div>`;
+      }
+
+      function switchTab(name) {
+        document.querySelectorAll("[data-res-tab]").forEach((btn) => {
+          const active = btn.getAttribute("data-res-tab") === name;
+          btn.classList.toggle("active", active);
+          btn.setAttribute("aria-selected", String(active));
+        });
+        document.querySelectorAll("[data-res-panel]").forEach((panel) => {
+          panel.hidden = panel.getAttribute("data-res-panel") !== name;
+        });
+      }
+
+      document.querySelectorAll("[data-res-tab]").forEach((btn) => {
+        btn.addEventListener("click", () => switchTab(btn.getAttribute("data-res-tab")));
+      });
+      document.getElementById("jumpProviderBtn").addEventListener("click", () => switchTab("provider"));
+
+      function refreshKPIs() {
+        const list = rs.getResources();
+        const reqs = rs.getRequests();
+        document.getElementById("kpiAvail").textContent = String(list.filter((r) => r.status === "available").length);
+        document.getElementById("kpiLimited").textContent = String(list.filter((r) => r.status === "limited").length);
+        document.getElementById("kpiUnavail").textContent = String(list.filter((r) => r.status === "unavailable").length);
+        document.getElementById("kpiPending").textContent = String(reqs.filter((r) => r.status === "submitted").length);
+      }
+
+      function renderDirectory() {
+        const q = document.getElementById("resSearch").value.trim().toLowerCase();
+        const cat = document.getElementById("resCatFilter").value;
+        const st = document.getElementById("resStatusFilter").value;
+
+        let list = rs.getResources().filter((r) => {
+          if (cat !== "all" && r.category !== cat) return false;
+          if (st !== "all" && r.status !== st) return false;
+          if (q) {
+            const hay = [r.name, r.provider, r.area, rs.getCategoryLabel(r.category)].join(" ").toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        const grid = document.getElementById("resGrid");
+        if (!list.length) {
+          grid.innerHTML = '<div class="empty-state"><strong>No resources match your search or filter.</strong></div>';
+          return;
+        }
+
+        grid.innerHTML = list
+          .map((r) => {
+            const meta = rs.STATUS_META[r.status] || rs.STATUS_META.available;
+            return `
+              <article class="info-card info-card-accent-${meta.accent}">
+                <div class="info-card-header">
+                  <span class="badge ${meta.badgeClass}"><span class="badge-dot"></span>${meta.label}</span>
+                  ${r.isSampleData ? '<span class="sample-tag">Sample Data</span>' : '<span class="badge badge-blue">Added Locally</span>'}
+                </div>
+                <div style="font-size:0.72rem;font-weight:700;color:var(--blue-700);text-transform:uppercase;letter-spacing:0.04em;margin-bottom:0.2rem;">
+                  ${auth.escapeHtml(rs.getCategoryLabel(r.category))}
+                </div>
+                <h3>${auth.escapeHtml(r.name)}</h3>
+                <p style="margin-bottom:0.75rem;">
+                  <strong>Stock:</strong> ${auth.escapeHtml(r.quantity)} ${auth.escapeHtml(r.unit)}<br />
+                  <strong>Area:</strong> ${auth.escapeHtml(r.area)} (${r.distanceKm.toFixed(1)} km est.)<br />
+                  <strong>Contact:</strong> ${auth.escapeHtml(r.contact)}
+                </p>
+                <div class="meta-lines">
+                  <span><strong>Provider:</strong> ${auth.escapeHtml(r.provider)}</span>
+                  <span><strong>Updated:</strong> ${auth.escapeHtml(r.lastUpdated)}</span>
+                </div>
+                <div class="info-card-action">
+                  <a href="resource-request.html?category=${encodeURIComponent(r.category)}" class="btn btn-outline btn-sm">Request This Category</a>
+                </div>
+              </article>
+            `;
+          })
+          .join("");
+      }
+
+      function renderQueue() {
+        const tbody = document.getElementById("requestsQueueBody");
+        const reqs = rs.getRequests();
+        tbody.innerHTML = reqs
+          .map((req) => {
+            const um = rs.URGENCY_META[req.urgency] || rs.URGENCY_META.medium;
+            const statusClass = req.status === "fulfilled" ? "badge-green" : req.status === "matched" ? "badge-blue" : "badge-orange";
+            return `
+              <tr>
+                <td>
+                  <code>${auth.escapeHtml(req.id)}</code><br />
+                  <span class="badge ${um.badgeClass}" style="margin-top:0.25rem;">${um.label}</span>
+                </td>
+                <td>
+                  <strong>${auth.escapeHtml(rs.getCategoryLabel(req.category))}</strong><br />
+                  <span style="font-size:var(--text-xs);color:var(--slate-600);">${req.quantity} ${auth.escapeHtml(req.unit)}</span>
+                </td>
+                <td>
+                  ${auth.escapeHtml(req.generalArea)}<br />
+                  <span style="font-size:0.7rem;color:var(--slate-500);">Exact address masked</span>
+                </td>
+                <td>
+                  <span class="badge ${statusClass}">${auth.escapeHtml(req.status)}</span>
+                  ${req.matchedResourceName ? `<div style="font-size:0.72rem;color:var(--slate-600);margin-top:0.25rem;">&rarr; ${auth.escapeHtml(req.matchedResourceName)}</div>` : ""}
+                </td>
+                <td>
+                  ${
+                    req.status === "submitted"
+                      ? `<button type="button" class="btn btn-primary btn-sm" data-auto-match="${auth.escapeHtml(req.id)}">Auto-Match</button>`
+                      : req.status === "matched"
+                      ? `<button type="button" class="btn btn-outline btn-sm" data-fulfill="${auth.escapeHtml(req.id)}">Mark Fulfilled</button>`
+                      : '<span style="font-size:0.75rem;color:var(--green-700);font-weight:700;">Done</span>'
+                  }
+                </td>
+              </tr>
+            `;
+          })
+          .join("");
+      }
+
+      function renderProviderList() {
+        const box = document.getElementById("providerStockList");
+        box.innerHTML = rs.getResources()
+          .map(
+            (r) => `
+          <div style="border:1px solid var(--slate-200);border-radius:var(--radius-md);padding:0.75rem;background:var(--slate-50);">
+            <div style="display:flex;justify-content:space-between;gap:0.5rem;align-items:center;margin-bottom:0.4rem;">
+              <strong style="font-size:var(--text-sm);color:var(--navy-900);">${auth.escapeHtml(r.name)}</strong>
+              <span class="badge ${(rs.STATUS_META[r.status] || rs.STATUS_META.available).badgeClass}">${auth.escapeHtml((rs.STATUS_META[r.status] || {}).label || r.status)}</span>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;">
+              <input type="number" min="0" value="${r.quantity}" data-qty-id="${auth.escapeHtml(r.id)}" class="form-control" style="width:95px;padding:0.35rem 0.5rem;font-size:0.8rem;" aria-label="Quantity for ${auth.escapeHtml(r.name)}" />
+              <select data-st-id="${auth.escapeHtml(r.id)}" class="intel-select" aria-label="Status for ${auth.escapeHtml(r.name)}">
+                <option value="available" ${r.status === "available" ? "selected" : ""}>Available</option>
+                <option value="limited" ${r.status === "limited" ? "selected" : ""}>Limited</option>
+                <option value="unavailable" ${r.status === "unavailable" ? "selected" : ""}>Unavailable</option>
+              </select>
+              <button type="button" class="btn btn-primary btn-sm" data-save-stock="${auth.escapeHtml(r.id)}">Update</button>
+            </div>
+          </div>`
+          )
+          .join("");
+      }
+
+      // Bindings
+      document.getElementById("resSearch").addEventListener("input", renderDirectory);
+      document.getElementById("resCatFilter").addEventListener("change", renderDirectory);
+      document.getElementById("resStatusFilter").addEventListener("change", renderDirectory);
+
+      document.getElementById("requestsQueueBody").addEventListener("click", (e) => {
+        const matchBtn = e.target.closest("[data-auto-match]");
+        const feedback = document.getElementById("matchFeedback");
+        if (matchBtn) {
+          const id = matchBtn.getAttribute("data-auto-match");
+          const req = rs.getRequests().find((r) => r.id === id);
+          if (!req) return;
+          const candidates = rs.findBestMatches(req.category, req.quantity);
+          if (!candidates.length) {
+            feedback.hidden = false;
+            feedback.className = "error-alert";
+            feedback.textContent = "No available or limited providers currently stocked for " + rs.getCategoryLabel(req.category) + ".";
+            return;
+          }
+          const best = candidates[0];
+          rs.matchRequestToResource(req.id, best.id);
+          feedback.hidden = false;
+          feedback.className = "success-alert";
+          feedback.innerHTML = `<div><strong>Matched ${auth.escapeHtml(req.id)}!</strong> Best provider: <strong>${auth.escapeHtml(best.name)}</strong> (Score ${best.matchScore}/100 · ${best.distanceKm.toFixed(1)} km · ${best.quantity} ${auth.escapeHtml(best.unit)}).</div>`;
+          refreshKPIs();
+          renderQueue();
+          auth.showToast("Matched " + req.id + " to " + best.name, "success");
+          return;
+        }
+        const fulBtn = e.target.closest("[data-fulfill]");
+        if (fulBtn) {
+          rs.updateRequestStatus(fulBtn.getAttribute("data-fulfill"), "fulfilled");
+          refreshKPIs();
+          renderQueue();
+          auth.showToast("Request marked fulfilled.", "success");
+        }
+      });
+
+      document.getElementById("providerStockList").addEventListener("click", (e) => {
+        const saveBtn = e.target.closest("[data-save-stock]");
+        if (!saveBtn) return;
+        const id = saveBtn.getAttribute("data-save-stock");
+        const qty = document.querySelector(`[data-qty-id="${id}"]`).value;
+        const st = document.querySelector(`[data-st-id="${id}"]`).value;
+        rs.updateResourceStock(id, qty, st);
+        refreshKPIs();
+        renderDirectory();
+        renderProviderList();
+        auth.showToast("Inventory updated successfully.", "success");
+      });
+
+      document.getElementById("addResourceForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("newResName").value.trim();
+        const area = document.getElementById("newResArea").value.trim();
+        const unit = document.getElementById("newResUnit").value.trim();
+        if (name.length < 3 || !area || !unit) {
+          auth.showToast("Please fill in Name, Service Area, and Unit.", "warning");
+          return;
+        }
+        rs.addResource({
+          name,
+          category: document.getElementById("newResCat").value,
+          area,
+          quantity: document.getElementById("newResQty").value,
+          unit,
+          status: document.getElementById("newResStatus").value,
+          contact: document.getElementById("newResContact").value.trim(),
+          provider: (user && (user.organisationName || user.fullName)) || "Partner Provider (Demo)"
+        });
+        e.target.reset();
+        refreshKPIs();
+        renderDirectory();
+        renderProviderList();
+        auth.showToast("New resource published to directory!", "success");
+      });
+
+      // Open specific tab via ?tab=
+      const tabParam = new URLSearchParams(window.location.search).get("tab");
+      if (tabParam === "matching" || tabParam === "provider") switchTab(tabParam);
+
+      refreshKPIs();
+      renderDirectory();
+      renderQueue();
+      renderProviderList();
+    })();
+  </script>
+</body>
+</html>

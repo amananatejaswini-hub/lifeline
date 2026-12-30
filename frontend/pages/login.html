@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Log In — LIFELINE</title>
+  <meta name="description" content="Log in to your LIFELINE dashboard to manage emergency readiness, resource requests, volunteering, or recovery tracking." />
+  <link rel="stylesheet" href="../assets/css/variables.css" />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <link rel="stylesheet" href="../assets/css/app.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <div class="utility-bar" role="region" aria-label="Official helplines and accessibility controls">
+    <div class="container utility-inner">
+      <div class="utility-helplines">
+        <strong>Official Helplines (India):</strong>
+        <span>Emergency: <strong>112</strong></span>
+        <span>Medical: <strong>108</strong></span>
+        <span>Fire: <strong>101</strong></span>
+        <span>Disaster Relief: <strong>1070 / 1077</strong></span>
+      </div>
+      <div class="utility-controls">
+        <button type="button" id="bandwidthToggle" class="bandwidth-toggle" aria-pressed="false">Low-Bandwidth: Off</button>
+        <div class="lang-switcher" role="group" aria-label="Select language">
+          <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="te" aria-pressed="false">తెలుగు</button>
+          <button type="button" class="lang-btn" data-lang="hi" aria-pressed="false">हिन्दी</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="../index.html" class="brand" aria-label="LIFELINE Home">
+        <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <rect width="40" height="40" rx="10" fill="#1D4ED8" />
+          <path d="M20 7L30 11.2V19.6C30 26.2 25.7 31.3 20 33.4C14.3 31.3 10 26.2 10 19.6V11.2L20 7Z" fill="#0B1F3A" stroke="#93C5FD" stroke-width="1.8" />
+          <path d="M13.5 20.5H17L19.2 15.8L21.8 24.4L23.8 20.5H26.5" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">LIFELINE</span>
+          <span class="brand-sub" data-i18n="brandSub">Emergency Management Platform</span>
+        </span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="emergency-intelligence.html">Intelligence</a></li>
+          <li><a href="../index.html#resources">Resources</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div id="navActions" class="nav-actions"></div>
+
+      <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Toggle navigation menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobileDrawer" class="mobile-drawer" role="navigation" aria-label="Mobile navigation">
+      <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="about.html">About LIFELINE</a></li>
+        <li><a href="contact.html">Contact &amp; Support</a></li>
+      </ul>
+      <div id="mobileDrawerActions" class="mobile-drawer-actions"></div>
+    </div>
+  </header>
+
+  <main id="main-content" class="auth-section">
+    <div class="container auth-grid">
+      <aside class="auth-side">
+        <span class="badge badge-green">Role-Based Access Preview</span>
+        <h2>Welcome Back to LIFELINE</h2>
+        <p>Sign in to access your personalised dashboard, check saved preferences, track requests, and review alerts.</p>
+
+        <div class="demo-accounts-box">
+          <h3>Quick Demo Accounts (Password: <code>Demo@1234</code>)</h3>
+          <p style="margin:0 0 0.5rem;font-size:var(--text-xs);color:#CBD5E1;">
+            Click any role below to auto-fill its demo credentials:
+          </p>
+          <button type="button" class="demo-account-btn" data-fill-email="user@lifeline.demo">
+            <span><strong>General User</strong> · user@lifeline.demo</span>
+            <span>Use &rarr;</span>
+          </button>
+          <button type="button" class="demo-account-btn" data-fill-email="volunteer@lifeline.demo">
+            <span><strong>Volunteer</strong> · volunteer@lifeline.demo</span>
+            <span>Use &rarr;</span>
+          </button>
+          <button type="button" class="demo-account-btn" data-fill-email="org@lifeline.demo">
+            <span><strong>Organisation</strong> · org@lifeline.demo</span>
+            <span>Use &rarr;</span>
+          </button>
+          <button type="button" class="demo-account-btn" data-fill-email="admin@lifeline.demo">
+            <span><strong>Administrator</strong> · admin@lifeline.demo</span>
+            <span>Use &rarr;</span>
+          </button>
+        </div>
+
+        <p style="margin:1.25rem 0 0;font-size:var(--text-xs);color:#94A3B8;">
+          Emergency right now? You do <strong>not</strong> need to log in to call <strong>112</strong> or read preparedness guides on the Home page.
+        </p>
+      </aside>
+
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h1 class="panel-title" style="font-size:var(--text-2xl);">Log In</h1>
+            <p class="panel-subtitle">Enter your email and password to continue.</p>
+          </div>
+          <span class="sample-tag">Phase 2 Demo</span>
+        </div>
+
+        <div id="loginAlert" hidden></div>
+
+        <form id="loginForm" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="loginEmail">Email Address <span class="req">*</span></label>
+            <input class="form-control" type="email" id="loginEmail" placeholder="you@example.com" autocomplete="email" required />
+            <span class="field-error" data-error-for="loginEmail"></span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="loginPassword">Password <span class="req">*</span></label>
+            <div class="password-wrap">
+              <input class="form-control" type="password" id="loginPassword" placeholder="Enter your password" autocomplete="current-password" required />
+              <button type="button" class="toggle-pw-btn" id="toggleLoginPw">Show</button>
+            </div>
+            <span class="field-error" data-error-for="loginPassword"></span>
+          </div>
+
+          <div class="form-actions">
+            <span class="form-hint">Need help? <a href="contact.html" style="color:var(--blue-700);font-weight:600;">Contact Support</a></span>
+            <button type="submit" class="btn btn-primary btn-lg" id="loginSubmitBtn">Log In</button>
+          </div>
+        </form>
+
+        <div class="auth-switch-link">
+          Don't have an account yet? <a href="register.html">Register for free</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="../assets/js/i18n.js"></script>
+  <script src="../assets/js/auth-store.js"></script>
+  <script src="../assets/js/layout.js"></script>
+  <script>
+    (function () {
+      const auth = window.LIFELINE_AUTH;
+      const form = document.getElementById("loginForm");
+      const emailEl = document.getElementById("loginEmail");
+      const pwEl = document.getElementById("loginPassword");
+      const alertBox = document.getElementById("loginAlert");
+
+      // Safe local redirect target
+      const params = new URLSearchParams(window.location.search);
+      const rawNext = params.get("next") || "";
+      const allowedNext = ["user-dashboard.html", "profile.html", "about.html", "contact.html", "admin-dashboard.html", "notifications.html"];
+      const nextTarget = allowedNext.includes(rawNext) ? rawNext : "user-dashboard.html";
+
+      document.getElementById("toggleLoginPw").addEventListener("click", (e) => {
+        const show = pwEl.type === "password";
+        pwEl.type = show ? "text" : "password";
+        e.currentTarget.textContent = show ? "Hide" : "Show";
+      });
+
+      document.querySelectorAll("[data-fill-email]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          emailEl.value = btn.getAttribute("data-fill-email");
+          pwEl.value = "Demo@1234";
+          emailEl.focus();
+          auth.showToast("Demo credentials filled — click Log In to continue.", "info");
+        });
+      });
+
+      function setError(id, msg) {
+        const el = document.getElementById(id);
+        const err = document.querySelector('[data-error-for="' + id + '"]');
+        if (el) el.classList.toggle("is-invalid", Boolean(msg));
+        if (err) err.textContent = msg || "";
+      }
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        alertBox.hidden = true;
+        setError("loginEmail", "");
+        setError("loginPassword", "");
+
+        const email = emailEl.value.trim();
+        const password = pwEl.value;
+        let valid = true;
+
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          setError("loginEmail", "Enter a valid email address.");
+          valid = false;
+        }
+        if (!password) {
+          setError("loginPassword", "Enter your password.");
+          valid = false;
+        }
+        if (!valid) return;
+
+        const btn = document.getElementById("loginSubmitBtn");
+        btn.disabled = true;
+        btn.textContent = "Signing in...";
+
+        const result = await auth.login(email, password);
+        if (!result.ok) {
+          btn.disabled = false;
+          btn.textContent = "Log In";
+          alertBox.hidden = false;
+          alertBox.className = "error-alert";
+          alertBox.textContent = result.error;
+          return;
+        }
+
+        auth.showToast("Welcome back, " + result.user.fullName + "!", "success");
+        setTimeout(() => {
+          window.location.href = nextTarget;
+        }, 450);
+      });
+    })();
+  </script>
+</body>
+</html>

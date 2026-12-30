@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Community Assistance Network — LIFELINE</title>
+  <meta name="description" content="Request community assistance, donate essential supplies through verified NGOs, and view vetted relief organisations with strict privacy protection." />
+  <link rel="stylesheet" href="../assets/css/variables.css" />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <link rel="stylesheet" href="../assets/css/app.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <div class="utility-bar" role="region" aria-label="Official helplines and accessibility controls">
+    <div class="container utility-inner">
+      <div class="utility-helplines">
+        <strong>Official Helplines (India):</strong>
+        <span>Emergency: <strong>112</strong></span>
+        <span>Medical: <strong>108</strong></span>
+        <span>Fire: <strong>101</strong></span>
+        <span>Disaster Relief: <strong>1070 / 1077</strong></span>
+      </div>
+      <div class="utility-controls">
+        <button type="button" id="bandwidthToggle" class="bandwidth-toggle" aria-pressed="false">Low-Bandwidth: Off</button>
+        <div class="lang-switcher" role="group" aria-label="Select language">
+          <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="te" aria-pressed="false">తెలుగు</button>
+          <button type="button" class="lang-btn" data-lang="hi" aria-pressed="false">हिन्दी</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="../index.html" class="brand" aria-label="LIFELINE Home">
+        <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <rect width="40" height="40" rx="10" fill="#1D4ED8" />
+          <path d="M20 7L30 11.2V19.6C30 26.2 25.7 31.3 20 33.4C14.3 31.3 10 26.2 10 19.6V11.2L20 7Z" fill="#0B1F3A" stroke="#93C5FD" stroke-width="1.8" />
+          <path d="M13.5 20.5H17L19.2 15.8L21.8 24.4L23.8 20.5H26.5" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">LIFELINE</span>
+          <span class="brand-sub" data-i18n="brandSub">Emergency Management Platform</span>
+        </span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="emergency-intelligence.html">Intelligence</a></li>
+          <li><a href="safe-zones.html">Safe Zones</a></li>
+          <li><a href="resources.html">Resources</a></li>
+          <li><a href="community.html" class="active">Community</a></li>
+          <li><a href="volunteer-register.html">Volunteer</a></li>
+        </ul>
+      </nav>
+
+      <div id="navActions" class="nav-actions"></div>
+
+      <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Toggle navigation menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobileDrawer" class="mobile-drawer" role="navigation" aria-label="Mobile navigation">
+      <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="community.html">Community Assistance</a></li>
+        <li><a href="volunteer-register.html">Become a Volunteer</a></li>
+        <li><a href="organisation-dashboard.html">Organisation Dashboard</a></li>
+        <li><a href="user-dashboard.html">User Dashboard</a></li>
+      </ul>
+      <div id="mobileDrawerActions" class="mobile-drawer-actions"></div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <span>Community Assistance Network</span>
+        </nav>
+        <span class="badge badge-green" style="margin-bottom:0.6rem;">Module 4 · Verified &amp; Privacy-First</span>
+        <h1>Community Assistance Network</h1>
+        <p>Connect affected households with verified volunteers, registered NGOs, and supply donors — without exposing personal phone numbers or exact home addresses.</p>
+        <div class="details-actions">
+          <a href="volunteer-register.html" class="btn btn-primary btn-sm">Register as a Volunteer</a>
+          <a href="organisation-dashboard.html" class="btn btn-outline-light btn-sm">Organisation Coordinator Portal</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="success-alert">
+          <div>
+            <strong>Privacy Safeguard Enforced:</strong> On this public view, personal names, phone numbers, and exact home addresses are automatically <strong>masked</strong>. Only Admin-verified organisations and authorised coordinators can view full assignment details inside the Organisation Dashboard.
+          </div>
+        </div>
+
+        <div class="tabs-bar" role="tablist" aria-label="Community assistance views">
+          <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-ctab="help">Request Assistance</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-ctab="donate">Donate Supplies</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-ctab="orgs">Organisations &amp; NGOs</button>
+        </div>
+
+        <!-- TAB 1: Assistance Request + Masked Public Tracker -->
+        <div data-cpanel="help" class="split-2" style="align-items:start;">
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Submit Help Request</h2>
+                <p class="panel-subtitle">Routed only to verified organisations and coordinators.</p>
+              </div>
+              <span class="sample-tag">Demo Store</span>
+            </div>
+            <div id="helpAlert" hidden></div>
+
+            <form id="helpForm" novalidate>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label class="form-label" for="hlpName">Full Name (Kept Private) <span class="req">*</span></label>
+                  <input class="form-control" type="text" id="hlpName" required placeholder="Never shown publicly" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="hlpPhone">Phone (Kept Private) <span class="req">*</span></label>
+                  <input class="form-control" type="tel" id="hlpPhone" required placeholder="10-digit mobile" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="hlpCat">Assistance Category <span class="req">*</span></label>
+                  <select class="form-control" id="hlpCat"></select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="hlpUrgency">Urgency</label>
+                  <select class="form-control" id="hlpUrgency">
+                    <option value="critical">Critical</option>
+                    <option value="high" selected>High</option>
+                    <option value="normal">Normal</option>
+                  </select>
+                </div>
+                <div class="form-group span-2">
+                  <label class="form-label" for="hlpArea">General Area / Ward (Public-Safe) <span class="req">*</span></label>
+                  <input class="form-control" type="text" id="hlpArea" required placeholder="e.g., MVP Colony" />
+                </div>
+                <div class="form-group span-2">
+                  <label class="form-label" for="hlpAddress">Exact Address (Coordinator Only)</label>
+                  <input class="form-control" type="text" id="hlpAddress" placeholder="Door no., street (masked publicly)" />
+                </div>
+                <div class="form-group span-2">
+                  <label class="form-label" for="hlpDesc">Describe Assistance Needed <span class="req">*</span></label>
+                  <textarea class="form-control" id="hlpDesc" required placeholder="Briefly explain what help is needed and any mobility/medical notes."></textarea>
+                </div>
+              </div>
+              <div class="form-actions">
+                <span class="form-hint">For life-threatening danger, call <strong>112</strong>.</span>
+                <button type="submit" class="btn btn-primary">Submit Request</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Active Assistance Board (Masked View)</h2>
+                <p class="panel-subtitle">Personal contact info hidden from unverified viewers.</p>
+              </div>
+              <span class="badge badge-slate" id="publicReqCount">0</span>
+            </div>
+            <ul id="publicReqList" class="notif-list"></ul>
+          </div>
+        </div>
+
+        <!-- TAB 2: Community Contributions / Donations -->
+        <div data-cpanel="donate" hidden class="split-2" style="align-items:start;">
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Offer Community Supplies</h2>
+                <p class="panel-subtitle">Connect food, clothing, medicines, or essentials with verified NGOs.</p>
+              </div>
+            </div>
+            <div id="donAlert" hidden></div>
+            <form id="donateForm" novalidate>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label class="form-label" for="donName">Donor Name / Group <span class="req">*</span></label>
+                  <input class="form-control" type="text" id="donName" required placeholder="e.g., Campus Volunteers Club" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="donPhone">Contact Phone (Private) <span class="req">*</span></label>
+                  <input class="form-control" type="tel" id="donPhone" required placeholder="10-digit mobile" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="donCat">Supply Category <span class="req">*</span></label>
+                  <select class="form-control" id="donCat"></select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="donOrg">Verified Distribution Partner <span class="req">*</span></label>
+                  <select class="form-control" id="donOrg"></select>
+                </div>
+                <div class="form-group span-2">
+                  <label class="form-label" for="donArea">Pickup / Drop-off Locality <span class="req">*</span></label>
+                  <input class="form-control" type="text" id="donArea" required placeholder="e.g., Dwaraka Nagar" />
+                </div>
+                <div class="form-group span-2">
+                  <label class="form-label" for="donDesc">Items &amp; Approximate Quantity <span class="req">*</span></label>
+                  <textarea class="form-control" id="donDesc" required placeholder="e.g., 25 blankets, 30 sealed ORS boxes, 10 kg rice"></textarea>
+                </div>
+              </div>
+              <div class="form-actions">
+                <span class="form-hint">Only <strong>verified</strong> organisations appear in the partner dropdown.</span>
+                <button type="submit" class="btn btn-primary">Pledge Supplies</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <h2 class="panel-title">Recent Pledged Contributions</h2>
+            </div>
+            <ul id="donationList" class="notif-list"></ul>
+          </div>
+        </div>
+
+        <!-- TAB 3: Organisations Directory -->
+        <div data-cpanel="orgs" hidden>
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;margin-bottom:1.25rem;">
+            <p style="margin:0;color:var(--slate-600);font-size:var(--text-sm);">Only organisations marked <strong>Verified</strong> are authorised to receive donations or coordinate volunteers.</p>
+            <a href="organisation-dashboard.html?tab=register" class="btn btn-primary btn-sm">Register Your NGO / Group</a>
+          </div>
+          <div id="orgGrid" class="cards-grid-3"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none;padding-top:0;">
+        <span>&copy; 2026 LIFELINE Project — Phase 6</span>
+        <span><a href="volunteer-register.html">Volunteer Registration</a> &middot; <a href="organisation-dashboard.html">Org Dashboard</a> &middot; <a href="../index.html">Home</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/i18n.js"></script>
+  <script src="../assets/js/auth-store.js"></script>
+  <script src="../assets/js/community-store.js"></script>
+  <script src="../assets/js/layout.js"></script>
+  <script>
+    (function () {
+      const auth = window.LIFELINE_AUTH;
+      const cm = window.LIFELINE_COMMUNITY;
+
+      const catOpts = cm.CATEGORIES.map((c) => `<option value="${auth.escapeHtml(c.key)}">${auth.escapeHtml(c.label)}</option>`).join("");
+      document.getElementById("hlpCat").innerHTML = catOpts;
+      document.getElementById("donCat").innerHTML = catOpts;
+
+      // Only verified orgs can receive supply pledges
+      const verifiedOrgs = cm.getOrgs().filter((o) => o.verificationStatus === "verified");
+      document.getElementById("donOrg").innerHTML = verifiedOrgs
+        .map((o) => `<option value="${auth.escapeHtml(o.id)}">${auth.escapeHtml(o.name)}</option>`)
+        .join("");
+
+      const user = auth.getCurrentUser();
+      if (user) {
+        document.getElementById("hlpName").value = user.fullName || "";
+        document.getElementById("hlpPhone").value = user.phone || "";
+        document.getElementById("hlpArea").value = user.city || "";
+        document.getElementById("donName").value = user.fullName || "";
+        document.getElementById("donPhone").value = user.phone || "";
+        document.getElementById("donArea").value = user.city || "";
+      }
+
+      // Tab switcher
+      document.querySelectorAll("[data-ctab]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = btn.getAttribute("data-ctab");
+          document.querySelectorAll("[data-ctab]").forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle("active", active);
+            b.setAttribute("aria-selected", String(active));
+          });
+          document.querySelectorAll("[data-cpanel]").forEach((p) => {
+            p.hidden = p.getAttribute("data-cpanel") !== target;
+          });
+        });
+      });
+
+      function renderPublicBoards() {
+        const all = cm.getPublicRequests();
+        const helps = all.filter((r) => r.kind === "need_help");
+        const dons = all.filter((r) => r.kind === "offer_donation");
+
+        document.getElementById("publicReqCount").textContent = String(helps.length);
+        document.getElementById("publicReqList").innerHTML = helps
+          .map(
+            (r) => `
+          <li class="notif-item">
+            <div>
+              <strong><code>${auth.escapeHtml(r.id)}</code> &middot; ${auth.escapeHtml(r.displayName)}</strong>
+              <p><strong>${auth.escapeHtml(cm.getCategoryLabel(r.category))}:</strong> ${auth.escapeHtml(r.description)}</p>
+              <time>Area: ${auth.escapeHtml(r.generalArea)} &middot; Contact: ${auth.escapeHtml(r.contactDisplay)}</time>
+            </div>
+            <div style="display:grid;gap:0.25rem;justify-items:end;">
+              <span class="badge ${r.urgency === "critical" ? "badge-red" : r.urgency === "high" ? "badge-orange" : "badge-blue"}">${auth.escapeHtml(r.urgency)}</span>
+              <span class="badge badge-slate">${auth.escapeHtml(r.status)}</span>
+            </div>
+          </li>`
+          )
+          .join("");
+
+        document.getElementById("donationList").innerHTML = dons
+          .map(
+            (d) => `
+          <li class="notif-item">
+            <div>
+              <strong><code>${auth.escapeHtml(d.id)}</code> &middot; ${auth.escapeHtml(cm.getCategoryLabel(d.category))}</strong>
+              <p>${auth.escapeHtml(d.description)}</p>
+              <time>Area: ${auth.escapeHtml(d.generalArea)} &middot; Partner: ${auth.escapeHtml(d.routedOrgName || "Verified NGO")}</time>
+            </div>
+            <span class="badge badge-green">${auth.escapeHtml(d.status)}</span>
+          </li>`
+          )
+          .join("");
+      }
+
+      function renderOrgs() {
+        document.getElementById("orgGrid").innerHTML = cm.getOrgs()
+          .map((o) => {
+            const verified = o.verificationStatus === "verified";
+            return `
+              <article class="info-card info-card-accent-${verified ? "green" : "orange"}">
+                <div class="info-card-header">
+                  <span class="badge ${verified ? "badge-green" : "badge-orange"}">${verified ? "Verified NGO" : "Pending Verification"}</span>
+                  ${o.isSampleData ? '<span class="sample-tag">Sample Data</span>' : ""}
+                </div>
+                <h3>${auth.escapeHtml(o.name)}</h3>
+                <p style="margin-bottom:0.6rem;">
+                  <strong>Type:</strong> ${auth.escapeHtml(o.type)}<br />
+                  <strong>Areas:</strong> ${auth.escapeHtml(o.serviceAreas.join(", ") || "TBD")}<br />
+                  <strong>Focus:</strong> ${auth.escapeHtml(o.capabilities.join(", ") || "General")}
+                </p>
+                <div class="meta-lines">
+                  <span><strong>Contact:</strong> ${auth.escapeHtml(verified ? o.contact : "Hidden until verified")}</span>
+                </div>
+              </article>
+            `;
+          })
+          .join("");
+      }
+
+      document.getElementById("helpForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("hlpName").value.trim();
+        const phone = document.getElementById("hlpPhone").value.trim();
+        const area = document.getElementById("hlpArea").value.trim();
+        const desc = document.getElementById("hlpDesc").value.trim();
+        const box = document.getElementById("helpAlert");
+        if (name.length < 2 || phone.replace(/\D/g, "").length < 10 || !area || desc.length < 10) {
+          box.hidden = false;
+          box.className = "error-alert";
+          box.textContent = "Please enter your name, 10-digit phone, general area, and at least 10 characters describing the need.";
+          return;
+        }
+        const saved = cm.createAssistanceRequest({
+          kind: "need_help",
+          name,
+          phone,
+          category: document.getElementById("hlpCat").value,
+          urgency: document.getElementById("hlpUrgency").value,
+          generalArea: area,
+          privateAddress: document.getElementById("hlpAddress").value.trim(),
+          description: desc
+        });
+        box.hidden = false;
+        box.className = "success-alert";
+        box.innerHTML = `<div><strong>Help request submitted (${auth.escapeHtml(saved.id)}).</strong> Your identity and phone are masked as <em>${auth.escapeHtml(saved.publicAlias)}</em> on public boards.</div>`;
+        document.getElementById("hlpDesc").value = "";
+        renderPublicBoards();
+        auth.showToast("Assistance request " + saved.id + " submitted.", "success");
+      });
+
+      document.getElementById("donateForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("donName").value.trim();
+        const phone = document.getElementById("donPhone").value.trim();
+        const area = document.getElementById("donArea").value.trim();
+        const desc = document.getElementById("donDesc").value.trim();
+        const box = document.getElementById("donAlert");
+        if (name.length < 2 || phone.replace(/\D/g, "").length < 10 || !area || desc.length < 6) {
+          box.hidden = false;
+          box.className = "error-alert";
+          box.textContent = "Please complete donor name, valid phone, locality, and supply details.";
+          return;
+        }
+        const saved = cm.createAssistanceRequest({
+          kind: "offer_donation",
+          name,
+          phone,
+          category: document.getElementById("donCat").value,
+          routedOrgId: document.getElementById("donOrg").value,
+          generalArea: area,
+          description: desc
+        });
+        box.hidden = false;
+        box.className = "success-alert";
+        box.innerHTML = `<div><strong>Thank you! Pledge ${auth.escapeHtml(saved.id)} recorded</strong> and routed to <strong>${auth.escapeHtml(saved.routedOrgName)}</strong>.</div>`;
+        document.getElementById("donDesc").value = "";
+        renderPublicBoards();
+        auth.showToast("Contribution pledge recorded!", "success");
+      });
+
+      renderPublicBoards();
+      renderOrgs();
+    })();
+  </script>
+</body>
+</html>

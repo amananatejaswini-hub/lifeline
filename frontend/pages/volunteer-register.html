@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Volunteer Registration — LIFELINE</title>
+  <meta name="description" content="Register your skills, location, availability, and preferred emergency assistance categories with LIFELINE." />
+  <link rel="stylesheet" href="../assets/css/variables.css" />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <link rel="stylesheet" href="../assets/css/app.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <div class="utility-bar" role="region" aria-label="Official helplines and accessibility controls">
+    <div class="container utility-inner">
+      <div class="utility-helplines">
+        <strong>Official Helplines (India):</strong>
+        <span>Emergency: <strong>112</strong></span>
+        <span>Medical: <strong>108</strong></span>
+        <span>Fire: <strong>101</strong></span>
+        <span>Disaster Relief: <strong>1070 / 1077</strong></span>
+      </div>
+      <div class="utility-controls">
+        <button type="button" id="bandwidthToggle" class="bandwidth-toggle" aria-pressed="false">Low-Bandwidth: Off</button>
+        <div class="lang-switcher" role="group" aria-label="Select language">
+          <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="te" aria-pressed="false">తెలుగు</button>
+          <button type="button" class="lang-btn" data-lang="hi" aria-pressed="false">हिन्दी</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="../index.html" class="brand" aria-label="LIFELINE Home">
+        <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <rect width="40" height="40" rx="10" fill="#1D4ED8" />
+          <path d="M20 7L30 11.2V19.6C30 26.2 25.7 31.3 20 33.4C14.3 31.3 10 26.2 10 19.6V11.2L20 7Z" fill="#0B1F3A" stroke="#93C5FD" stroke-width="1.8" />
+          <path d="M13.5 20.5H17L19.2 15.8L21.8 24.4L23.8 20.5H26.5" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">LIFELINE</span>
+          <span class="brand-sub" data-i18n="brandSub">Emergency Management Platform</span>
+        </span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="community.html">Community</a></li>
+          <li><a href="volunteer-register.html" class="active">Volunteer</a></li>
+          <li><a href="organisation-dashboard.html">Org Dashboard</a></li>
+          <li><a href="resources.html">Resources</a></li>
+        </ul>
+      </nav>
+
+      <div id="navActions" class="nav-actions"></div>
+
+      <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Toggle navigation menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobileDrawer" class="mobile-drawer" role="navigation" aria-label="Mobile navigation">
+      <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="community.html">Community Assistance</a></li>
+        <li><a href="volunteer-register.html">Volunteer Registration</a></li>
+        <li><a href="organisation-dashboard.html">Organisation Dashboard</a></li>
+      </ul>
+      <div id="mobileDrawerActions" class="mobile-drawer-actions"></div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="community.html">Community</a>
+          <span aria-hidden="true">/</span>
+          <span>Volunteer Registration</span>
+        </nav>
+        <h1>Volunteer Registration</h1>
+        <p>Offer your skills across 7 emergency assistance categories. Every new volunteer profile undergoes administrator verification before field assignment.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container split-2" style="align-items:start;">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Register Your Skills</h2>
+              <p class="panel-subtitle">New profiles start as <strong>Pending Verification</strong> for safety.</p>
+            </div>
+            <span class="sample-tag">Phase 6 Demo</span>
+          </div>
+
+          <div id="volAlert" hidden></div>
+
+          <form id="volunteerForm" novalidate>
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label" for="volName">Full Name <span class="req">*</span></label>
+                <input class="form-control" type="text" id="volName" required placeholder="Your full name" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="volPhone">Phone Number <span class="req">*</span></label>
+                <input class="form-control" type="tel" id="volPhone" required placeholder="10-digit mobile" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="volEmail">Email Address <span class="req">*</span></label>
+                <input class="form-control" type="email" id="volEmail" required placeholder="you@example.com" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="volLocation">Locality / Service Area <span class="req">*</span></label>
+                <input class="form-control" type="text" id="volLocation" required placeholder="e.g., MVP Colony" />
+              </div>
+              <div class="form-group span-2">
+                <span class="form-label">Preferred Assistance Categories (Select at least 1) <span class="req">*</span></span>
+                <div id="volCatChecks" style="display:grid;grid-template-columns:repeat(2,1fr);gap:0.5rem;margin-top:0.25rem;"></div>
+              </div>
+              <div class="form-group span-2">
+                <label class="form-label" for="volSkills">Skills / Certifications <span class="req">*</span></label>
+                <input class="form-control" type="text" id="volSkills" required placeholder="e.g., First Aid, CPR, Telugu/Hindi translation, Driving" />
+              </div>
+              <div class="form-group span-2">
+                <label class="form-label" for="volAvail">Availability</label>
+                <select class="form-control" id="volAvail">
+                  <option value="Weekdays">Weekdays</option>
+                  <option value="Evenings & Weekends">Evenings &amp; Weekends</option>
+                  <option value="On-Call (Alerts)">On-Call During Official Alerts</option>
+                  <option value="Full-Day">Full-Day Availability</option>
+                </select>
+              </div>
+            </div>
+
+            <div style="margin-top:1rem;">
+              <label class="checkbox-row">
+                <input type="checkbox" id="volConsent" required />
+                <span>I agree to follow coordinator instructions, respect citizens' privacy, and wait for administrator verification before accepting field tasks.</span>
+              </label>
+            </div>
+
+            <div class="form-actions">
+              <a href="organisation-dashboard.html" class="btn btn-outline">Coordinator View</a>
+              <button type="submit" class="btn btn-primary btn-lg">Submit Volunteer Profile</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Volunteer Network Status</h2>
+              <p class="panel-subtitle">Phone numbers masked in this summary view.</p>
+            </div>
+            <span class="badge badge-green" id="volVerifiedCount">0 Verified</span>
+          </div>
+          <div id="volRoster" style="display:grid;gap:0.75rem;"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none;padding-top:0;">
+        <span>&copy; 2026 LIFELINE Project — Phase 6</span>
+        <span><a href="community.html">Community Hub</a> &middot; <a href="organisation-dashboard.html">Org Dashboard</a> &middot; <a href="../index.html">Home</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/i18n.js"></script>
+  <script src="../assets/js/auth-store.js"></script>
+  <script src="../assets/js/community-store.js"></script>
+  <script src="../assets/js/layout.js"></script>
+  <script>
+    (function () {
+      const auth = window.LIFELINE_AUTH;
+      const cm = window.LIFELINE_COMMUNITY;
+
+      document.getElementById("volCatChecks").innerHTML = cm.CATEGORIES.map(
+        (c) => `
+        <label class="checkbox-row" style="padding:0.5rem 0.65rem;border:1px solid var(--slate-200);border-radius:var(--radius-sm);background:var(--slate-50);">
+          <input type="checkbox" name="volCat" value="${auth.escapeHtml(c.key)}" />
+          <span>${auth.escapeHtml(c.label)}</span>
+        </label>`
+      ).join("");
+
+      const user = auth.getCurrentUser();
+      if (user) {
+        document.getElementById("volName").value = user.fullName || "";
+        document.getElementById("volPhone").value = user.phone || "";
+        document.getElementById("volEmail").value = user.email || "";
+        document.getElementById("volLocation").value = user.city || "";
+        document.getElementById("volSkills").value = user.skills || "";
+      }
+
+      function renderRoster() {
+        const list = cm.getVolunteers();
+        const verified = list.filter((v) => v.verificationStatus === "verified").length;
+        document.getElementById("volVerifiedCount").textContent = verified + " Verified";
+
+        document.getElementById("volRoster").innerHTML = list
+          .map((v) => {
+            const ok = v.verificationStatus === "verified";
+            return `
+              <div style="border:1px solid var(--slate-200);border-radius:var(--radius-md);padding:0.85rem;background:${ok ? "var(--white)" : "var(--orange-50)"};">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.25rem;">
+                  <strong style="color:var(--navy-900);font-size:var(--text-sm);">${auth.escapeHtml(v.name)}</strong>
+                  <span class="badge ${ok ? "badge-green" : "badge-orange"}">${ok ? "Verified" : "Pending Verification"}</span>
+                </div>
+                <div style="font-size:var(--text-xs);color:var(--slate-600);">
+                  <strong>Area:</strong> ${auth.escapeHtml(v.location)} &middot; <strong>Phone:</strong> ${auth.escapeHtml(cm.maskPhone(v.phone))}<br />
+                  <strong>Categories:</strong> ${auth.escapeHtml(v.categories.map(cm.getCategoryLabel).join(", "))}<br />
+                  <strong>Skills:</strong> ${auth.escapeHtml(v.skills)} &middot; <strong>Completed:</strong> ${v.completedTasks} tasks
+                </div>
+              </div>
+            `;
+          })
+          .join("");
+      }
+
+      document.getElementById("volunteerForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const box = document.getElementById("volAlert");
+        const name = document.getElementById("volName").value.trim();
+        const phone = document.getElementById("volPhone").value.trim();
+        const email = document.getElementById("volEmail").value.trim();
+        const location = document.getElementById("volLocation").value.trim();
+        const skills = document.getElementById("volSkills").value.trim();
+        const cats = Array.from(document.querySelectorAll('input[name="volCat"]:checked')).map((el) => el.value);
+        const consent = document.getElementById("volConsent").checked;
+
+        if (name.length < 2 || phone.replace(/\D/g, "").length < 10 || !email.includes("@") || !location || !skills || !cats.length || !consent) {
+          box.hidden = false;
+          box.className = "error-alert";
+          box.textContent = "Please complete all required fields, select at least one assistance category, and confirm the safety consent.";
+          return;
+        }
+
+        const saved = cm.registerVolunteer({
+          name,
+          phone,
+          email,
+          location,
+          skills,
+          categories: cats,
+          availability: document.getElementById("volAvail").value
+        });
+        box.hidden = false;
+        box.className = "success-alert";
+        box.innerHTML = `<div><strong>Registration received (${auth.escapeHtml(saved.id)})!</strong> Status is <em>Pending Verification</em>. In Phase 9, the Admin Dashboard approves volunteers before assignment.</div>`;
+        e.target.reset();
+        renderRoster();
+        auth.showToast("Volunteer profile submitted for verification!", "success");
+      });
+
+      renderRoster();
+    })();
+  </script>
+</body>
+</html>

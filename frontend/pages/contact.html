@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact &amp; Support — LIFELINE</title>
+  <meta name="description" content="Official emergency helplines, platform support form, and frequently asked questions for LIFELINE." />
+  <link rel="stylesheet" href="../assets/css/variables.css" />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <link rel="stylesheet" href="../assets/css/app.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <div class="utility-bar" role="region" aria-label="Official helplines and accessibility controls">
+    <div class="container utility-inner">
+      <div class="utility-helplines">
+        <strong>Official Helplines (India):</strong>
+        <span>Emergency: <strong>112</strong></span>
+        <span>Medical: <strong>108</strong></span>
+        <span>Fire: <strong>101</strong></span>
+        <span>Disaster Relief: <strong>1070 / 1077</strong></span>
+      </div>
+      <div class="utility-controls">
+        <button type="button" id="bandwidthToggle" class="bandwidth-toggle" aria-pressed="false">Low-Bandwidth: Off</button>
+        <div class="lang-switcher" role="group" aria-label="Select language">
+          <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="te" aria-pressed="false">తెలుగు</button>
+          <button type="button" class="lang-btn" data-lang="hi" aria-pressed="false">हिन्दी</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="../index.html" class="brand" aria-label="LIFELINE Home">
+        <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <rect width="40" height="40" rx="10" fill="#1D4ED8" />
+          <path d="M20 7L30 11.2V19.6C30 26.2 25.7 31.3 20 33.4C14.3 31.3 10 26.2 10 19.6V11.2L20 7Z" fill="#0B1F3A" stroke="#93C5FD" stroke-width="1.8" />
+          <path d="M13.5 20.5H17L19.2 15.8L21.8 24.4L23.8 20.5H26.5" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">LIFELINE</span>
+          <span class="brand-sub" data-i18n="brandSub">Emergency Management Platform</span>
+        </span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="emergency-intelligence.html">Intelligence</a></li>
+          <li><a href="../index.html#resources">Resources</a></li>
+          <li><a href="../index.html#community">Community</a></li>
+          <li><a href="../index.html#recovery">Recovery</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html" class="active">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div id="navActions" class="nav-actions"></div>
+
+      <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Toggle navigation menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobileDrawer" class="mobile-drawer" role="navigation" aria-label="Mobile navigation">
+      <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="about.html">About LIFELINE</a></li>
+        <li><a href="contact.html">Contact &amp; Support</a></li>
+        <li><a href="user-dashboard.html">User Dashboard</a></li>
+      </ul>
+      <div id="mobileDrawerActions" class="mobile-drawer-actions"></div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <span>Contact &amp; Support</span>
+        </nav>
+        <h1>Contact &amp; Support</h1>
+        <p>Reach official 24/7 emergency helplines first for urgent danger, or send a platform support, verification, or partnership inquiry below.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="error-alert" role="alert">
+          <div>
+            <strong>Life-Threatening Emergency?</strong> Do <strong>not</strong> use this web form for urgent rescue. Call <strong>112</strong> (National Emergency), <strong>108</strong> (Ambulance), or <strong>101</strong> (Fire) immediately.
+          </div>
+        </div>
+
+        <div class="helpline-banner" style="margin-top:0;margin-bottom:2rem;">
+          <div class="helpline-card">
+            <div>
+              <div class="helpline-label">National Emergency</div>
+              <div class="helpline-num">112</div>
+            </div>
+            <span class="badge badge-red">24/7 Official</span>
+          </div>
+          <div class="helpline-card">
+            <div>
+              <div class="helpline-label">Ambulance / Medical</div>
+              <div class="helpline-num">108</div>
+            </div>
+            <span class="badge badge-blue">24/7 Official</span>
+          </div>
+          <div class="helpline-card">
+            <div>
+              <div class="helpline-label">Fire &amp; Rescue</div>
+              <div class="helpline-num">101</div>
+            </div>
+            <span class="badge badge-orange">24/7 Official</span>
+          </div>
+          <div class="helpline-card">
+            <div>
+              <div class="helpline-label">Disaster Control Room</div>
+              <div class="helpline-num">1070 / 1077</div>
+            </div>
+            <span class="badge badge-green">State / District</span>
+          </div>
+        </div>
+
+        <div class="split-2">
+          <!-- Support Message Form -->
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Send a Support Message</h2>
+                <p class="panel-subtitle">Saved locally in Phase 2 Demo Mode; wired to email/FastAPI in Phase 8.</p>
+              </div>
+              <span class="sample-tag">Demo Form</span>
+            </div>
+
+            <div id="supportAlert" hidden></div>
+
+            <form id="contactForm" novalidate>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label class="form-label" for="supName">Your Name <span class="req">*</span></label>
+                  <input class="form-control" type="text" id="supName" name="name" placeholder="Full name" required />
+                  <span class="field-error" data-error-for="supName"></span>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="supEmail">Email Address <span class="req">*</span></label>
+                  <input class="form-control" type="email" id="supEmail" name="email" placeholder="you@example.com" required />
+                  <span class="field-error" data-error-for="supEmail"></span>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="supTopic">Inquiry Topic <span class="req">*</span></label>
+                  <select class="form-control" id="supTopic" name="topic">
+                    <option value="General Support">General Platform Support</option>
+                    <option value="NGO Verification">Organisation / NGO Verification</option>
+                    <option value="Volunteer Onboarding">Volunteer Onboarding</option>
+                    <option value="Incorrect Data Report">Report Outdated / Wrong Information</option>
+                    <option value="Privacy Concern">Privacy or Safety Concern</option>
+                    <option value="Technical Feedback">Technical Issue / Feedback</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="supUrgency">Priority Level</label>
+                  <select class="form-control" id="supUrgency" name="urgency">
+                    <option value="normal">Normal (48 hrs target)</option>
+                    <option value="high">High — Data Accuracy / Safety</option>
+                  </select>
+                </div>
+
+                <div class="form-group span-2">
+                  <label class="form-label" for="supMessage">Message <span class="req">*</span></label>
+                  <textarea class="form-control" id="supMessage" name="message" placeholder="Describe how we can help (do not include sensitive passwords or ID numbers)." required></textarea>
+                  <span class="field-error" data-error-for="supMessage"></span>
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <span class="form-hint">Fields marked * are required.</span>
+                <button type="submit" class="btn btn-primary">Submit Message</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Contact Details & FAQs -->
+          <div style="display:grid;gap:1.5rem;align-content:start;">
+            <div class="panel">
+              <div class="panel-header">
+                <h2 class="panel-title">Recent Submissions (This Browser)</h2>
+                <span class="badge badge-slate" id="submissionCount">0</span>
+              </div>
+              <div id="recentSubmissions">
+                <p style="margin:0;font-size:var(--text-sm);color:var(--slate-500);">No support messages submitted yet in this browser session.</p>
+              </div>
+            </div>
+
+            <div class="panel">
+              <h2 class="panel-title" style="margin-bottom:1rem;">Frequently Asked Questions</h2>
+              <div class="faq-list">
+                <details class="faq-item">
+                  <summary>Does LIFELINE replace official police, fire, or ambulance services?</summary>
+                  <p>No. LIFELINE is a preparedness, resource visibility, community coordination, and recovery companion. Always call 112 (or 108 / 101) for active life-threatening emergencies.</p>
+                </details>
+                <details class="faq-item">
+                  <summary>Why do Volunteer and NGO accounts start as "Pending Verification"?</summary>
+                  <p>To protect affected families from misinformation and unsafe actors, only administrator-verified volunteers and organisations can access sensitive assignment details or publish official resources.</p>
+                </details>
+                <details class="faq-item">
+                  <summary>Where is my Phase 2 account data stored right now?</summary>
+                  <p>In Phase 2, accounts and support messages are stored locally in your browser (<code>localStorage</code>) so you can test every screen immediately. In Phase 8, these connect to FastAPI and MongoDB Atlas with Argon2 password hashing and JWT authentication.</p>
+                </details>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none;padding-top:0;">
+        <span>&copy; 2026 LIFELINE Project — Phase 2</span>
+        <span>
+          <a href="../index.html">Home</a> &middot;
+          <a href="about.html">About</a> &middot;
+          <a href="login.html">Log In</a>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/i18n.js"></script>
+  <script src="../assets/js/auth-store.js"></script>
+  <script src="../assets/js/layout.js"></script>
+  <script>
+    (function () {
+      const auth = window.LIFELINE_AUTH;
+      const form = document.getElementById("contactForm");
+      const alertBox = document.getElementById("supportAlert");
+      const listEl = document.getElementById("recentSubmissions");
+      const countEl = document.getElementById("submissionCount");
+
+      // Pre-fill name/email when logged in
+      const user = auth.getCurrentUser();
+      if (user) {
+        document.getElementById("supName").value = user.fullName || "";
+        document.getElementById("supEmail").value = user.email || "";
+      }
+
+      function setError(id, msg) {
+        const input = document.getElementById(id);
+        const err = document.querySelector('[data-error-for="' + id + '"]');
+        if (input) input.classList.toggle("is-invalid", Boolean(msg));
+        if (err) err.textContent = msg || "";
+      }
+
+      function renderSubmissions() {
+        const items = auth.getSupportMessages();
+        countEl.textContent = String(items.length);
+        if (!items.length) {
+          listEl.innerHTML = '<p style="margin:0;font-size:var(--text-sm);color:var(--slate-500);">No support messages submitted yet in this browser session.</p>';
+          return;
+        }
+        listEl.innerHTML = '<ul class="notif-list">' + items.slice(0, 4).map((m) => `
+          <li class="notif-item">
+            <div>
+              <strong>${auth.escapeHtml(m.topic)} <span style="font-weight:400;color:var(--slate-500);">(${auth.escapeHtml(m.id)})</span></strong>
+              <p>${auth.escapeHtml(m.message)}</p>
+              <time>${auth.escapeHtml(new Date(m.createdAt).toLocaleString())}</time>
+            </div>
+            <span class="badge ${m.urgency === "high" ? "badge-orange" : "badge-blue"}">${auth.escapeHtml(m.status)}</span>
+          </li>
+        `).join("") + "</ul>";
+      }
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("supName").value.trim();
+        const email = document.getElementById("supEmail").value.trim();
+        const topic = document.getElementById("supTopic").value;
+        const urgency = document.getElementById("supUrgency").value;
+        const message = document.getElementById("supMessage").value.trim();
+
+        let valid = true;
+        setError("supName", "");
+        setError("supEmail", "");
+        setError("supMessage", "");
+
+        if (name.length < 2) {
+          setError("supName", "Please enter your full name (at least 2 characters).");
+          valid = false;
+        }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          setError("supEmail", "Please enter a valid email address.");
+          valid = false;
+        }
+        if (message.length < 10) {
+          setError("supMessage", "Please enter at least 10 characters describing your inquiry.");
+          valid = false;
+        }
+
+        if (!valid) return;
+
+        const saved = auth.submitSupportMessage({ name, email, topic, urgency, message });
+        alertBox.hidden = false;
+        alertBox.className = "success-alert";
+        alertBox.innerHTML = '<div><strong>Message recorded!</strong> Reference ID: <code>' + auth.escapeHtml(saved.id) + "</code>. In Phase 8 this will also send an email confirmation.</div>";
+        form.reset();
+        if (user) {
+          document.getElementById("supName").value = user.fullName || "";
+          document.getElementById("supEmail").value = user.email || "";
+        }
+        renderSubmissions();
+        auth.showToast("Support message submitted (" + saved.id + ")", "success");
+      });
+
+      renderSubmissions();
+    })();
+  </script>
+</body>
+</html>

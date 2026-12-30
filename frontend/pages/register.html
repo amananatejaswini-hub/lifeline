@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Account — LIFELINE</title>
+  <meta name="description" content="Register for a LIFELINE account as a General User, Volunteer, or Relief Organisation." />
+  <link rel="stylesheet" href="../assets/css/variables.css" />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <link rel="stylesheet" href="../assets/css/app.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <div class="utility-bar" role="region" aria-label="Official helplines and accessibility controls">
+    <div class="container utility-inner">
+      <div class="utility-helplines">
+        <strong>Official Helplines (India):</strong>
+        <span>Emergency: <strong>112</strong></span>
+        <span>Medical: <strong>108</strong></span>
+        <span>Fire: <strong>101</strong></span>
+        <span>Disaster Relief: <strong>1070 / 1077</strong></span>
+      </div>
+      <div class="utility-controls">
+        <button type="button" id="bandwidthToggle" class="bandwidth-toggle" aria-pressed="false">Low-Bandwidth: Off</button>
+        <div class="lang-switcher" role="group" aria-label="Select language">
+          <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="te" aria-pressed="false">తెలుగు</button>
+          <button type="button" class="lang-btn" data-lang="hi" aria-pressed="false">हिन्दी</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="../index.html" class="brand" aria-label="LIFELINE Home">
+        <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <rect width="40" height="40" rx="10" fill="#1D4ED8" />
+          <path d="M20 7L30 11.2V19.6C30 26.2 25.7 31.3 20 33.4C14.3 31.3 10 26.2 10 19.6V11.2L20 7Z" fill="#0B1F3A" stroke="#93C5FD" stroke-width="1.8" />
+          <path d="M13.5 20.5H17L19.2 15.8L21.8 24.4L23.8 20.5H26.5" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">LIFELINE</span>
+          <span class="brand-sub" data-i18n="brandSub">Emergency Management Platform</span>
+        </span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="emergency-intelligence.html">Intelligence</a></li>
+          <li><a href="../index.html#resources">Resources</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div id="navActions" class="nav-actions"></div>
+
+      <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Toggle navigation menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobileDrawer" class="mobile-drawer" role="navigation" aria-label="Mobile navigation">
+      <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="about.html">About LIFELINE</a></li>
+        <li><a href="contact.html">Contact &amp; Support</a></li>
+      </ul>
+      <div id="mobileDrawerActions" class="mobile-drawer-actions"></div>
+    </div>
+  </header>
+
+  <main id="main-content" class="auth-section">
+    <div class="container auth-grid">
+      <aside class="auth-side">
+        <span class="badge badge-blue">Prepared Before · Protected During · Supported After</span>
+        <h2>Join the LIFELINE Network</h2>
+        <p>Create a free account to personalise emergency guidance, submit and track essential requests, volunteer safely, or register a relief organisation.</p>
+
+        <ul class="auth-feature-list">
+          <li>
+            <span class="auth-check" aria-hidden="true">&#10003;</span>
+            <span><strong>General User:</strong> Instant access to request tracking, checklists, and recovery records.</span>
+          </li>
+          <li>
+            <span class="auth-check" aria-hidden="true">&#10003;</span>
+            <span><strong>Volunteer:</strong> Starts as <em>Pending Verification</em> until reviewed by an administrator for community safety.</span>
+          </li>
+          <li>
+            <span class="auth-check" aria-hidden="true">&#10003;</span>
+            <span><strong>Organisation / NGO:</strong> Publish verified resources and coordinate assigned volunteers after admin approval.</span>
+          </li>
+          <li>
+            <span class="auth-check" aria-hidden="true">&#10003;</span>
+            <span><strong>Privacy Default:</strong> Exact home addresses stay masked from public and unverified users.</span>
+          </li>
+        </ul>
+
+        <div class="demo-accounts-box">
+          <h3>Phase 2 Security Note</h3>
+          <p style="margin:0;font-size:var(--text-xs);color:#CBD5E1;">
+            Registration currently saves to your browser's local storage so you can test dashboards right away. Do not enter real sensitive passwords. Phase 8 upgrades authentication to FastAPI + MongoDB Atlas with Argon2 hashing and JWT tokens.
+          </p>
+        </div>
+      </aside>
+
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h1 class="panel-title" style="font-size:var(--text-2xl);">Create Your Account</h1>
+            <p class="panel-subtitle">Choose the role that best describes how you will use LIFELINE.</p>
+          </div>
+          <span class="sample-tag">Phase 2 Demo</span>
+        </div>
+
+        <div id="registerAlert" hidden></div>
+
+        <form id="registerForm" novalidate>
+          <!-- Role Selector -->
+          <div class="form-group">
+            <span class="form-label">Select Account Role <span class="req">*</span></span>
+            <div class="role-grid" role="radiogroup" aria-label="Account role">
+              <label class="role-card selected" data-role-card="general_user">
+                <input type="radio" name="role" value="general_user" checked />
+                <strong>General User</strong>
+                <span>Find safe zones, request resources &amp; track recovery.</span>
+              </label>
+              <label class="role-card" data-role-card="volunteer">
+                <input type="radio" name="role" value="volunteer" />
+                <strong>Volunteer</strong>
+                <span>Offer skills &amp; accept verified assignments.</span>
+              </label>
+              <label class="role-card" data-role-card="organisation">
+                <input type="radio" name="role" value="organisation" />
+                <strong>Organisation / NGO</strong>
+                <span>Publish supplies &amp; coordinate relief teams.</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label" for="regName">Full Name <span class="req">*</span></label>
+              <input class="form-control" type="text" id="regName" placeholder="e.g., Priya Sharma" autocomplete="name" required />
+              <span class="field-error" data-error-for="regName"></span>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="regPhone">Phone Number <span class="req">*</span></label>
+              <input class="form-control" type="tel" id="regPhone" placeholder="10-digit mobile number" autocomplete="tel" required />
+              <span class="field-error" data-error-for="regPhone"></span>
+            </div>
+
+            <div class="form-group span-2">
+              <label class="form-label" for="regEmail">Email Address <span class="req">*</span></label>
+              <input class="form-control" type="email" id="regEmail" placeholder="you@example.com" autocomplete="email" required />
+              <span class="field-error" data-error-for="regEmail"></span>
+            </div>
+
+            <!-- Dynamic role-specific fields -->
+            <div class="form-group span-2" id="volunteerSkillsGroup" hidden>
+              <label class="form-label" for="regSkills">Volunteer Skills / Categories</label>
+              <input class="form-control" type="text" id="regSkills" placeholder="e.g., First Aid, Food Distribution, Transportation" />
+              <span class="form-hint">Full verification and availability scheduling will be completed in Phase 6.</span>
+            </div>
+
+            <div class="form-group span-2" id="orgNameGroup" hidden>
+              <label class="form-label" for="regOrgName">Organisation / NGO Name <span class="req">*</span></label>
+              <input class="form-control" type="text" id="regOrgName" placeholder="e.g., Coastal Relief Foundation" />
+              <span class="field-error" data-error-for="regOrgName"></span>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="regCity">City / Town <span class="req">*</span></label>
+              <input class="form-control" type="text" id="regCity" placeholder="e.g., Visakhapatnam" required />
+              <span class="field-error" data-error-for="regCity"></span>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="regState">State <span class="req">*</span></label>
+              <input class="form-control" type="text" id="regState" placeholder="e.g., Andhra Pradesh" required />
+              <span class="field-error" data-error-for="regState"></span>
+            </div>
+
+            <div class="form-group span-2">
+              <label class="form-label" for="regLang">Preferred Language</label>
+              <select class="form-control" id="regLang">
+                <option value="en">English</option>
+                <option value="te">తెలుగు (Telugu)</option>
+                <option value="hi">हिन्दी (Hindi)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="regPassword">Password <span class="req">*</span></label>
+              <div class="password-wrap">
+                <input class="form-control" type="password" id="regPassword" placeholder="Minimum 8 characters" autocomplete="new-password" required />
+                <button type="button" class="toggle-pw-btn" data-toggle-pw="regPassword">Show</button>
+              </div>
+              <div class="pw-meter">
+                <div class="pw-meter-bar"><div id="pwMeterFill" class="pw-meter-fill"></div></div>
+                <div id="pwMeterLabel" class="pw-meter-label">Enter a password (min 8 characters)</div>
+              </div>
+              <span class="field-error" data-error-for="regPassword"></span>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="regConfirm">Confirm Password <span class="req">*</span></label>
+              <div class="password-wrap">
+                <input class="form-control" type="password" id="regConfirm" placeholder="Re-enter password" autocomplete="new-password" required />
+                <button type="button" class="toggle-pw-btn" data-toggle-pw="regConfirm">Show</button>
+              </div>
+              <span class="field-error" data-error-for="regConfirm"></span>
+            </div>
+          </div>
+
+          <div style="margin-top:1rem;">
+            <label class="checkbox-row">
+              <input type="checkbox" id="regTerms" required />
+              <span>I understand that LIFELINE complements (and does not replace) official emergency services (112) and that my exact address will be kept private from unverified users.</span>
+            </label>
+            <span class="field-error" data-error-for="regTerms"></span>
+          </div>
+
+          <div class="form-actions">
+            <span class="form-hint">Fields marked * are required.</span>
+            <button type="submit" class="btn btn-primary btn-lg" id="regSubmitBtn">Create Account</button>
+          </div>
+        </form>
+
+        <div class="auth-switch-link">
+          Already have an account? <a href="login.html">Log in here</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="../assets/js/i18n.js"></script>
+  <script src="../assets/js/auth-store.js"></script>
+  <script src="../assets/js/layout.js"></script>
+  <script>
+    (function () {
+      const auth = window.LIFELINE_AUTH;
+      const form = document.getElementById("registerForm");
+      const alertBox = document.getElementById("registerAlert");
+      const pwInput = document.getElementById("regPassword");
+      const pwFill = document.getElementById("pwMeterFill");
+      const pwLabel = document.getElementById("pwMeterLabel");
+      const skillsGroup = document.getElementById("volunteerSkillsGroup");
+      const orgGroup = document.getElementById("orgNameGroup");
+
+      function setError(id, msg) {
+        const el = document.getElementById(id);
+        const err = document.querySelector('[data-error-for="' + id + '"]');
+        if (el && el.type !== "checkbox") el.classList.toggle("is-invalid", Boolean(msg));
+        if (err) err.textContent = msg || "";
+      }
+
+      // Role cards visual toggle + dynamic fields
+      document.querySelectorAll('input[name="role"]').forEach((radio) => {
+        radio.addEventListener("change", () => {
+          document.querySelectorAll(".role-card").forEach((card) => {
+            card.classList.toggle("selected", card.getAttribute("data-role-card") === radio.value);
+          });
+          skillsGroup.hidden = radio.value !== "volunteer";
+          orgGroup.hidden = radio.value !== "organisation";
+          setError("regOrgName", "");
+        });
+      });
+
+      // Show/Hide password buttons
+      document.querySelectorAll("[data-toggle-pw]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = document.getElementById(btn.getAttribute("data-toggle-pw"));
+          const show = target.type === "password";
+          target.type = show ? "text" : "password";
+          btn.textContent = show ? "Hide" : "Show";
+        });
+      });
+
+      // Password strength meter
+      pwInput.addEventListener("input", () => {
+        const res = auth.evaluatePasswordStrength(pwInput.value);
+        pwFill.style.width = res.percent + "%";
+        pwFill.style.backgroundColor = res.color;
+        pwLabel.textContent = res.label;
+      });
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        alertBox.hidden = true;
+
+        const role = document.querySelector('input[name="role"]:checked').value;
+        const fullName = document.getElementById("regName").value.trim();
+        const phone = document.getElementById("regPhone").value.trim();
+        const email = document.getElementById("regEmail").value.trim();
+        const city = document.getElementById("regCity").value.trim();
+        const state = document.getElementById("regState").value.trim();
+        const preferredLang = document.getElementById("regLang").value;
+        const skills = document.getElementById("regSkills").value.trim();
+        const organisationName = document.getElementById("regOrgName").value.trim();
+        const password = pwInput.value;
+        const confirm = document.getElementById("regConfirm").value;
+        const terms = document.getElementById("regTerms").checked;
+
+        ["regName", "regPhone", "regEmail", "regCity", "regState", "regOrgName", "regPassword", "regConfirm", "regTerms"].forEach((id) => setError(id, ""));
+
+        let valid = true;
+        if (fullName.length < 2) {
+          setError("regName", "Enter your full name (at least 2 characters).");
+          valid = false;
+        }
+        if (phone.replace(/\D/g, "").length < 10) {
+          setError("regPhone", "Enter a valid phone number with at least 10 digits.");
+          valid = false;
+        }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          setError("regEmail", "Enter a valid email address.");
+          valid = false;
+        }
+        if (role === "organisation" && organisationName.length < 2) {
+          setError("regOrgName", "Please enter your organisation or NGO name.");
+          valid = false;
+        }
+        if (city.length < 2) {
+          setError("regCity", "Enter your city or town.");
+          valid = false;
+        }
+        if (state.length < 2) {
+          setError("regState", "Enter your state.");
+          valid = false;
+        }
+        if (password.length < 8) {
+          setError("regPassword", "Password must be at least 8 characters.");
+          valid = false;
+        }
+        if (confirm !== password) {
+          setError("regConfirm", "Passwords do not match.");
+          valid = false;
+        }
+        if (!terms) {
+          setError("regTerms", "Please confirm you understand the safety & privacy notice.");
+          valid = false;
+        }
+
+        if (!valid) return;
+
+        const btn = document.getElementById("regSubmitBtn");
+        btn.disabled = true;
+        btn.textContent = "Creating account...";
+
+        const result = await auth.register({
+          role,
+          fullName,
+          phone,
+          email,
+          city,
+          state,
+          preferredLang,
+          skills,
+          organisationName,
+          password
+        });
+
+        if (!result.ok) {
+          btn.disabled = false;
+          btn.textContent = "Create Account";
+          alertBox.hidden = false;
+          alertBox.className = "error-alert";
+          alertBox.textContent = result.error;
+          return;
+        }
+
+        auth.showToast("Account created! Redirecting to your dashboard...", "success");
+        setTimeout(() => {
+          window.location.href = "user-dashboard.html";
+        }, 550);
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Submit Resource Request — LIFELINE</title>
+  <meta name="description" content="Submit a request for food, drinking water, blood, medical supplies, shelter, clothing, or rescue equipment with smart matching and duplicate protection." />
+  <link rel="stylesheet" href="../assets/css/variables.css" />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <link rel="stylesheet" href="../assets/css/app.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <div class="utility-bar" role="region" aria-label="Official helplines and accessibility controls">
+    <div class="container utility-inner">
+      <div class="utility-helplines">
+        <strong>Official Helplines (India):</strong>
+        <span>Emergency: <strong>112</strong></span>
+        <span>Medical: <strong>108</strong></span>
+        <span>Fire: <strong>101</strong></span>
+        <span>Disaster Relief: <strong>1070 / 1077</strong></span>
+      </div>
+      <div class="utility-controls">
+        <button type="button" id="bandwidthToggle" class="bandwidth-toggle" aria-pressed="false">Low-Bandwidth: Off</button>
+        <div class="lang-switcher" role="group" aria-label="Select language">
+          <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="te" aria-pressed="false">తెలుగు</button>
+          <button type="button" class="lang-btn" data-lang="hi" aria-pressed="false">हिन्दी</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="../index.html" class="brand" aria-label="LIFELINE Home">
+        <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <rect width="40" height="40" rx="10" fill="#1D4ED8" />
+          <path d="M20 7L30 11.2V19.6C30 26.2 25.7 31.3 20 33.4C14.3 31.3 10 26.2 10 19.6V11.2L20 7Z" fill="#0B1F3A" stroke="#93C5FD" stroke-width="1.8" />
+          <path d="M13.5 20.5H17L19.2 15.8L21.8 24.4L23.8 20.5H26.5" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">LIFELINE</span>
+          <span class="brand-sub" data-i18n="brandSub">Emergency Management Platform</span>
+        </span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="emergency-intelligence.html">Intelligence</a></li>
+          <li><a href="safe-zones.html">Safe Zones</a></li>
+          <li><a href="resources.html">Resources</a></li>
+          <li><a href="resource-request.html" class="active">Request Aid</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </nav>
+
+      <div id="navActions" class="nav-actions"></div>
+
+      <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Toggle navigation menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobileDrawer" class="mobile-drawer" role="navigation" aria-label="Mobile navigation">
+      <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="resources.html">Resource Directory</a></li>
+        <li><a href="resource-request.html">Request Resources</a></li>
+        <li><a href="user-dashboard.html">Dashboard</a></li>
+      </ul>
+      <div id="mobileDrawerActions" class="mobile-drawer-actions"></div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="resources.html">Resources</a>
+          <span aria-hidden="true">/</span>
+          <span>Submit Resource Request</span>
+        </nav>
+        <h1>Request Essential Resources</h1>
+        <p>Submit a verified request for supplies, preview nearby matching centres instantly, and prevent duplicate requests automatically.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container split-2" style="align-items:start;">
+        <!-- Form Panel -->
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Resource Request Form</h2>
+              <p class="panel-subtitle">Exact addresses are masked from public &amp; unverified accounts.</p>
+            </div>
+            <span class="sample-tag">Phase 5 Live Demo</span>
+          </div>
+
+          <div id="reqAlert" hidden></div>
+
+          <form id="resourceReqForm" novalidate>
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label" for="reqName">Your Name / Household <span class="req">*</span></label>
+                <input class="form-control" type="text" id="reqName" placeholder="e.g., Ananya Rao" required />
+                <span class="field-error" data-error-for="reqName"></span>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="reqCategory">Resource Category <span class="req">*</span></label>
+                <select class="form-control" id="reqCategory"></select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="reqQty">Required Quantity <span class="req">*</span></label>
+                <input class="form-control" type="number" id="reqQty" min="1" value="10" required />
+                <span class="field-error" data-error-for="reqQty"></span>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="reqUnit">Unit <span class="req">*</span></label>
+                <input class="form-control" type="text" id="reqUnit" value="litres" placeholder="litres / meal packs / kits" required />
+                <span class="field-error" data-error-for="reqUnit"></span>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="reqUrgency">Urgency Level <span class="req">*</span></label>
+                <select class="form-control" id="reqUrgency">
+                  <option value="critical">Critical — Needed within hours</option>
+                  <option value="high">High — Needed today</option>
+                  <option value="medium" selected>Medium — Within 24–48 hrs</option>
+                  <option value="low">Low — Restocking / preparedness</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="reqArea">General Locality (Public-Safe) <span class="req">*</span></label>
+                <input class="form-control" type="text" id="reqArea" placeholder="e.g., Dwaraka Nagar" required />
+                <span class="field-error" data-error-for="reqArea"></span>
+              </div>
+
+              <div class="form-group span-2">
+                <label class="form-label" for="reqPrivateAddress">Exact Street Address (Private — Verified Orgs Only)</label>
+                <input class="form-control" type="text" id="reqPrivateAddress" placeholder="Door no., landmark (never shown publicly)" />
+                <span class="form-hint">Protected by LIFELINE's role-based privacy rule.</span>
+              </div>
+
+              <div class="form-group span-2">
+                <label class="form-label" for="reqNotes">Additional Requirements</label>
+                <textarea class="form-control" id="reqNotes" placeholder="e.g., infant formula needed, wheelchair access required, blood group O-"></textarea>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <a href="resources.html?tab=matching" class="btn btn-outline">View Matching Queue</a>
+              <button type="submit" class="btn btn-primary btn-lg">Submit Request</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Live Matching Preview + Tracker -->
+        <div style="display:grid;gap:1.5rem;align-content:start;">
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Live Nearby Match Preview</h2>
+                <p class="panel-subtitle">Updates automatically as you choose a category and quantity.</p>
+              </div>
+              <span class="badge badge-green">Smart Match</span>
+            </div>
+            <div id="liveMatchList" style="display:grid;gap:0.75rem;"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Recent Requests Status</h2>
+                <p class="panel-subtitle">Latest submitted &amp; matched requests (masked view).</p>
+              </div>
+              <span class="badge badge-slate" id="recentReqCount">0</span>
+            </div>
+            <ul id="recentReqList" class="notif-list"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none;padding-top:0;">
+        <span>&copy; 2026 LIFELINE Project — Phase 5 Request Form</span>
+        <span><a href="resources.html">Resource Directory</a> &middot; <a href="../index.html">Home</a> &middot; <a href="contact.html">Support</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/i18n.js"></script>
+  <script src="../assets/js/auth-store.js"></script>
+  <script src="../assets/js/resource-store.js"></script>
+  <script src="../assets/js/layout.js"></script>
+  <script>
+    (function () {
+      const auth = window.LIFELINE_AUTH;
+      const rs = window.LIFELINE_RESOURCES;
+
+      const DEFAULT_UNITS = {
+        food: "meal packs",
+        water: "litres",
+        blood: "units",
+        medical: "kits",
+        shelter: "beds",
+        clothing: "packs",
+        rescue_equipment: "sets"
+      };
+
+      const catSelect = document.getElementById("reqCategory");
+      catSelect.innerHTML = rs.CATEGORIES.map((c) => `<option value="${auth.escapeHtml(c.key)}">${auth.escapeHtml(c.label)}</option>`).join("");
+
+      const params = new URLSearchParams(window.location.search);
+      const preCat = params.get("category");
+      if (preCat && rs.CATEGORIES.some((c) => c.key === preCat)) {
+        catSelect.value = preCat;
+        document.getElementById("reqUnit").value = DEFAULT_UNITS[preCat] || "units";
+      }
+
+      const user = auth.getCurrentUser();
+      if (user) {
+        document.getElementById("reqName").value = user.fullName || "";
+        document.getElementById("reqArea").value = user.city || "";
+      }
+
+      function renderLiveMatches() {
+        const cat = catSelect.value;
+        const qty = Number(document.getElementById("reqQty").value) || 0;
+        const matches = rs.findBestMatches(cat, qty);
+        const box = document.getElementById("liveMatchList");
+        if (!matches.length) {
+          box.innerHTML = '<div class="demo-alert" style="margin:0;"><div>No <em>Available</em> or <em>Limited</em> providers found for this category right now. Your request will still enter the priority queue.</div></div>';
+          return;
+        }
+        box.innerHTML = matches.slice(0, 3).map((m) => {
+          const st = rs.STATUS_META[m.status] || rs.STATUS_META.available;
+          return `
+            <div style="border:1px solid var(--slate-200);border-radius:var(--radius-md);padding:0.8rem;background:var(--slate-50);">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.25rem;">
+                <strong style="font-size:var(--text-sm);color:var(--navy-900);">${auth.escapeHtml(m.name)}</strong>
+                <span class="badge ${st.badgeClass}">${st.label}</span>
+              </div>
+              <div style="font-size:var(--text-xs);color:var(--slate-600);">
+                Stock: <strong>${m.quantity} ${auth.escapeHtml(m.unit)}</strong> &middot; ${m.distanceKm.toFixed(1)} km &middot; Match Score: <strong>${m.matchScore}/100</strong>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      function renderRecentRequests() {
+        const reqs = rs.getRequests();
+        document.getElementById("recentReqCount").textContent = String(reqs.length);
+        document.getElementById("recentReqList").innerHTML = reqs.slice(0, 5).map((r) => {
+          const um = rs.URGENCY_META[r.urgency] || rs.URGENCY_META.medium;
+          return `
+            <li class="notif-item">
+              <div>
+                <strong><code>${auth.escapeHtml(r.id)}</code> &middot; ${auth.escapeHtml(rs.getCategoryLabel(r.category))}</strong>
+                <p>${r.quantity} ${auth.escapeHtml(r.unit)} in ${auth.escapeHtml(r.generalArea)}${r.matchedResourceName ? " → " + auth.escapeHtml(r.matchedResourceName) : ""}</p>
+                <time>${auth.escapeHtml(r.createdAt)}</time>
+              </div>
+              <div style="display:grid;gap:0.25rem;justify-items:end;">
+                <span class="badge ${um.badgeClass}">${um.label}</span>
+                <span class="badge badge-slate">${auth.escapeHtml(r.status)}</span>
+              </div>
+            </li>
+          `;
+        }).join("");
+      }
+
+      function setError(id, msg) {
+        const el = document.getElementById(id);
+        const err = document.querySelector(`[data-error-for="${id}"]`);
+        if (el) el.classList.toggle("is-invalid", Boolean(msg));
+        if (err) err.textContent = msg || "";
+      }
+
+      catSelect.addEventListener("change", () => {
+        document.getElementById("reqUnit").value = DEFAULT_UNITS[catSelect.value] || "units";
+        renderLiveMatches();
+      });
+      document.getElementById("reqQty").addEventListener("input", renderLiveMatches);
+
+      document.getElementById("resourceReqForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const alertBox = document.getElementById("reqAlert");
+        alertBox.hidden = true;
+        ["reqName", "reqQty", "reqUnit", "reqArea"].forEach((id) => setError(id, ""));
+
+        const requesterName = document.getElementById("reqName").value.trim();
+        const category = catSelect.value;
+        const quantity = Number(document.getElementById("reqQty").value);
+        const unit = document.getElementById("reqUnit").value.trim();
+        const urgency = document.getElementById("reqUrgency").value;
+        const generalArea = document.getElementById("reqArea").value.trim();
+        const privateAddress = document.getElementById("reqPrivateAddress").value.trim();
+        const notes = document.getElementById("reqNotes").value.trim();
+
+        let valid = true;
+        if (requesterName.length < 2) { setError("reqName", "Enter your name."); valid = false; }
+        if (!quantity || quantity < 1) { setError("reqQty", "Enter a quantity of at least 1."); valid = false; }
+        if (!unit) { setError("reqUnit", "Specify a unit."); valid = false; }
+        if (generalArea.length < 2) { setError("reqArea", "Enter your general locality."); valid = false; }
+        if (!valid) return;
+
+        const res = rs.createRequest({
+          requesterName,
+          requesterEmail: user ? user.email : requesterName,
+          category,
+          quantity,
+          unit,
+          urgency,
+          generalArea,
+          privateAddress,
+          notes
+        });
+
+        if (!res.ok) {
+          alertBox.hidden = false;
+          alertBox.className = "demo-alert";
+          alertBox.innerHTML = `<div><strong>Duplicate Request Detected:</strong> ${auth.escapeHtml(res.error)} Check the status tracker or <a href="resources.html?tab=matching" style="font-weight:700;text-decoration:underline;color:var(--orange-700);">open the matching queue</a>.</div>`;
+          auth.showToast("Duplicate request prevented (" + res.duplicate.id + ")", "warning");
+          return;
+        }
+
+        alertBox.hidden = false;
+        alertBox.className = "success-alert";
+        alertBox.innerHTML = `<div><strong>Request Submitted!</strong> Reference ID: <code>${auth.escapeHtml(res.request.id)}</code>. It is now prioritized in the <a href="resources.html?tab=matching" style="font-weight:700;text-decoration:underline;color:var(--green-700);">Matching Queue</a>.</div>`;
+        renderRecentRequests();
+        auth.showToast("Request " + res.request.id + " submitted!", "success");
+      });
+
+      renderLiveMatches();
+      renderRecentRequests();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Administrator Dashboard — LIFELINE</title>
+  <meta name="description" content="Admin verification queues for volunteers, NGOs, safe locations, and damage reports, plus official alert publishing and security audit log." />
+  <link rel="stylesheet" href="../assets/css/variables.css" />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <link rel="stylesheet" href="../assets/css/app.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <div class="utility-bar" role="region" aria-label="Official helplines and accessibility controls">
+    <div class="container utility-inner">
+      <div class="utility-helplines">
+        <strong>Official Helplines (India):</strong>
+        <span>Emergency: <strong>112</strong></span>
+        <span>Medical: <strong>108</strong></span>
+        <span>Fire: <strong>101</strong></span>
+        <span>Disaster Relief: <strong>1070 / 1077</strong></span>
+      </div>
+      <div class="utility-controls">
+        <button type="button" id="bandwidthToggle" class="bandwidth-toggle" aria-pressed="false">Low-Bandwidth: Off</button>
+        <div class="lang-switcher" role="group" aria-label="Select language">
+          <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="te" aria-pressed="false">తెలుగు</button>
+          <button type="button" class="lang-btn" data-lang="hi" aria-pressed="false">हिन्दी</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="../index.html" class="brand" aria-label="LIFELINE Home">
+        <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <rect width="40" height="40" rx="10" fill="#1D4ED8" />
+          <path d="M20 7L30 11.2V19.6C30 26.2 25.7 31.3 20 33.4C14.3 31.3 10 26.2 10 19.6V11.2L20 7Z" fill="#0B1F3A" stroke="#93C5FD" stroke-width="1.8" />
+          <path d="M13.5 20.5H17L19.2 15.8L21.8 24.4L23.8 20.5H26.5" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">LIFELINE</span>
+          <span class="brand-sub" data-i18n="brandSub">Emergency Management Platform</span>
+        </span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="admin-dashboard.html" class="active">Admin</a></li>
+          <li><a href="safe-zones.html">Safe Zones</a></li>
+          <li><a href="resources.html">Resources</a></li>
+          <li><a href="community.html">Community</a></li>
+          <li><a href="notifications.html">Notifications</a></li>
+        </ul>
+      </nav>
+
+      <div id="navActions" class="nav-actions"></div>
+
+      <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Toggle navigation menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobileDrawer" class="mobile-drawer" role="navigation" aria-label="Mobile navigation">
+      <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="admin-dashboard.html">Admin Dashboard</a></li>
+        <li><a href="user-dashboard.html">User Dashboard</a></li>
+        <li><a href="notifications.html">Notifications</a></li>
+      </ul>
+      <div id="mobileDrawerActions" class="mobile-drawer-actions"></div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <span>Admin Dashboard</span>
+        </nav>
+        <span class="badge badge-red" style="margin-bottom:0.6rem;">Phase 9 · Administrator Access &amp; Verification</span>
+        <h1>Administrator Control Centre</h1>
+        <p>Verify volunteers, NGOs, safe locations, and damage reports, publish source-backed emergency alerts, manage users, and review security safeguards.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <!-- Access Guard Banner -->
+        <div id="adminAccessBanner" class="demo-alert"></div>
+
+        <!-- Admin Controls (Shown when signed in as Admin, locked otherwise) -->
+        <div id="adminLockedPanel" class="panel" style="text-align:center;padding:3rem 1.5rem;" hidden>
+          <span class="badge badge-red" style="margin-bottom:0.75rem;">Restricted Route (RBAC)</span>
+          <h2 style="margin:0 0 0.5rem;color:var(--navy-900);">Administrator Sign-In Required</h2>
+          <p style="max-width:52ch;margin:0 auto 1.25rem;color:var(--slate-600);font-size:var(--text-sm);">
+            Only accounts with the <code>admin</code> role may verify volunteers, approve NGOs, validate safe zones, or publish official alerts. Sign in with the seeded demo admin account (<code>admin@lifeline.demo</code> / <code>Demo@1234</code>).
+          </p>
+          <a href="login.html?next=admin-dashboard.html" class="btn btn-primary btn-lg">Go to Login &rarr;</a>
+        </div>
+
+        <div id="adminWorkspace" hidden>
+          <!-- KPI Row -->
+          <div class="kpi-grid" style="margin-bottom:1.5rem;">
+            <div class="kpi-card">
+              <div class="kpi-label">Registered Users</div>
+              <div class="kpi-value" id="akUsers">0</div>
+              <div class="kpi-note">Password hashes stripped</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Pending Verifications</div>
+              <div class="kpi-value" style="color:var(--orange-700);" id="akPending">0</div>
+              <div class="kpi-note">Vols, NGOs, sites &amp; reports</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Open Resource Reqs</div>
+              <div class="kpi-value" style="color:var(--blue-700);" id="akResReq">0</div>
+              <div class="kpi-note">Awaiting provider match</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Published Alerts</div>
+              <div class="kpi-value" style="color:var(--red-700);" id="akAlerts">0</div>
+              <div class="kpi-note">Source-backed advisories</div>
+            </div>
+          </div>
+
+          <div class="tabs-bar" role="tablist" aria-label="Administrator tabs">
+            <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-atab="verify">Verification Queues</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-atab="alerts">Publish Alerts</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-atab="users">Users &amp; Audit Log</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-atab="security">Security Checklist</button>
+          </div>
+
+          <!-- TAB 1: Verification Queues -->
+          <div data-apanel="verify" style="display:grid;gap:1.5rem;">
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title">Pending Volunteers</h2>
+                  <p class="panel-subtitle">Approving allows coordinators to assign them in the Organisation Dashboard.</p>
+                </div>
+              </div>
+              <div id="qVolunteers" style="display:grid;gap:0.75rem;"></div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title">Pending Organisations / NGOs</h2>
+                  <p class="panel-subtitle">Approving allows them to receive supply donations and coordinate teams.</p>
+                </div>
+              </div>
+              <div id="qOrgs" style="display:grid;gap:0.75rem;"></div>
+            </div>
+
+            <div class="split-2" style="align-items:start;">
+              <div class="panel">
+                <div class="panel-header">
+                  <div>
+                    <h2 class="panel-title">Unverified Safe Locations</h2>
+                    <p class="panel-subtitle">Never labeled safe until Admin verifies source inspection.</p>
+                  </div>
+                </div>
+                <div id="qLocations" style="display:grid;gap:0.75rem;"></div>
+              </div>
+
+              <div class="panel">
+                <div class="panel-header">
+                  <div>
+                    <h2 class="panel-title">Damage Reports Review</h2>
+                    <p class="panel-subtitle">Inspect submitted post-disaster damage &amp; loss claims.</p>
+                  </div>
+                </div>
+                <div id="qReports" style="display:grid;gap:0.75rem;"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 2: Official Alert Publisher -->
+          <div data-apanel="alerts" hidden class="split-2" style="align-items:start;">
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title">Publish Verified Emergency Alert</h2>
+                  <p class="panel-subtitle">Source attribution is mandatory before publishing any alert or road closure.</p>
+                </div>
+              </div>
+              <div id="alertPubMsg" hidden></div>
+              <form id="publishAlertForm" novalidate>
+                <div class="form-group">
+                  <label class="form-label" for="alTitle">Alert Headline <span class="req">*</span></label>
+                  <input class="form-control" type="text" id="alTitle" placeholder="e.g., Heavy Rain Underpass Closure — Sector 9" required />
+                </div>
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label class="form-label" for="alType">Alert Type</label>
+                    <select class="form-control" id="alType">
+                      <option value="road_closure">Road Closure</option>
+                      <option value="hazard_warning">Hazard Warning</option>
+                      <option value="affected_area">Affected Area</option>
+                      <option value="all_clear">All Clear</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="alSev">Severity</label>
+                    <select class="form-control" id="alSev">
+                      <option value="critical">Critical</option>
+                      <option value="high" selected>High</option>
+                      <option value="warning">Warning</option>
+                      <option value="info">Info</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-group" style="margin-top:0.75rem;">
+                  <label class="form-label" for="alArea">Affected Area <span class="req">*</span></label>
+                  <input class="form-control" type="text" id="alArea" placeholder="e.g., Sector 9 Low-Lying Road" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="alSource">Verified Official Source <span class="req">*</span></label>
+                  <input class="form-control" type="text" id="alSource" placeholder="e.g., DDMA Control Room Bulletin #14" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="alDesc">Avoid Instructions / Advisory <span class="req">*</span></label>
+                  <textarea class="form-control" id="alDesc" placeholder="State clearly what areas to avoid and recommended verified alternative." required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Publish Verified Alert</button>
+              </form>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <h2 class="panel-title">Published Alerts Log</h2>
+              </div>
+              <ul id="publishedAlertsList" class="notif-list"></ul>
+            </div>
+          </div>
+
+          <!-- TAB 3: Users & Audit Log -->
+          <div data-apanel="users" hidden style="display:grid;gap:1.5rem;">
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title">Registered Accounts (Safe View)</h2>
+                  <p class="panel-subtitle">Password hashes are strictly excluded from every client response.</p>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Name</th>
+                      <th>Email</th>
+                      <th>Role</th>
+                      <th>Status</th>
+                      <th>Location</th>
+                    </tr>
+                  </thead>
+                  <tbody id="adminUsersBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <h2 class="panel-title">Admin Action Audit Log</h2>
+                <button type="button" class="btn btn-outline btn-sm" id="clearLogBtn">Clear Demo Log</button>
+              </div>
+              <ul id="auditLogList" class="notif-list"></ul>
+            </div>
+          </div>
+
+          <!-- TAB 4: Security & Reliability Checklist -->
+          <div data-apanel="security" hidden class="panel">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Platform Security &amp; Reliability Verification</h2>
+                <p class="panel-subtitle">Controls active across frontend and FastAPI backend.</p>
+              </div>
+              <span class="badge badge-green">Audited</span>
+            </div>
+            <div class="cards-grid-3">
+              <div class="info-card info-card-accent-green">
+                <h3>Password &amp; Token Security</h3>
+                <p>Salted <code>scrypt</code> / <code>Argon2</code> hashing (never plaintext), JWT Bearer auth with expiry, and password hashes stripped in <code>serialize_doc()</code>.</p>
+              </div>
+              <div class="info-card info-card-accent-green">
+                <h3>RBAC &amp; Rate Limiting</h3>
+                <p><code>require_roles()</code> protects Admin/Org endpoints. Sliding-window rate limit (20 req/min/IP) protects <code>/api/v1/auth/*</code>.</p>
+              </div>
+              <div class="info-card info-card-accent-green">
+                <h3>HTTP Security Headers</h3>
+                <p><code>X-Content-Type-Options: nosniff</code>, <code>X-Frame-Options: DENY</code>, and <code>Referrer-Policy</code> enforced via FastAPI middleware.</p>
+              </div>
+              <div class="info-card info-card-accent-blue">
+                <h3>Privacy Masking</h3>
+                <p>Public views hide household phone numbers and exact home addresses; only authorised coordinators see dispatch details.</p>
+              </div>
+              <div class="info-card info-card-accent-blue">
+                <h3>Verification-First Safety</h3>
+                <p>Unverified shelters show caution flags; unverified volunteers cannot be dispatched; alerts require official source attribution.</p>
+              </div>
+              <div class="info-card info-card-accent-blue">
+                <h3>XSS &amp; Upload Protection</h3>
+                <p>All dynamic HTML escapes untrusted input via <code>escapeHtml()</code>. Damage photo uploads restrict type (JPG/PNG/WEBP) and size (&le; 5 MB).</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none;padding-top:0;">
+        <span>&copy; 2026 LIFELINE Project — Phase 9 Admin Control Centre</span>
+        <span><a href="../index.html">Home</a> &middot; <a href="user-dashboard.html">Dashboard</a> &middot; <a href="notifications.html">Notifications</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/i18n.js"></script>
+  <script src="../assets/js/auth-store.js"></script>
+  <script src="../assets/js/safezone-data.js"></script>
+  <script src="../assets/js/resource-store.js"></script>
+  <script src="../assets/js/community-store.js"></script>
+  <script src="../assets/js/recovery-store.js"></script>
+  <script src="../assets/js/layout.js"></script>
+  <script>
+    (function () {
+      const auth = window.LIFELINE_AUTH;
+      const sz = window.LIFELINE_SAFEZONES;
+      const rs = window.LIFELINE_RESOURCES;
+      const cm = window.LIFELINE_COMMUNITY;
+      const rc = window.LIFELINE_RECOVERY;
+
+      const AUDIT_KEY = "lifeline_admin_audit_v1";
+      const ALERT_KEY = "lifeline_admin_alerts_v1";
+      const LOC_OVERRIDE_KEY = "lifeline_safezone_overrides_v1";
+
+      function readJson(k, fb) {
+        try { return JSON.parse(localStorage.getItem(k) || "null") || fb; } catch (_e) { return fb; }
+      }
+      function writeJson(k, v) {
+        localStorage.setItem(k, JSON.stringify(v));
+      }
+      function logAction(actor, action, detail) {
+        const list = readJson(AUDIT_KEY, []);
+        list.unshift({
+          actor,
+          action,
+          detail,
+          at: new Date().toLocaleString()
+        });
+        writeJson(AUDIT_KEY, list.slice(0, 40));
+      }
+
+      const user = auth.getCurrentUser();
+      const banner = document.getElementById("adminAccessBanner");
+      const locked = document.getElementById("adminLockedPanel");
+      const workspace = document.getElementById("adminWorkspace");
+
+      if (!user || user.role !== "admin") {
+        banner.className = "error-alert";
+        banner.innerHTML = '<div><strong>Access Control Enforced:</strong> This page requires the <code>admin</code> role.</div>';
+        locked.hidden = false;
+        workspace.hidden = true;
+        return;
+      }
+
+      banner.className = "success-alert";
+      banner.innerHTML = `<div><strong>Signed in as Administrator:</strong> ${auth.escapeHtml(user.fullName)} (<code>${auth.escapeHtml(user.email)}</code>). Actions below update local stores immediately and record an audit trail (API routes ready in <code>/api/v1/admin/*</code>).</div>`;
+      workspace.hidden = false;
+
+      // Tab switcher
+      document.querySelectorAll("[data-atab]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = btn.getAttribute("data-atab");
+          document.querySelectorAll("[data-atab]").forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle("active", active);
+            b.setAttribute("aria-selected", String(active));
+          });
+          document.querySelectorAll("[data-apanel]").forEach((p) => {
+            p.hidden = p.getAttribute("data-apanel") !== target;
+          });
+        });
+      });
+
+      function renderQueues() {
+        const vols = cm.getVolunteers();
+        const pendVols = vols.filter((v) => v.verificationStatus === "pending");
+
+        const orgs = cm.getOrgs();
+        const pendOrgs = orgs.filter((o) => o.verificationStatus === "pending");
+
+        const locOverrides = readJson(LOC_OVERRIDE_KEY, {});
+        const unverifiedLocs = sz.facilities.filter((f) => {
+          const status = locOverrides[f.id] || f.verificationStatus;
+          return status !== "verified" && status !== "rejected";
+        });
+
+        const reps = rc.getReports();
+        const pendReps = reps.filter((r) => r.verificationStatus === "submitted" || r.verificationStatus === "inspecting");
+
+        const users = auth.getAllUsersSafe();
+        const alerts = readJson(ALERT_KEY, sz.hazards.map((h) => ({
+          title: h.title,
+          type: h.type,
+          severity: h.severity,
+          area: h.area,
+          source: h.source,
+          desc: h.avoidAdvice,
+          at: h.lastUpdated
+        })));
+
+        document.getElementById("akUsers").textContent = String(users.length);
+        document.getElementById("akPending").textContent = String(pendVols.length + pendOrgs.length + unverifiedLocs.length + pendReps.length);
+        document.getElementById("akResReq").textContent = String(rs.getRequests().filter((r) => r.status === "submitted").length);
+        document.getElementById("akAlerts").textContent = String(alerts.length);
+
+        document.getElementById("qVolunteers").innerHTML = pendVols.length
+          ? pendVols.map((v) => `
+              <div class="notif-item">
+                <div>
+                  <strong>${auth.escapeHtml(v.name)}</strong>
+                  <p>${auth.escapeHtml(v.skills)} &middot; ${auth.escapeHtml(v.location)}</p>
+                </div>
+                <div style="display:flex;gap:0.4rem;">
+                  <button type="button" class="btn btn-primary btn-sm" data-decide="volunteer" data-id="${auth.escapeHtml(v.id)}" data-st="verified">Approve</button>
+                  <button type="button" class="btn btn-outline btn-sm" data-decide="volunteer" data-id="${auth.escapeHtml(v.id)}" data-st="rejected">Reject</button>
+                </div>
+              </div>`).join("")
+          : '<p style="margin:0;color:var(--slate-500);font-size:var(--text-sm);">All volunteers reviewed.</p>';
+
+        document.getElementById("qOrgs").innerHTML = pendOrgs.length
+          ? pendOrgs.map((o) => `
+              <div class="notif-item">
+                <div>
+                  <strong>${auth.escapeHtml(o.name)}</strong>
+                  <p>${auth.escapeHtml(o.type)} &middot; ${auth.escapeHtml((o.serviceAreas || []).join(", "))}</p>
+                </div>
+                <div style="display:flex;gap:0.4rem;">
+                  <button type="button" class="btn btn-primary btn-sm" data-decide="organisation" data-id="${auth.escapeHtml(o.id)}" data-st="verified">Verify NGO</button>
+                  <button type="button" class="btn btn-outline btn-sm" data-decide="organisation" data-id="${auth.escapeHtml(o.id)}" data-st="rejected">Reject</button>
+                </div>
+              </div>`).join("")
+          : '<p style="margin:0;color:var(--slate-500);font-size:var(--text-sm);">All organisations reviewed.</p>';
+
+        document.getElementById("qLocations").innerHTML = unverifiedLocs.length
+          ? unverifiedLocs.map((f) => `
+              <div class="notif-item">
+                <div>
+                  <strong>${auth.escapeHtml(f.name)}</strong>
+                  <p>${auth.escapeHtml(f.address)}</p>
+                </div>
+                <div style="display:flex;gap:0.4rem;">
+                  <button type="button" class="btn btn-primary btn-sm" data-decide="location" data-id="${auth.escapeHtml(f.id)}" data-st="verified">Verify</button>
+                  <button type="button" class="btn btn-outline btn-sm" data-decide="location" data-id="${auth.escapeHtml(f.id)}" data-st="rejected">Reject</button>
+                </div>
+              </div>`).join("")
+          : '<p style="margin:0;color:var(--slate-500);font-size:var(--text-sm);">No unverified locations pending.</p>';
+
+        document.getElementById("qReports").innerHTML = pendReps.length
+          ? pendReps.map((r) => `
+              <div class="notif-item">
+                <div>
+                  <strong><code>${auth.escapeHtml(r.id)}</code> &middot; ${auth.escapeHtml(r.damageType)} (${auth.escapeHtml(r.severity)})</strong>
+                  <p>${auth.escapeHtml(r.locationLabel)} — ${auth.escapeHtml(r.description)}</p>
+                </div>
+                <div style="display:flex;gap:0.4rem;">
+                  <button type="button" class="btn btn-primary btn-sm" data-decide="report" data-id="${auth.escapeHtml(r.id)}" data-st="verified">Verify</button>
+                  <button type="button" class="btn btn-outline btn-sm" data-decide="report" data-id="${auth.escapeHtml(r.id)}" data-st="rejected">Reject</button>
+                </div>
+              </div>`).join("")
+          : '<p style="margin:0;color:var(--slate-500);font-size:var(--text-sm);">All damage reports reviewed.</p>';
+
+        // Alerts list
+        document.getElementById("publishedAlertsList").innerHTML = alerts.map((a) => `
+          <li class="notif-item">
+            <div>
+              <strong>${auth.escapeHtml(a.title)}</strong>
+              <p>${auth.escapeHtml(a.desc)}</p>
+              <time>Area: ${auth.escapeHtml(a.area)} &middot; Source: ${auth.escapeHtml(a.source)} &middot; ${auth.escapeHtml(a.at)}</time>
+            </div>
+            <span class="badge ${a.severity === "critical" || a.severity === "high" ? "badge-red" : "badge-orange"}">${auth.escapeHtml(a.severity)}</span>
+          </li>`).join("");
+
+        // Users table
+        document.getElementById("adminUsersBody").innerHTML = users.map((u) => `
+          <tr>
+            <td><strong>${auth.escapeHtml(u.fullName)}</strong></td>
+            <td><code>${auth.escapeHtml(u.email)}</code></td>
+            <td><span class="badge ${auth.getRoleBadgeClass(u.role)}">${auth.escapeHtml(auth.getRoleLabel(u.role))}</span></td>
+            <td><span class="badge ${u.verificationStatus === "verified" ? "badge-green" : "badge-orange"}">${auth.escapeHtml(u.verificationStatus)}</span></td>
+            <td>${auth.escapeHtml([u.city, u.state].filter(Boolean).join(", ") || "—")}</td>
+          </tr>`).join("");
+
+        // Audit log
+        const logs = readJson(AUDIT_KEY, []);
+        document.getElementById("auditLogList").innerHTML = logs.length
+          ? logs.map((l) => `
+              <li class="notif-item">
+                <div>
+                  <strong>${auth.escapeHtml(l.action)}</strong>
+                  <p>${auth.escapeHtml(l.detail)}</p>
+                  <time>By ${auth.escapeHtml(l.actor)} &middot; ${auth.escapeHtml(l.at)}</time>
+                </div>
+              </li>`).join("")
+          : '<li class="notif-item"><p style="margin:0;color:var(--slate-500);">No admin actions logged yet in this session.</p></li>';
+      }
+
+      document.getElementById("adminWorkspace").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-decide]");
+        if (!btn) return;
+        const kind = btn.getAttribute("data-decide");
+        const id = btn.getAttribute("data-id");
+        const st = btn.getAttribute("data-st");
+
+        if (kind === "volunteer") {
+          const list = readJson("lifeline_volunteers_v1", []);
+          const item = list.find((x) => x.id === id);
+          if (item) { item.verificationStatus = st; writeJson("lifeline_volunteers_v1", list); }
+          logAction(user.email, "Volunteer " + st, "Volunteer ID " + id + " marked " + st + ".");
+        } else if (kind === "organisation") {
+          const list = readJson("lifeline_organisations_v1", []);
+          const item = list.find((x) => x.id === id);
+          if (item) { item.verificationStatus = st; writeJson("lifeline_organisations_v1", list); }
+          logAction(user.email, "Organisation " + st, "Organisation ID " + id + " marked " + st + ".");
+        } else if (kind === "location") {
+          const ov = readJson(LOC_OVERRIDE_KEY, {});
+          ov[id] = st;
+          writeJson(LOC_OVERRIDE_KEY, ov);
+          logAction(user.email, "Safe Location " + st, "Location ID " + id + " marked " + st + ".");
+        } else if (kind === "report") {
+          const list = readJson("lifeline_recovery_reports_v1", []);
+          const item = list.find((x) => x.id === id);
+          if (item) { item.verificationStatus = st; writeJson("lifeline_recovery_reports_v1", list); }
+          logAction(user.email, "Damage Report " + st, "Report ID " + id + " marked " + st + ".");
+        }
+
+        auth.showToast("Updated " + kind + " status to " + st + ".", "success");
+        renderQueues();
+      });
+
+      document.getElementById("publishAlertForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const box = document.getElementById("alertPubMsg");
+        const title = document.getElementById("alTitle").value.trim();
+        const area = document.getElementById("alArea").value.trim();
+        const source = document.getElementById("alSource").value.trim();
+        const desc = document.getElementById("alDesc").value.trim();
+
+        if (title.length < 4 || !area || !source || desc.length < 8) {
+          box.hidden = false;
+          box.className = "error-alert";
+          box.textContent = "Headline, affected area, verified official source, and instructions are all required.";
+          return;
+        }
+
+        const alerts = readJson(ALERT_KEY, sz.hazards.map((h) => ({
+          title: h.title,
+          type: h.type,
+          severity: h.severity,
+          area: h.area,
+          source: h.source,
+          desc: h.avoidAdvice,
+          at: h.lastUpdated
+        })));
+        alerts.unshift({
+          title,
+          type: document.getElementById("alType").value,
+          severity: document.getElementById("alSev").value,
+          area,
+          source,
+          desc,
+          at: new Date().toLocaleString()
+        });
+        writeJson(ALERT_KEY, alerts);
+        logAction(user.email, "Alert Published", title + " (Source: " + source + ")");
+        e.target.reset();
+        box.hidden = false;
+        box.className = "success-alert";
+        box.textContent = "Verified alert published and added to the log.";
+        auth.showToast("Emergency alert published.", "success");
+        renderQueues();
+      });
+
+      document.getElementById("clearLogBtn").addEventListener("click", () => {
+        writeJson(AUDIT_KEY, []);
+        renderQueues();
+      });
+
+      renderQueues();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>User Dashboard — LIFELINE</title>
+  <meta name="description" content="Personal LIFELINE dashboard for emergency preparedness, resource requests, notifications, and recovery tracking." />
+  <link rel="stylesheet" href="../assets/css/variables.css" />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <link rel="stylesheet" href="../assets/css/app.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <div class="utility-bar" role="region" aria-label="Official helplines and accessibility controls">
+    <div class="container utility-inner">
+      <div class="utility-helplines">
+        <strong>Official Helplines (India):</strong>
+        <span>Emergency: <strong>112</strong></span>
+        <span>Medical: <strong>108</strong></span>
+        <span>Fire: <strong>101</strong></span>
+        <span>Disaster Relief: <strong>1070 / 1077</strong></span>
+      </div>
+      <div class="utility-controls">
+        <button type="button" id="bandwidthToggle" class="bandwidth-toggle" aria-pressed="false">Low-Bandwidth: Off</button>
+        <div class="lang-switcher" role="group" aria-label="Select language">
+          <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="te" aria-pressed="false">తెలుగు</button>
+          <button type="button" class="lang-btn" data-lang="hi" aria-pressed="false">हिन्दी</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="../index.html" class="brand" aria-label="LIFELINE Home">
+        <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <rect width="40" height="40" rx="10" fill="#1D4ED8" />
+          <path d="M20 7L30 11.2V19.6C30 26.2 25.7 31.3 20 33.4C14.3 31.3 10 26.2 10 19.6V11.2L20 7Z" fill="#0B1F3A" stroke="#93C5FD" stroke-width="1.8" />
+          <path d="M13.5 20.5H17L19.2 15.8L21.8 24.4L23.8 20.5H26.5" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">LIFELINE</span>
+          <span class="brand-sub" data-i18n="brandSub">Emergency Management Platform</span>
+        </span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="user-dashboard.html" class="active">Dashboard</a></li>
+          <li><a href="profile.html">Profile</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div id="navActions" class="nav-actions"></div>
+
+      <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Toggle navigation menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobileDrawer" class="mobile-drawer" role="navigation" aria-label="Mobile navigation">
+      <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="user-dashboard.html">Dashboard</a></li>
+        <li><a href="profile.html">User Profile</a></li>
+        <li><a href="about.html">About LIFELINE</a></li>
+        <li><a href="contact.html">Contact &amp; Support</a></li>
+      </ul>
+      <div id="mobileDrawerActions" class="mobile-drawer-actions"></div>
+    </div>
+  </header>
+
+  <main id="main-content" class="dashboard-wrap">
+    <div class="container dashboard-layout">
+      <!-- Sidebar -->
+      <aside class="dash-sidebar" aria-label="Dashboard navigation">
+        <div class="dash-user-card">
+          <div id="sideAvatar" class="avatar-circle">U</div>
+          <div class="dash-user-meta">
+            <strong id="sideUserName">Loading...</strong>
+            <span id="sideUserRole">General User</span>
+          </div>
+        </div>
+
+        <ul class="dash-nav">
+          <li><a href="user-dashboard.html" class="active">Overview</a></li>
+          <li><a href="profile.html">My Profile &amp; Privacy</a></li>
+          <li><a href="#requestsSection">My Requests <span class="badge badge-blue">3</span></a></li>
+          <li><a href="#checklistSection">Readiness Checklist</a></li>
+          <li><a href="notifications.html">Notifications <span class="badge badge-orange" id="sideUnreadCount">3</span></a></li>
+          <li><a href="admin-dashboard.html">Admin Centre</a></li>
+          <li class="dash-nav-sep" role="separator"></li>
+          <li><a href="emergency-intelligence.html">Emergency Intelligence</a></li>
+          <li><a href="safe-zones.html">Safe-Zone Finder</a></li>
+          <li><a href="resources.html">Resource Management</a></li>
+          <li><a href="community.html">Community Assistance</a></li>
+          <li><a href="organisation-dashboard.html">Org Dashboard</a></li>
+          <li><a href="about.html">Platform Roadmap</a></li>
+          <li><a href="contact.html">Contact &amp; Support</a></li>
+          <li class="dash-nav-sep" role="separator"></li>
+          <li><button type="button" data-action="logout" style="color:#FCA5A5;">Log Out</button></li>
+        </ul>
+      </aside>
+
+      <!-- Main Dashboard Area -->
+      <div class="dash-main">
+        <!-- Welcome Banner -->
+        <section class="dash-welcome">
+          <div>
+            <div style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;">
+              <span id="welcomeRoleBadge" class="badge badge-blue">General User</span>
+              <span id="welcomeVerifyBadge" class="badge badge-green">Verified</span>
+              <span class="sample-tag">Phase 2 Demo</span>
+            </div>
+            <h1 id="welcomeHeading">Welcome to LIFELINE</h1>
+            <p id="welcomeLocation">Prepared Before. Protected During. Supported After.</p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:0.6rem;">
+            <a href="profile.html" class="btn btn-outline-light btn-sm">Edit Profile</a>
+            <a href="emergency-intelligence.html" class="btn btn-white btn-sm">Emergency Guides</a>
+          </div>
+        </section>
+
+        <!-- Role-specific alert banner (e.g., pending verification) -->
+        <div id="roleNoticeBanner" hidden></div>
+
+        <!-- KPI Summary Row -->
+        <section class="kpi-grid" aria-label="Account summary metrics">
+          <div class="kpi-card">
+            <div class="kpi-label">Active Requests</div>
+            <div class="kpi-value">3</div>
+            <div class="kpi-note">Sample entries (live in Phase 8)</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Readiness Score</div>
+            <div class="kpi-value" id="kpiReadiness">40%</div>
+            <div class="kpi-note" id="kpiReadinessNote">2 of 5 checklist items done</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Unread Alerts</div>
+            <div class="kpi-value" id="kpiUnread">3</div>
+            <div class="kpi-note">Official &amp; request updates</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Privacy Status</div>
+            <div class="kpi-value" style="font-size:1.4rem;color:var(--green-700);margin:0.5rem 0;" id="kpiPrivacy">Protected</div>
+            <div class="kpi-note">Exact address masked publicly</div>
+          </div>
+        </section>
+
+        <!-- Quick Actions to 5 Modules -->
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Quick Access — Five Core Modules</h2>
+              <p class="panel-subtitle">Navigate between emergency readiness, safe zones, resources, community help, and recovery.</p>
+            </div>
+          </div>
+          <div class="quick-grid">
+            <a href="emergency-intelligence.html" class="quick-card">
+              <span class="badge badge-green" style="align-self:flex-start;">Module 1 · Live</span>
+              <strong>Emergency Intelligence</strong>
+              <span>All 10 hazard guides in EN, తెలుగు &amp; हिन्दी, checklists &amp; quiz.</span>
+            </a>
+            <a href="safe-zones.html" class="quick-card">
+              <span class="badge badge-green" style="align-self:flex-start;">Module 2 · Live</span>
+              <strong>Smart Safe-Zone Finder</strong>
+              <span>Verified hospitals, shelters, interactive map &amp; hazard zones.</span>
+            </a>
+            <a href="resources.html" class="quick-card">
+              <span class="badge badge-green" style="align-self:flex-start;">Module 3 · Live</span>
+              <strong>Resource Management</strong>
+              <span>7-category stock tracker, requests &amp; priority matching.</span>
+            </a>
+            <a href="community.html" class="quick-card">
+              <span class="badge badge-green" style="align-self:flex-start;">Module 4 · Live</span>
+              <strong>Community Assistance</strong>
+              <span>Verified volunteers, NGO directory, help requests &amp; donations.</span>
+            </a>
+            <a href="recovery.html" class="quick-card">
+              <span class="badge badge-green" style="align-self:flex-start;">Module 5 · Live</span>
+              <strong>Recovery Management</strong>
+              <span>Rehab services, relief schemes, checklists &amp; damage reports.</span>
+            </a>
+            <a href="profile.html" class="quick-card">
+              <span class="badge badge-blue" style="align-self:flex-start;">Account · Live</span>
+              <strong>Profile &amp; Privacy Settings</strong>
+              <span>Manage language, notification alerts &amp; address masking.</span>
+            </a>
+          </div>
+        </section>
+
+        <!-- Secondary Row: Checklist + Notifications -->
+        <div class="split-2">
+          <section id="checklistSection" class="panel">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Family Preparedness Checklist</h2>
+                <p class="panel-subtitle">Progress saves automatically in your browser.</p>
+              </div>
+              <span class="badge badge-blue" id="checklistBadge">2 / 5 Done</span>
+            </div>
+
+            <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40" id="checklistBar">
+              <div class="progress-fill" id="checklistFill" style="width:40%;"></div>
+            </div>
+
+            <div id="checklistItems" style="display:grid;gap:0.75rem;margin-top:1rem;"></div>
+          </section>
+
+          <section id="notificationsSection" class="panel">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Recent Notifications</h2>
+                <p class="panel-subtitle">Sample alerts &amp; updates (connected to backend in Phase 8).</p>
+              </div>
+              <a href="notifications.html" class="btn btn-outline btn-sm">Open Centre</a>
+              <button type="button" class="btn btn-outline btn-sm" id="markAllReadBtn">Mark all read</button>
+            </div>
+            <ul id="notifList" class="notif-list"></ul>
+          </section>
+        </div>
+
+        <!-- Sample Active Requests Table -->
+        <section id="requestsSection" class="panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Tracked Requests &amp; Reports (Sample Preview)</h2>
+              <p class="panel-subtitle">Shows how resource requests, community help, and recovery claims appear in one view.</p>
+            </div>
+            <span class="sample-tag">Sample Data</span>
+          </div>
+
+          <div class="filter-pills" style="margin-bottom:1rem;" role="group" aria-label="Filter tracked requests">
+            <button type="button" class="filter-pill active" data-req-filter="all">All (3)</button>
+            <button type="button" class="filter-pill" data-req-filter="Resource">Resource</button>
+            <button type="button" class="filter-pill" data-req-filter="Assistance">Assistance</button>
+            <button type="button" class="filter-pill" data-req-filter="Recovery">Recovery</button>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Request ID</th>
+                  <th>Module</th>
+                  <th>Summary</th>
+                  <th>Status</th>
+                  <th>Last Updated</th>
+                </tr>
+              </thead>
+              <tbody id="requestsTbody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none;padding-top:0;">
+        <span>&copy; 2026 LIFELINE Project — Phase 2 Dashboard</span>
+        <span><a href="../index.html">Home</a> &middot; <a href="profile.html">Profile</a> &middot; <a href="contact.html">Support</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/i18n.js"></script>
+  <script src="../assets/js/auth-store.js"></script>
+  <script src="../assets/js/layout.js"></script>
+  <script>
+    (function () {
+      const auth = window.LIFELINE_AUTH;
+      const user = auth.requireAuth("login.html");
+      if (!user) return;
+
+      // Populate user header & sidebar
+      const initials = auth.getInitials(user.fullName);
+      const roleLabel = auth.getRoleLabel(user.role);
+      const roleClass = auth.getRoleBadgeClass(user.role);
+
+      document.getElementById("sideAvatar").textContent = initials;
+      document.getElementById("sideUserName").textContent = user.fullName;
+      document.getElementById("sideUserRole").textContent = roleLabel;
+      document.getElementById("welcomeHeading").textContent = "Welcome, " + user.fullName;
+      document.getElementById("welcomeLocation").textContent =
+        [user.city, user.state].filter(Boolean).join(", ") || "Location not set yet";
+
+      const roleBadge = document.getElementById("welcomeRoleBadge");
+      roleBadge.textContent = roleLabel;
+      roleBadge.className = "badge " + roleClass;
+
+      const verifyBadge = document.getElementById("welcomeVerifyBadge");
+      if (user.verificationStatus === "verified") {
+        verifyBadge.textContent = "Verified Account";
+        verifyBadge.className = "badge badge-green";
+      } else {
+        verifyBadge.textContent = "Pending Verification";
+        verifyBadge.className = "badge badge-orange";
+      }
+
+      document.getElementById("kpiPrivacy").textContent = user.privacyMaskAddress ? "Protected" : "Standard";
+
+      // Show role-specific notice
+      const roleNotice = document.getElementById("roleNoticeBanner");
+      if (user.verificationStatus === "pending") {
+        roleNotice.hidden = false;
+        roleNotice.className = "demo-alert";
+        roleNotice.innerHTML =
+          "<div><strong>Account Verification Pending:</strong> Your " +
+          auth.escapeHtml(roleLabel) +
+          " profile must be verified by an administrator (Phase 9) before accepting field assignments or publishing public resources.</div>";
+      } else if (user.role === "volunteer") {
+        roleNotice.hidden = false;
+        roleNotice.className = "info-alert";
+        roleNotice.innerHTML =
+          "<div><strong>Volunteer Skills:</strong> " +
+          auth.escapeHtml(user.skills || "Not listed yet — update in Profile.") +
+          " — Volunteer assignment portal arrives in Phase 6.</div>";
+      } else if (user.role === "organisation") {
+        roleNotice.hidden = false;
+        roleNotice.className = "info-alert";
+        roleNotice.innerHTML =
+          "<div><strong>Organisation Profile:</strong> " +
+          auth.escapeHtml(user.organisationName || user.fullName) +
+          " — Inventory &amp; volunteer coordination portal arrives in Phase 5–6.</div>";
+      }
+
+      // Interactive preparedness checklist saved per user
+      const CHECKLIST_KEY = "lifeline_checklist_" + user.id;
+      const defaultTasks = [
+        { id: "c1", label: "Save official helplines (112, 108, 101, 1070) in phone favourites", done: true },
+        { id: "c2", label: "Identify 2 nearest verified hospitals or elevated shelters", done: true },
+        { id: "c3", label: "Prepare 72-hour drinking water, dry food & first-aid kit", done: false },
+        { id: "c4", label: "Store waterproof copies of IDs, prescriptions & insurance papers", done: false },
+        { id: "c5", label: "Agree on an out-of-area family check-in contact", done: false }
+      ];
+      let checklist = defaultTasks;
+      try {
+        const stored = JSON.parse(localStorage.getItem(CHECKLIST_KEY) || "null");
+        if (Array.isArray(stored) && stored.length === defaultTasks.length) checklist = stored;
+      } catch (_e) {}
+
+      function renderChecklist() {
+        const doneCount = checklist.filter((t) => t.done).length;
+        const pct = Math.round((doneCount / checklist.length) * 100);
+        document.getElementById("checklistBadge").textContent = doneCount + " / " + checklist.length + " Done";
+        document.getElementById("kpiReadiness").textContent = pct + "%";
+        document.getElementById("kpiReadinessNote").textContent = doneCount + " of " + checklist.length + " checklist items done";
+        document.getElementById("checklistFill").style.width = pct + "%";
+        document.getElementById("checklistBar").setAttribute("aria-valuenow", String(pct));
+
+        document.getElementById("checklistItems").innerHTML = checklist
+          .map(
+            (t) => `
+          <label class="checkbox-row" style="padding:0.55rem 0.7rem;border:1px solid var(--slate-200);border-radius:var(--radius-md);background:${t.done ? "var(--green-50)" : "var(--white)"};">
+            <input type="checkbox" data-task-id="${auth.escapeHtml(t.id)}" ${t.done ? "checked" : ""} />
+            <span style="font-size:var(--text-sm);${t.done ? "text-decoration:line-through;color:var(--slate-500);" : "color:var(--slate-900);"}">${auth.escapeHtml(t.label)}</span>
+          </label>`
+          )
+          .join("");
+      }
+
+      document.getElementById("checklistItems").addEventListener("change", (e) => {
+        const id = e.target.getAttribute("data-task-id");
+        if (!id) return;
+        checklist = checklist.map((t) => (t.id === id ? Object.assign({}, t, { done: e.target.checked }) : t));
+        localStorage.setItem(CHECKLIST_KEY, JSON.stringify(checklist));
+        renderChecklist();
+      });
+
+      // Sample Notifications
+      let notifications = [
+        {
+          id: "n1",
+          title: "Weather Advisory Preview (Sample)",
+          body: "Heavy rain alert advisory format — live SDMA/IMD feeds connect in Phase 8.",
+          time: "Today, 10:30 IST",
+          unread: true
+        },
+        {
+          id: "n2",
+          title: "Resource Request Matched (Sample)",
+          body: "REQ-RES-104 matched with Municipal Water Refill Station — Sector 4.",
+          time: "Today, 09:15 IST",
+          unread: true
+        },
+        {
+          id: "n3",
+          title: "Welcome to LIFELINE Phase 2",
+          body: "Review your Privacy & Language preferences in My Profile.",
+          time: "Just now",
+          unread: true
+        }
+      ];
+
+      function renderNotifications() {
+        const unread = notifications.filter((n) => n.unread).length;
+        document.getElementById("kpiUnread").textContent = String(unread);
+        const sideCount = document.getElementById("sideUnreadCount");
+        sideCount.textContent = String(unread);
+        sideCount.style.display = unread ? "inline-flex" : "none";
+
+        document.getElementById("notifList").innerHTML = notifications
+          .map(
+            (n) => `
+          <li class="notif-item ${n.unread ? "unread" : ""}">
+            <div>
+              <strong>${auth.escapeHtml(n.title)}</strong>
+              <p>${auth.escapeHtml(n.body)}</p>
+              <time>${auth.escapeHtml(n.time)}</time>
+            </div>
+            ${n.unread ? `<button type="button" class="btn btn-outline btn-sm" data-read-id="${n.id}">Read</button>` : '<span class="badge badge-slate">Read</span>'}
+          </li>`
+          )
+          .join("");
+      }
+
+      document.getElementById("notifList").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-read-id]");
+        if (!btn) return;
+        const id = btn.getAttribute("data-read-id");
+        notifications = notifications.map((n) => (n.id === id ? Object.assign({}, n, { unread: false }) : n));
+        renderNotifications();
+      });
+
+      document.getElementById("markAllReadBtn").addEventListener("click", () => {
+        notifications = notifications.map((n) => Object.assign({}, n, { unread: false }));
+        renderNotifications();
+        auth.showToast("All notifications marked as read.", "success");
+      });
+
+      // Sample Tracked Requests Table
+      const sampleRequests = [
+        {
+          id: "REQ-RES-104",
+          module: "Resource",
+          summary: "Drinking Water — 20L canisters (x3)",
+          status: "Matched",
+          statusClass: "badge-green",
+          updated: "2026-12-30 11:45 IST"
+        },
+        {
+          id: "REQ-AST-029",
+          module: "Assistance",
+          summary: "Transport help for elderly clinic check-up",
+          status: "Under Review",
+          statusClass: "badge-orange",
+          updated: "2026-12-30 09:20 IST"
+        },
+        {
+          id: "REQ-REC-011",
+          module: "Recovery",
+          summary: "Roof seepage damage report (2 photos attached)",
+          status: "Submitted",
+          statusClass: "badge-blue",
+          updated: "2026-12-29 17:10 IST"
+        }
+      ];
+
+      function renderRequests(filter) {
+        const rows = filter === "all" ? sampleRequests : sampleRequests.filter((r) => r.module === filter);
+        document.getElementById("requestsTbody").innerHTML = rows
+          .map(
+            (r) => `
+          <tr>
+            <td><code>${auth.escapeHtml(r.id)}</code></td>
+            <td>${auth.escapeHtml(r.module)}</td>
+            <td>${auth.escapeHtml(r.summary)}</td>
+            <td><span class="badge ${r.statusClass}">${auth.escapeHtml(r.status)}</span></td>
+            <td style="color:var(--slate-500);font-size:var(--text-xs);">${auth.escapeHtml(r.updated)}</td>
+          </tr>`
+          )
+          .join("");
+      }
+
+      document.querySelectorAll("[data-req-filter]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("[data-req-filter]").forEach((b) => b.classList.toggle("active", b === btn));
+          renderRequests(btn.getAttribute("data-req-filter"));
+        });
+      });
+
+      renderChecklist();
+      renderNotifications();
+      renderRequests("all");
+    })();
+  </script>
+</body>
+</html>

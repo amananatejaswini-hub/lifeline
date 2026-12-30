@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Emergency Intelligence — LIFELINE</title>
+  <meta name="description" content="Explore all 10 emergency categories with multilingual Before, During, and After safety guidance, interactive checklists, and a preparedness quiz." />
+  <link rel="stylesheet" href="../assets/css/variables.css" />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <link rel="stylesheet" href="../assets/css/app.css" />
+  <link rel="stylesheet" href="../assets/css/intelligence.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <div class="utility-bar" role="region" aria-label="Official helplines and accessibility controls">
+    <div class="container utility-inner">
+      <div class="utility-helplines">
+        <strong>Official Helplines (India):</strong>
+        <span>Emergency: <strong>112</strong></span>
+        <span>Medical: <strong>108</strong></span>
+        <span>Fire: <strong>101</strong></span>
+        <span>Disaster Relief: <strong>1070 / 1077</strong></span>
+      </div>
+      <div class="utility-controls">
+        <button type="button" id="bandwidthToggle" class="bandwidth-toggle" aria-pressed="false">Low-Bandwidth: Off</button>
+        <div class="lang-switcher" role="group" aria-label="Select language">
+          <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="te" aria-pressed="false">తెలుగు</button>
+          <button type="button" class="lang-btn" data-lang="hi" aria-pressed="false">हिन्दी</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="../index.html" class="brand" aria-label="LIFELINE Home">
+        <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <rect width="40" height="40" rx="10" fill="#1D4ED8" />
+          <path d="M20 7L30 11.2V19.6C30 26.2 25.7 31.3 20 33.4C14.3 31.3 10 26.2 10 19.6V11.2L20 7Z" fill="#0B1F3A" stroke="#93C5FD" stroke-width="1.8" />
+          <path d="M13.5 20.5H17L19.2 15.8L21.8 24.4L23.8 20.5H26.5" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">LIFELINE</span>
+          <span class="brand-sub" data-i18n="brandSub">Emergency Management Platform</span>
+        </span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="emergency-intelligence.html" class="active">Intelligence</a></li>
+          <li><a href="../index.html#resources">Resources</a></li>
+          <li><a href="../index.html#community">Community</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div id="navActions" class="nav-actions"></div>
+
+      <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Toggle navigation menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobileDrawer" class="mobile-drawer" role="navigation" aria-label="Mobile navigation">
+      <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="emergency-intelligence.html">Emergency Intelligence</a></li>
+        <li><a href="user-dashboard.html">Dashboard</a></li>
+        <li><a href="about.html">About LIFELINE</a></li>
+        <li><a href="contact.html">Contact &amp; Support</a></li>
+      </ul>
+      <div id="mobileDrawerActions" class="mobile-drawer-actions"></div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <span>Emergency Intelligence</span>
+        </nav>
+        <span class="badge badge-blue" id="hubEyebrow" style="margin-bottom:0.65rem;">Module 1 · Emergency Intelligence</span>
+        <h1 id="hubTitle">Understand Every Emergency Before It Happens</h1>
+        <p id="hubSubtitle">Simple, step-by-step safety guides across 10 emergency categories in English, Telugu, and Hindi — with verified source notes and last-updated timestamps.</p>
+
+        <div class="details-actions">
+          <a href="#categories" class="btn btn-primary btn-sm">Browse 10 Categories</a>
+          <a href="#checklist" class="btn btn-outline-light btn-sm">Go-Bag Checklist</a>
+          <a href="#quiz" class="btn btn-outline-light btn-sm">Preparedness Quiz</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="categories" class="section">
+      <div class="container">
+        <div class="info-alert">
+          <div>
+            <strong>Multilingual &amp; Source-Verified:</strong> Switch between <strong>EN / తెలుగు / हिन्दी</strong> in the top bar at any time. Entries tagged <span class="sample-tag">Sample Data</span> are structured educational guides for Phase 3; live official alerts connect in Phase 8.
+          </div>
+        </div>
+
+        <!-- Search & Filter Toolbar -->
+        <div class="intel-toolbar">
+          <div class="intel-search-wrap">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+            <input type="search" id="searchInput" class="intel-search" placeholder="Search floods, fire, chemical, road..." aria-label="Search emergency categories" />
+          </div>
+
+          <div class="intel-filters">
+            <select id="groupFilter" class="intel-select" aria-label="Filter by category group">
+              <option value="all">All Groups (10)</option>
+              <option value="natural">Natural Disasters (4)</option>
+              <option value="safety">Safety &amp; Medical (3)</option>
+              <option value="industrial">Industrial &amp; Local (3)</option>
+            </select>
+
+            <select id="riskFilter" class="intel-select" aria-label="Filter by risk level">
+              <option value="all">All Risk Levels</option>
+              <option value="critical">Critical Risk</option>
+              <option value="high">High Risk</option>
+              <option value="moderate">Moderate Risk</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="categoryCount" style="font-size:var(--text-xs);color:var(--slate-500);margin-bottom:1rem;font-weight:600;"></div>
+
+        <!-- All 10 Emergency Category Cards -->
+        <div id="hazardGrid" class="hazard-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- Awareness Section: Interactive Checklist & Quiz -->
+    <section class="section section-alt">
+      <div class="container split-2" style="align-items:start;">
+        <!-- Emergency Go-Bag Checklist -->
+        <div id="checklist" class="panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title" id="checklistTitle">Emergency Go-Bag &amp; Preparedness Checklist</h2>
+              <p class="panel-subtitle">Tick items as you pack them. Progress is saved in your browser.</p>
+            </div>
+            <span class="badge badge-green" id="bagProgressBadge">0 / 8</span>
+          </div>
+
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="bagBar">
+            <div class="progress-fill" id="bagFill" style="width:0%;"></div>
+          </div>
+
+          <div id="bagList" class="step-check-list" style="margin-top:1rem;"></div>
+
+          <div style="margin-top:1rem;display:flex;justify-content:flex-end;">
+            <button type="button" class="btn btn-outline btn-sm" id="resetBagBtn">Reset Checklist</button>
+          </div>
+        </div>
+
+        <!-- Interactive Preparedness Quiz -->
+        <div id="quiz" class="quiz-card">
+          <div class="panel-header" style="margin-bottom:1rem;">
+            <div>
+              <h2 class="panel-title" id="quizTitle">Quick Emergency Preparedness Quiz</h2>
+              <p class="panel-subtitle">8 practical questions to test your readiness.</p>
+            </div>
+            <span class="badge badge-blue">Awareness</span>
+          </div>
+
+          <div id="quizArea"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Educational References -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Educational Resources</span>
+          <h2 class="section-title">Official Guidance Sources</h2>
+          <p class="section-subtitle">Always verify active warnings with authorised national and state disaster-management bodies.</p>
+        </div>
+
+        <div class="cards-grid-4">
+          <article class="info-card info-card-accent-blue">
+            <h3>NDMA</h3>
+            <p>National Disaster Management Authority public handbooks for floods, earthquakes, cyclones, and chemical safety.</p>
+            <div class="meta-lines"><span><strong>Role:</strong> National Policy &amp; Guides</span></div>
+          </article>
+          <article class="info-card info-card-accent-orange">
+            <h3>IMD</h3>
+            <p>India Meteorological Department weather forecasts, heatwave alerts, rainfall codes, and cyclone bulletins.</p>
+            <div class="meta-lines"><span><strong>Role:</strong> Official Weather Warnings</span></div>
+          </article>
+          <article class="info-card info-card-accent-red">
+            <h3>Indian Red Cross</h3>
+            <p>Practical first-aid, CPR awareness, blood donation networks, and emergency health response fundamentals.</p>
+            <div class="meta-lines"><span><strong>Role:</strong> First Aid &amp; Blood Services</span></div>
+          </article>
+          <article class="info-card info-card-accent-green">
+            <h3>SDMA / DDMA</h3>
+            <p>State and District Disaster Management Authorities coordinating shelters, road closures, and local helplines (1070 / 1077).</p>
+            <div class="meta-lines"><span><strong>Role:</strong> Local Advisories &amp; Relief</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-disclaimer">
+        <strong>Important Disclaimer:</strong> LIFELINE Emergency Intelligence guides are for educational preparedness and do <strong>not</strong> replace instructions from official emergency responders. Call <strong>112</strong> (or <strong>108 / 101</strong>) in immediate danger.
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 LIFELINE Project — Phase 3</span>
+        <span><a href="../index.html">Home</a> &middot; <a href="user-dashboard.html">Dashboard</a> &middot; <a href="contact.html">Support</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/i18n.js"></script>
+  <script src="../assets/js/auth-store.js"></script>
+  <script src="../assets/js/emergency-data.js"></script>
+  <script src="../assets/js/layout.js"></script>
+  <script>
+    (function () {
+      const auth = window.LIFELINE_AUTH;
+      const data = window.LIFELINE_INTELLIGENCE;
+
+      const ICONS = {
+        water: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>',
+        activity: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>',
+        wind: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"/></svg>',
+        mountain: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg>',
+        flame: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>',
+        car: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 16H9m10 0h3v-3.15a1 1 0 0 0-.84-.99L16 11l-2.7-3.6a1 1 0 0 0-.8-.4H5.24a2 2 0 0 0-1.8 1.1l-.8 1.63A6 6 0 0 0 2 12.42V16h2"/><circle cx="6.5" cy="16.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/></svg>',
+        heart: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>',
+        flask: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 2v7.31L4.89 19.3A2 2 0 0 0 6.67 22h10.66a2 2 0 0 0 1.78-2.7L14 9.31V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/></svg>',
+        factory: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 20h20V8l-6 4V8l-6 4V4H2z"/></svg>',
+        alert: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>'
+      };
+
+      let currentLang = auth.getPrefs().lang || "en";
+      const searchEl = document.getElementById("searchInput");
+      const groupEl = document.getElementById("groupFilter");
+      const riskEl = document.getElementById("riskFilter");
+      const gridEl = document.getElementById("hazardGrid");
+      const countEl = document.getElementById("categoryCount");
+
+      function applyText(lang) {
+        currentLang = lang;
+        const t = data.ui[lang] || data.ui.en;
+        document.getElementById("hubEyebrow").textContent = t.hubEyebrow;
+        document.getElementById("hubTitle").textContent = t.hubTitle;
+        document.getElementById("hubSubtitle").textContent = t.hubSubtitle;
+        searchEl.placeholder = t.searchPlaceholder;
+        document.getElementById("checklistTitle").textContent = t.checklistTitle;
+        document.getElementById("quizTitle").textContent = t.quizTitle;
+        renderCategories();
+      }
+
+      function renderCategories() {
+        const t = data.ui[currentLang] || data.ui.en;
+        const q = searchEl.value.trim().toLowerCase();
+        const grp = groupEl.value;
+        const rsk = riskEl.value;
+
+        const filtered = data.categories.filter((c) => {
+          if (grp !== "all" && c.group !== grp) return false;
+          if (rsk !== "all" && c.risk !== rsk) return false;
+          if (q) {
+            const haystack = [
+              c.title.en, c.title.te, c.title.hi,
+              c.summary.en, c.summary.te, c.summary.hi,
+              c.groupLabel, c.riskLabel
+            ].join(" ").toLowerCase();
+            if (!haystack.includes(q)) return false;
+          }
+          return true;
+        });
+
+        countEl.textContent = "Showing " + filtered.length + " of " + data.categories.length + " emergency categories";
+
+        if (!filtered.length) {
+          gridEl.innerHTML = `<div class="empty-state"><strong>${auth.escapeHtml(t.noResults)}</strong></div>`;
+          return;
+        }
+
+        gridEl.innerHTML = filtered
+          .map((c) => {
+            const title = c.title[currentLang] || c.title.en;
+            const summary = c.summary[currentLang] || c.summary.en;
+            return `
+              <article class="hazard-card accent-${auth.escapeHtml(c.accent)}">
+                <div class="hazard-card-head">
+                  <div class="hazard-icon-box" aria-hidden="true">${ICONS[c.icon] || ICONS.alert}</div>
+                  <div class="hazard-badges">
+                    <span class="badge badge-slate">${auth.escapeHtml(c.groupLabel)}</span>
+                    <span class="badge ${auth.escapeHtml(c.badgeClass)}">${auth.escapeHtml(c.riskLabel)}</span>
+                    ${c.isSampleData ? '<span class="sample-tag">Sample Data</span>' : ""}
+                  </div>
+                </div>
+                <h3>${auth.escapeHtml(title)}</h3>
+                <p>${auth.escapeHtml(summary)}</p>
+                <div class="hazard-card-meta">
+                  <span><strong>${auth.escapeHtml(t.updated)}:</strong> ${auth.escapeHtml(c.lastUpdated)}</span>
+                  <a href="emergency-details.html?slug=${encodeURIComponent(c.slug)}" class="btn btn-primary btn-sm">
+                    ${auth.escapeHtml(t.openGuide)} &rarr;
+                  </a>
+                </div>
+              </article>
+            `;
+          })
+          .join("");
+      }
+
+      searchEl.addEventListener("input", renderCategories);
+      groupEl.addEventListener("change", renderCategories);
+      riskEl.addEventListener("change", renderCategories);
+
+      /* ---------- Go-Bag Checklist (Persisted) ---------- */
+      const BAG_KEY = "lifeline_gobag_v1";
+      let checkedBag = {};
+      try {
+        checkedBag = JSON.parse(localStorage.getItem(BAG_KEY) || "{}") || {};
+      } catch (_e) {}
+
+      function renderBag() {
+        const items = data.goBagChecklist;
+        const done = items.filter((i) => checkedBag[i.id]).length;
+        const pct = Math.round((done / items.length) * 100);
+        document.getElementById("bagProgressBadge").textContent = done + " / " + items.length;
+        document.getElementById("bagFill").style.width = pct + "%";
+        document.getElementById("bagBar").setAttribute("aria-valuenow", String(pct));
+
+        document.getElementById("bagList").innerHTML = items
+          .map(
+            (i) => `
+          <label class="step-item ${checkedBag[i.id] ? "checked" : ""}">
+            <input type="checkbox" data-bag-id="${auth.escapeHtml(i.id)}" ${checkedBag[i.id] ? "checked" : ""} />
+            <span>${auth.escapeHtml(i.label)}</span>
+          </label>`
+          )
+          .join("");
+      }
+
+      document.getElementById("bagList").addEventListener("change", (e) => {
+        const id = e.target.getAttribute("data-bag-id");
+        if (!id) return;
+        checkedBag[id] = e.target.checked;
+        localStorage.setItem(BAG_KEY, JSON.stringify(checkedBag));
+        renderBag();
+      });
+
+      document.getElementById("resetBagBtn").addEventListener("click", () => {
+        checkedBag = {};
+        localStorage.removeItem(BAG_KEY);
+        renderBag();
+        auth.showToast("Go-Bag checklist reset.", "info");
+      });
+
+      /* ---------- Interactive Preparedness Quiz ---------- */
+      const quizArea = document.getElementById("quizArea");
+      let qIndex = 0;
+      let score = 0;
+      let answered = false;
+
+      function renderQuiz() {
+        const qs = data.quizQuestions;
+        const t = data.ui[currentLang] || data.ui.en;
+
+        if (qIndex >= qs.length) {
+          const pct = Math.round((score / qs.length) * 100);
+          const msg =
+            pct >= 80
+              ? "Excellent readiness! You know the core life-saving rules."
+              : pct >= 50
+              ? "Good start — review the guides above to strengthen a few weak areas."
+              : "Keep learning! Explore the Before / During / After guides and try again.";
+          quizArea.innerHTML = `
+            <div class="quiz-score-box">
+              <div class="quiz-score-num">${score} / ${qs.length}</div>
+              <p style="font-weight:700;color:var(--navy-900);margin:0.5rem 0;">${pct}% Score</p>
+              <p style="color:var(--slate-600);font-size:var(--text-sm);margin:0 0 1.25rem;">${auth.escapeHtml(msg)}</p>
+              <button type="button" class="btn btn-primary" id="restartQuizBtn">${auth.escapeHtml(t.restartQuiz)}</button>
+            </div>
+          `;
+          document.getElementById("restartQuizBtn").addEventListener("click", () => {
+            qIndex = 0;
+            score = 0;
+            answered = false;
+            renderQuiz();
+          });
+          return;
+        }
+
+        const item = qs[qIndex];
+        quizArea.innerHTML = `
+          <div class="quiz-progress">
+            <span>Question ${qIndex + 1} of ${qs.length}</span>
+            <span>Score: ${score}</span>
+          </div>
+          <p class="quiz-question">${auth.escapeHtml(item.q)}</p>
+          <div class="quiz-options">
+            ${item.options
+              .map(
+                (opt, idx) =>
+                  `<button type="button" class="quiz-opt" data-opt-idx="${idx}">${auth.escapeHtml(opt)}</button>`
+              )
+              .join("")}
+          </div>
+          <div id="quizFeedback" hidden></div>
+          <div style="margin-top:1rem;display:flex;justify-content:flex-end;">
+            <button type="button" class="btn btn-primary btn-sm" id="nextQuizBtn" hidden>
+              ${qIndex === qs.length - 1 ? "See Final Score" : auth.escapeHtml(t.nextQuestion)} &rarr;
+            </button>
+          </div>
+        `;
+
+        quizArea.querySelectorAll("[data-opt-idx]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            if (answered) return;
+            answered = true;
+            const chosen = Number(btn.getAttribute("data-opt-idx"));
+            const isCorrect = chosen === item.answer;
+            if (isCorrect) score++;
+
+            quizArea.querySelectorAll("[data-opt-idx]").forEach((b) => {
+              const i = Number(b.getAttribute("data-opt-idx"));
+              b.disabled = true;
+              if (i === item.answer) b.classList.add("correct");
+              else if (i === chosen && !isCorrect) b.classList.add("wrong");
+            });
+
+            const fb = document.getElementById("quizFeedback");
+            fb.hidden = false;
+            fb.className = "quiz-feedback";
+            fb.innerHTML = `<strong>${isCorrect ? "Correct!" : "Not quite."}</strong> ${auth.escapeHtml(item.explain)}`;
+            document.getElementById("nextQuizBtn").hidden = false;
+          });
+        });
+
+        document.getElementById("nextQuizBtn").addEventListener("click", () => {
+          qIndex++;
+          answered = false;
+          renderQuiz();
+        });
+      }
+
+      // Hook language switcher from layout.js
+      window.LIFELINE_ON_LANG_CHANGE = (lang) => {
+        applyText(lang);
+      };
+
+      applyText(currentLang);
+      renderBag();
+      renderQuiz();
+    })();
+  </script>
+</body>
+</html>

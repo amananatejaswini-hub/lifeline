@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Recovery Management — LIFELINE</title>
+  <meta name="description" content="Post-disaster rehabilitation centres, mental health support, government relief schemes, document checklists, and recovery tracking." />
+  <link rel="stylesheet" href="../assets/css/variables.css" />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <link rel="stylesheet" href="../assets/css/app.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <div class="utility-bar" role="region" aria-label="Official helplines and accessibility controls">
+    <div class="container utility-inner">
+      <div class="utility-helplines">
+        <strong>Official Helplines (India):</strong>
+        <span>Emergency: <strong>112</strong></span>
+        <span>Tele-MANAS: <strong>14416</strong></span>
+        <span>Disaster Relief: <strong>1070 / 1077</strong></span>
+      </div>
+      <div class="utility-controls">
+        <button type="button" id="bandwidthToggle" class="bandwidth-toggle" aria-pressed="false">Low-Bandwidth: Off</button>
+        <div class="lang-switcher" role="group" aria-label="Select language">
+          <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="te" aria-pressed="false">తెలుగు</button>
+          <button type="button" class="lang-btn" data-lang="hi" aria-pressed="false">हिन्दी</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="../index.html" class="brand" aria-label="LIFELINE Home">
+        <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <rect width="40" height="40" rx="10" fill="#1D4ED8" />
+          <path d="M20 7L30 11.2V19.6C30 26.2 25.7 31.3 20 33.4C14.3 31.3 10 26.2 10 19.6V11.2L20 7Z" fill="#0B1F3A" stroke="#93C5FD" stroke-width="1.8" />
+          <path d="M13.5 20.5H17L19.2 15.8L21.8 24.4L23.8 20.5H26.5" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">LIFELINE</span>
+          <span class="brand-sub" data-i18n="brandSub">Emergency Management Platform</span>
+        </span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="emergency-intelligence.html">Intelligence</a></li>
+          <li><a href="safe-zones.html">Safe Zones</a></li>
+          <li><a href="resources.html">Resources</a></li>
+          <li><a href="community.html">Community</a></li>
+          <li><a href="recovery.html" class="active">Recovery</a></li>
+        </ul>
+      </nav>
+
+      <div id="navActions" class="nav-actions"></div>
+
+      <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Toggle navigation menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobileDrawer" class="mobile-drawer" role="navigation" aria-label="Mobile navigation">
+      <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="recovery.html">Recovery Dashboard</a></li>
+        <li><a href="recovery-request.html">Report Damage / Apply</a></li>
+        <li><a href="user-dashboard.html">User Dashboard</a></li>
+      </ul>
+      <div id="mobileDrawerActions" class="mobile-drawer-actions"></div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <span>Recovery Management</span>
+        </nav>
+        <span class="badge badge-green" style="margin-bottom:0.6rem;">Module 5 · Supported After</span>
+        <h1>Recovery Management Dashboard</h1>
+        <p>Support for individuals and families after emergencies — rehabilitation centres, mental health care, government relief schemes, document checklists, and damage report tracking.</p>
+        <div class="details-actions">
+          <a href="recovery-request.html?mode=damage" class="btn btn-primary btn-sm">Report Damage &amp; Loss</a>
+          <a href="recovery-request.html?mode=request" class="btn btn-outline-light btn-sm">Apply for Recovery Support</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="kpi-grid" style="margin-bottom:1.5rem;">
+          <div class="kpi-card">
+            <div class="kpi-label">Support Services</div>
+            <div class="kpi-value" style="color:var(--green-700);" id="kSrv">5</div>
+            <div class="kpi-note">Rehab, medical &amp; counselling</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Relief Guides</div>
+            <div class="kpi-value" style="color:var(--blue-700);" id="kSch">3</div>
+            <div class="kpi-note">Schemes &amp; insurance checklists</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Damage Reports</div>
+            <div class="kpi-value" style="color:var(--orange-700);" id="kRep">0</div>
+            <div class="kpi-note">Tracked with photo references</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Recovery Applications</div>
+            <div class="kpi-value" id="kReq">0</div>
+            <div class="kpi-note">Pending &amp; completed status</div>
+          </div>
+        </div>
+
+        <div class="tabs-bar" role="tablist" aria-label="Recovery management sections">
+          <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-rtab="services">Recovery Services</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-rtab="schemes">Govt Schemes &amp; Checklists</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-rtab="tracker">My Reports &amp; Tracking</button>
+        </div>
+
+        <!-- TAB 1: Recovery Information Services -->
+        <div data-rpanel="services">
+          <div class="filter-pills" style="margin-bottom:1.25rem;" role="group" aria-label="Filter recovery services">
+            <button type="button" class="filter-pill active" data-srv-filter="all">All Services</button>
+            <button type="button" class="filter-pill" data-srv-filter="rehabilitation">Rehabilitation</button>
+            <button type="button" class="filter-pill" data-srv-filter="medical_recovery">Medical</button>
+            <button type="button" class="filter-pill" data-srv-filter="mental_health">Mental Health</button>
+            <button type="button" class="filter-pill" data-srv-filter="temporary_housing">Housing</button>
+            <button type="button" class="filter-pill" data-srv-filter="community_rehab">Community</button>
+          </div>
+          <div id="servicesGrid" class="cards-grid-3"></div>
+        </div>
+
+        <!-- TAB 2: Government Assistance, Insurance & Document Checklists -->
+        <div data-rpanel="schemes" hidden>
+          <div class="info-alert">
+            <div>
+              <strong>Official Links Reminder:</strong> Always submit financial compensation or insurance claims exclusively on verified official portals (<code>gov.in</code> / your insurer's portal). Tick off documents below to save your checklist progress in this browser.
+            </div>
+          </div>
+          <div id="schemesList" style="display:grid;gap:1.5rem;"></div>
+        </div>
+
+        <!-- TAB 3: Damage Reports & Recovery Application Tracker -->
+        <div data-rpanel="tracker" hidden style="display:grid;gap:1.5rem;">
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Submitted Damage &amp; Loss Reports</h2>
+                <p class="panel-subtitle">Supporting photos are previewed locally in Phase 7; cloud upload connects in Phase 8.</p>
+              </div>
+              <a href="recovery-request.html?mode=damage" class="btn btn-primary btn-sm">+ New Damage Report</a>
+            </div>
+            <div id="reportsList" style="display:grid;gap:0.85rem;"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Recovery Application Progress</h2>
+                <p class="panel-subtitle">Shows verification status, pending requirements, and timestamped history.</p>
+              </div>
+              <a href="recovery-request.html?mode=request" class="btn btn-outline btn-sm">+ New Support Request</a>
+            </div>
+            <div id="requestsList" style="display:grid;gap:0.85rem;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-disclaimer">
+        <strong>Note:</strong> LIFELINE Recovery Management helps you prepare documentation and find verified support programmes. Final relief approvals are determined by government authorities and insurers.
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 LIFELINE Project — Phase 7</span>
+        <span><a href="recovery-request.html">Report Damage</a> &middot; <a href="../index.html">Home</a> &middot; <a href="contact.html">Support</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/i18n.js"></script>
+  <script src="../assets/js/auth-store.js"></script>
+  <script src="../assets/js/recovery-store.js"></script>
+  <script src="../assets/js/layout.js"></script>
+  <script>
+    (function () {
+      const auth = window.LIFELINE_AUTH;
+      const rc = window.LIFELINE_RECOVERY;
+
+      function switchTab(name) {
+        document.querySelectorAll("[data-rtab]").forEach((btn) => {
+          const active = btn.getAttribute("data-rtab") === name;
+          btn.classList.toggle("active", active);
+          btn.setAttribute("aria-selected", String(active));
+        });
+        document.querySelectorAll("[data-rpanel]").forEach((p) => {
+          p.hidden = p.getAttribute("data-rpanel") !== name;
+        });
+      }
+
+      document.querySelectorAll("[data-rtab]").forEach((btn) => {
+        btn.addEventListener("click", () => switchTab(btn.getAttribute("data-rtab")));
+      });
+
+      function renderServices(filter) {
+        const list = filter === "all" ? rc.SERVICES : rc.SERVICES.filter((s) => s.type === filter);
+        document.getElementById("servicesGrid").innerHTML = list
+          .map(
+            (s) => `
+          <article class="info-card info-card-accent-${auth.escapeHtml(s.accent)}">
+            <div class="info-card-header">
+              <span class="badge badge-slate">${auth.escapeHtml(s.typeLabel)}</span>
+              ${s.isSampleData ? '<span class="sample-tag">Sample Data</span>' : '<span class="badge badge-green">Official Helpline</span>'}
+            </div>
+            <h3>${auth.escapeHtml(s.name)}</h3>
+            <p>${auth.escapeHtml(s.details)}</p>
+            <div class="meta-lines">
+              <span><strong>Location:</strong> ${auth.escapeHtml(s.area)}</span>
+              <span><strong>Contact:</strong> ${auth.escapeHtml(s.contact)}</span>
+              <span><strong>Hours:</strong> ${auth.escapeHtml(s.hours)}</span>
+              <span><strong>Source:</strong> ${auth.escapeHtml(s.source)} (${auth.escapeHtml(s.lastUpdated)})</span>
+            </div>
+          </article>`
+          )
+          .join("");
+      }
+
+      document.querySelectorAll("[data-srv-filter]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("[data-srv-filter]").forEach((b) => b.classList.toggle("active", b === btn));
+          renderServices(btn.getAttribute("data-srv-filter"));
+        });
+      });
+
+      function renderSchemes() {
+        const checks = rc.getDocChecklistState();
+        document.getElementById("schemesList").innerHTML = rc.SCHEMES.map((sch) => {
+          const doneCount = sch.documents.filter((_d, i) => checks[sch.id + "_" + i]).length;
+          return `
+            <article class="panel">
+              <div class="panel-header">
+                <div>
+                  <span class="badge badge-blue" style="margin-bottom:0.35rem;">${auth.escapeHtml(sch.category)}</span>
+                  <h2 class="panel-title">${auth.escapeHtml(sch.title)}</h2>
+                  <p class="panel-subtitle">${auth.escapeHtml(sch.summary)}</p>
+                </div>
+                <a href="${auth.escapeHtml(sch.officialUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">${auth.escapeHtml(sch.officialLabel)} &nearr;</a>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem;">
+                <strong style="font-size:var(--text-sm);color:var(--navy-900);">Required Documents Checklist</strong>
+                <span class="badge badge-green">${doneCount} / ${sch.documents.length} Ready</span>
+              </div>
+              <div style="display:grid;gap:0.45rem;margin-bottom:0.75rem;">
+                ${sch.documents
+                  .map((doc, i) => {
+                    const key = sch.id + "_" + i;
+                    const checked = Boolean(checks[key]);
+                    return `
+                      <label class="checkbox-row" style="padding:0.5rem 0.7rem;border:1px solid var(--slate-200);border-radius:var(--radius-sm);background:${checked ? "var(--green-50)" : "var(--slate-50)"};">
+                        <input type="checkbox" data-doc-key="${key}" ${checked ? "checked" : ""} />
+                        <span style="font-size:var(--text-sm);${checked ? "text-decoration:line-through;color:var(--slate-500);" : "color:var(--slate-900);"}">${auth.escapeHtml(doc)}</span>
+                      </label>
+                    `;
+                  })
+                  .join("")}
+              </div>
+              <p style="margin:0;font-size:var(--text-xs);color:var(--slate-500);"><strong>Note:</strong> ${auth.escapeHtml(sch.note)}</p>
+            </article>
+          `;
+        }).join("");
+      }
+
+      document.getElementById("schemesList").addEventListener("change", (e) => {
+        const key = e.target.getAttribute("data-doc-key");
+        if (!key) return;
+        rc.toggleDocCheck(key, e.target.checked);
+        renderSchemes();
+      });
+
+      function renderTracker() {
+        const reports = rc.getReports();
+        const requests = rc.getRequests();
+        document.getElementById("kSrv").textContent = String(rc.SERVICES.length);
+        document.getElementById("kSch").textContent = String(rc.SCHEMES.length);
+        document.getElementById("kRep").textContent = String(reports.length);
+        document.getElementById("kReq").textContent = String(requests.length);
+
+        document.getElementById("reportsList").innerHTML = reports
+          .map(
+            (r) => `
+          <div style="border:1px solid var(--slate-200);border-radius:var(--radius-md);padding:0.9rem;background:var(--slate-50);">
+            <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.35rem;">
+              <strong style="color:var(--navy-900);"><code>${auth.escapeHtml(r.id)}</code> &middot; ${auth.escapeHtml(r.damageType.toUpperCase())} (${auth.escapeHtml(r.severity)})</strong>
+              <span class="badge ${r.verificationStatus === "verified" ? "badge-green" : "badge-orange"}">${auth.escapeHtml(r.verificationStatus)}</span>
+            </div>
+            <p style="margin:0 0 0.35rem;font-size:var(--text-sm);color:var(--slate-700);">${auth.escapeHtml(r.description)}</p>
+            <div style="font-size:var(--text-xs);color:var(--slate-500);">
+              <strong>Location:</strong> ${auth.escapeHtml(r.locationLabel)} &middot; <strong>Incident:</strong> ${auth.escapeHtml(r.incidentDate)} &middot; <strong>Photos:</strong> ${auth.escapeHtml(r.photoNames.length ? r.photoNames.join(", ") : "None attached")}
+            </div>
+            ${
+              r.photoPreviews && r.photoPreviews.length
+                ? `<div style="display:flex;gap:0.5rem;margin-top:0.55rem;flex-wrap:wrap;">${r.photoPreviews.map((src) => `<img src="${src}" alt="Attached damage photo preview" style="width:76px;height:56px;object-fit:cover;border-radius:6px;border:1px solid var(--slate-300);" />`).join("")}</div>`
+                : ""
+            }
+          </div>`
+          )
+          .join("");
+
+        document.getElementById("requestsList").innerHTML = requests
+          .map(
+            (req) => `
+          <div style="border:1px solid var(--slate-200);border-radius:var(--radius-md);padding:0.9rem;background:var(--white);">
+            <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.35rem;">
+              <strong style="color:var(--navy-900);"><code>${auth.escapeHtml(req.id)}</code> &middot; ${auth.escapeHtml(req.schemeName)}</strong>
+              <span class="badge ${req.status === "completed" || req.status === "approved" ? "badge-green" : req.status === "pending_documents" ? "badge-orange" : "badge-blue"}">${auth.escapeHtml(req.status.replace("_", " "))}</span>
+            </div>
+            <div style="font-size:var(--text-xs);color:var(--slate-600);margin-bottom:0.4rem;">
+              <strong>Type:</strong> ${auth.escapeHtml(req.supportLabel)}
+              ${req.linkedReportId ? ` &middot; <strong>Linked Report:</strong> <code>${auth.escapeHtml(req.linkedReportId)}</code>` : ""}
+              &middot; <strong>Submitted:</strong> ${auth.escapeHtml(req.createdAt)}
+            </div>
+            ${
+              req.pendingRequirements && req.pendingRequirements.length
+                ? `<div class="demo-alert" style="margin:0.4rem 0;padding:0.45rem 0.65rem;font-size:var(--text-xs);"><div><strong>Pending Requirements:</strong> ${auth.escapeHtml(req.pendingRequirements.join("; "))}</div></div>`
+                : `<div class="success-alert" style="margin:0.4rem 0;padding:0.45rem 0.65rem;font-size:var(--text-xs);"><div>All listed documents ticked as ready.</div></div>`
+            }
+            <ul style="margin:0.35rem 0 0;padding-left:1.1rem;font-size:0.75rem;color:var(--slate-500);">
+              ${req.statusHistory.map((h) => `<li><strong>${auth.escapeHtml(h.status.replace("_", " "))}</strong> — ${auth.escapeHtml(h.note)} (${auth.escapeHtml(h.at)})</li>`).join("")}
+            </ul>
+          </div>`
+          )
+          .join("");
+      }
+
+      const tabParam = new URLSearchParams(window.location.search).get("tab");
+      if (tabParam === "schemes" || tabParam === "tracker") switchTab(tabParam);
+
+      renderServices("all");
+      renderSchemes();
+      renderTracker();
+    })();
+  </script>
+</body>
+</html>

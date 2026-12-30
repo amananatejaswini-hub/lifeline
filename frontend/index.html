@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LIFELINE — Prepared Before. Protected During. Supported After.</title>
+  <meta
+    name="description"
+    content="LIFELINE is a unified emergency preparedness, safe-zone discovery, resource management, community assistance, and recovery platform."
+  />
+  <link rel="stylesheet" href="assets/css/variables.css" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/app.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Top Utility Bar: Official Helplines, Language Switcher & Low-Bandwidth Mode -->
+  <div class="utility-bar" role="region" aria-label="Official helplines and accessibility controls">
+    <div class="container utility-inner">
+      <div class="utility-helplines">
+        <strong>Official Helplines (India):</strong>
+        <span>Emergency: <strong>112</strong></span>
+        <span>Medical: <strong>108</strong></span>
+        <span>Fire: <strong>101</strong></span>
+        <span>Disaster Relief: <strong>1070 / 1077</strong></span>
+      </div>
+      <div class="utility-controls">
+        <button
+          type="button"
+          id="bandwidthToggle"
+          class="bandwidth-toggle"
+          aria-pressed="false"
+          title="Reduce visual effects for slower connections"
+        >
+          Low-Bandwidth: Off
+        </button>
+        <div class="lang-switcher" role="group" aria-label="Select language">
+          <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="te" aria-pressed="false">తెలుగు</button>
+          <button type="button" class="lang-btn" data-lang="hi" aria-pressed="false">हिन्दी</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Sticky Navigation -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="LIFELINE Home">
+        <!-- Custom inline SVG emblem (shield + horizon line + pulse node) -->
+        <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <rect width="40" height="40" rx="10" fill="#1D4ED8" />
+          <path
+            d="M20 7L30 11.2V19.6C30 26.2 25.7 31.3 20 33.4C14.3 31.3 10 26.2 10 19.6V11.2L20 7Z"
+            fill="#0B1F3A"
+            stroke="#93C5FD"
+            stroke-width="1.8"
+          />
+          <path
+            d="M13.5 20.5H17L19.2 15.8L21.8 24.4L23.8 20.5H26.5"
+            stroke="#FFFFFF"
+            stroke-width="2.1"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">LIFELINE</span>
+          <span class="brand-sub" data-i18n="brandSub">Emergency Management Platform</span>
+        </span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="#top" class="active" data-i18n="navHome">Home</a></li>
+          <li><a href="pages/emergency-intelligence.html" data-i18n="navIntelligence">Intelligence</a></li>
+          <li><a href="pages/safe-zones.html" data-i18n="navSafeZones">Safe Zones</a></li>
+          <li><a href="pages/resources.html" data-i18n="navResources">Resources</a></li>
+          <li><a href="pages/community.html" data-i18n="navCommunity">Community</a></li>
+          <li><a href="pages/recovery.html" data-i18n="navRecovery">Recovery</a></li>
+          <li><a href="pages/about.html" data-i18n="navAbout">About</a></li>
+          <li><a href="pages/contact.html">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div id="navActions" class="nav-actions">
+        <a href="pages/login.html" class="btn btn-ghost btn-sm" data-i18n="btnLogin">Log In</a>
+        <a href="pages/register.html" class="btn btn-primary btn-sm" data-i18n="btnRegister">Register</a>
+      </div>
+
+      <button
+        type="button"
+        id="mobileMenuBtn"
+        class="mobile-menu-btn"
+        aria-expanded="false"
+        aria-controls="mobileDrawer"
+        aria-label="Toggle navigation menu"
+      >
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileDrawer" class="mobile-drawer" role="navigation" aria-label="Mobile navigation">
+      <ul>
+        <li><a href="#top" data-i18n="navHome">Home</a></li>
+        <li><a href="#intelligence" data-i18n="navIntelligence">Intelligence</a></li>
+        <li><a href="#modules" data-i18n="navSafeZones">Safe Zones</a></li>
+        <li><a href="#resources" data-i18n="navResources">Resources</a></li>
+        <li><a href="#community" data-i18n="navCommunity">Community</a></li>
+        <li><a href="#recovery" data-i18n="navRecovery">Recovery</a></li>
+        <li><a href="pages/about.html" data-i18n="navAbout">About</a></li>
+        <li><a href="pages/contact.html">Contact &amp; Support</a></li>
+      </ul>
+      <div id="mobileDrawerActions" class="mobile-drawer-actions">
+        <a href="pages/login.html" class="btn btn-outline-light btn-sm" data-i18n="btnLogin">Log In</a>
+        <a href="pages/register.html" class="btn btn-primary btn-sm" data-i18n="btnRegister">Register</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Official Disclaimer & Sample Data Notice -->
+  <div class="notice-strip" role="note">
+    <div class="container notice-inner">
+      <p>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="2" aria-hidden="true">
+          <circle cx="12" cy="12" r="10" />
+          <line x1="12" y1="16" x2="12" y2="12" />
+          <line x1="12" y1="8" x2="12.01" y2="8" />
+        </svg>
+        <span data-i18n="noticeText">
+          LIFELINE complements — and does not replace — official government emergency services. Cards marked SAMPLE DATA are illustrative for demonstration.
+        </span>
+      </p>
+      <span class="sample-tag">Complete · 20 / 20 Pages Live</span>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section id="top" class="hero">
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+      <div class="container hero-layout">
+        <div>
+          <span class="hero-eyebrow" data-i18n="heroEyebrow">
+            Unified Emergency Management Platform
+          </span>
+          <h1 class="hero-title">
+            <span data-i18n="heroTitle">Readiness, Resources &amp; Recovery — All in One Place.</span>
+            <span class="hero-tagline" data-i18n="heroTagline">
+              Prepared Before. Protected During. Supported After.
+            </span>
+          </h1>
+          <p class="hero-desc" data-i18n="heroDesc">
+            LIFELINE connects communities with clear emergency guidance, verified safe zones, live resource visibility, vetted volunteer networks, and post-disaster recovery support.
+          </p>
+          <div class="hero-actions">
+            <a href="pages/emergency-intelligence.html" class="btn btn-primary btn-lg" data-i18n="ctaExploreIntel">
+              Explore Emergency Guidance
+            </a>
+            <a href="pages/safe-zones.html" class="btn btn-outline-light btn-lg" data-i18n="ctaFindSafeZones">
+              Find Safe Zones &amp; Resources
+            </a>
+          </div>
+          <div class="hero-meta">
+            <span class="hero-meta-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#86EFAC" stroke-width="2.2" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              Not an SOS-only app
+            </span>
+            <span class="hero-meta-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#86EFAC" stroke-width="2.2" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              English · తెలుగు · हिन्दी
+            </span>
+            <span class="hero-meta-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#86EFAC" stroke-width="2.2" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              Source-verified &amp; timestamped
+            </span>
+          </div>
+        </div>
+
+        <!-- Right Lifecycle Overview Card -->
+        <aside class="hero-panel" aria-label="Emergency lifecycle overview">
+          <div class="hero-panel-header">
+            <h2 class="hero-panel-title">Emergency Lifecycle Framework</h2>
+            <span class="badge badge-green">5 Modules</span>
+          </div>
+
+          <div class="lifecycle-item">
+            <div class="lifecycle-icon blue" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+              </svg>
+            </div>
+            <div>
+              <h3>Before · Prepare</h3>
+              <p>Multilingual hazard guides, checklists &amp; quizzes.</p>
+            </div>
+            <span class="badge badge-blue">Module 1</span>
+          </div>
+
+          <div class="lifecycle-item">
+            <div class="lifecycle-icon orange" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+            </div>
+            <div>
+              <h3>During · Protect &amp; Coordinate</h3>
+              <p>Verified safe zones, resource matching &amp; vetted help.</p>
+            </div>
+            <span class="badge badge-orange">Modules 2–4</span>
+          </div>
+
+          <div class="lifecycle-item">
+            <div class="lifecycle-icon green" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                <polyline points="9 12 11 14 15 10" />
+              </svg>
+            </div>
+            <div>
+              <h3>After · Recover &amp; Rebuild</h3>
+              <p>Rehab services, relief schemes &amp; damage reports.</p>
+            </div>
+            <span class="badge badge-green">Module 5</span>
+          </div>
+
+          <div class="hero-stats-row">
+            <div class="hero-stat">
+              <span class="hero-stat-num">10</span>
+              <span class="hero-stat-label">Hazard Types</span>
+            </div>
+            <div class="hero-stat">
+              <span class="hero-stat-num">4</span>
+              <span class="hero-stat-label">User Roles</span>
+            </div>
+            <div class="hero-stat">
+              <span class="hero-stat-num">20</span>
+              <span class="hero-stat-label">Planned Pages</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Trust & Reliability Strip -->
+    <section class="trust-strip" aria-label="Safety and verification commitments">
+      <div class="container trust-grid">
+        <div class="trust-item">
+          <div class="trust-icon green" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            </svg>
+          </div>
+          <div>
+            <strong>Verified Safe-Zone Policy</strong>
+            <span>Never labels an unverified site or route as safe.</span>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="12" cy="12" r="10" />
+              <polyline points="12 6 12 12 16 14" />
+            </svg>
+          </div>
+          <div>
+            <strong>Source &amp; Timestamped</strong>
+            <span>Every alert and resource displays its source and update time.</span>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+              <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+            </svg>
+          </div>
+          <div>
+            <strong>Privacy-First Coordination</strong>
+            <span>Exact household locations stay hidden from unverified users.</span>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon green" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M5 12.55a11 11 0 0 1 14.08 0" />
+              <path d="M8.53 16.11a6 6 0 0 1 6.95 0" />
+              <line x1="12" y1="20" x2="12.01" y2="20" />
+            </svg>
+          </div>
+          <div>
+            <strong>Low-Bandwidth Ready</strong>
+            <span>Clean CSS, inline icons, and a one-click lite mode toggle.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Five Major Modules Section -->
+    <section id="modules" class="section">
+      <div class="container">
+        <div class="section-header center">
+          <span class="section-eyebrow" data-i18n="modulesEyebrow">Five Core Pillars</span>
+          <h2 class="section-title" data-i18n="modulesTitle">Built for Every Stage of an Emergency</h2>
+          <p class="section-subtitle" data-i18n="modulesSubtitle">
+            Instead of a simple panic button, LIFELINE delivers structured coordination before, during, and after crises.
+          </p>
+        </div>
+
+        <div class="modules-grid">
+          <!-- Module 1 (Featured wide card) -->
+          <article class="module-card module-card-featured">
+            <div class="module-card-top">
+              <div class="module-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                  <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+                </svg>
+              </div>
+              <span class="badge badge-blue">Module 1 · Before &amp; During</span>
+            </div>
+            <h3>Emergency Intelligence</h3>
+            <p>
+              Clear, reliable guidance for 10 emergency categories — explaining causes, warning signs, risk levels, and step-by-step actions before, during, and after an incident.
+            </p>
+            <ul class="module-list">
+              <li>Floods, Earthquakes, Cyclones &amp; Landslides</li>
+              <li>Fire, Road, Medical, Chemical &amp; Industrial</li>
+              <li>Multilingual: English, Telugu &amp; Hindi</li>
+              <li>Preparedness checklists &amp; awareness quizzes</li>
+            </ul>
+            <div class="module-card-footer">
+              <span style="font-size:0.75rem;color:#86EFAC;font-weight:700;">Live · Phase 3</span>
+              <a href="pages/emergency-intelligence.html" class="btn btn-white btn-sm">
+                Open Module 1
+              </a>
+            </div>
+          </article>
+
+          <!-- Module 2 -->
+          <article class="module-card">
+            <div class="module-card-top">
+              <div class="module-icon blue" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+              </div>
+              <span class="badge badge-blue">Module 2</span>
+            </div>
+            <h3>Smart Safe-Zone Finder</h3>
+            <p>
+              Locate nearby hospitals, shelters, fire stations, blood banks, pharmacies, and evacuation centres with verified capacity and hazard advisories.
+            </p>
+            <ul class="module-list">
+              <li>Interactive map &amp; distance view</li>
+              <li>Capacity, accessibility, food &amp; water info</li>
+              <li>Official road closures &amp; hazard zones</li>
+            </ul>
+            <div class="module-card-footer">
+              <span style="font-size:0.75rem;color:var(--green-700);font-weight:700;">Live · Phase 4</span>
+              <a href="pages/safe-zones.html" class="btn btn-primary btn-sm">
+                Open Module 2
+              </a>
+            </div>
+          </article>
+
+          <!-- Module 3 -->
+          <article class="module-card">
+            <div class="module-card-top">
+              <div class="module-icon orange" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+                  <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
+                  <line x1="12" y1="22.08" x2="12" y2="12" />
+                </svg>
+              </div>
+              <span class="badge badge-orange">Module 3</span>
+            </div>
+            <h3>Emergency Resource Management</h3>
+            <p>
+              Track food, drinking water, medical supplies, blood units, clothing, and shelter availability while matching urgent requests to nearby providers.
+            </p>
+            <ul class="module-list">
+              <li>Available / Limited / Unavailable tracking</li>
+              <li>Submit &amp; track resource requests</li>
+              <li>Provider inventory &amp; priority matching</li>
+            </ul>
+            <div class="module-card-footer">
+              <span style="font-size:0.75rem;color:var(--green-700);font-weight:700;">Live · Phase 5</span>
+              <a href="pages/resources.html" class="btn btn-primary btn-sm">
+                Open Module 3
+              </a>
+            </div>
+          </article>
+
+          <!-- Module 4 -->
+          <article class="module-card">
+            <div class="module-card-top">
+              <div class="module-icon red" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                  <circle cx="9" cy="7" r="4" />
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                </svg>
+              </div>
+              <span class="badge badge-slate">Module 4</span>
+            </div>
+            <h3>Community Assistance Network</h3>
+            <p>
+              Coordinate vetted volunteers, registered NGOs, and supply donors through authorised coordinators while protecting vulnerable citizens' privacy.
+            </p>
+            <ul class="module-list">
+              <li>7 volunteer skill categories</li>
+              <li>NGO verification &amp; assignment tracking</li>
+              <li>Food, clothing &amp; medicine donations</li>
+            </ul>
+            <div class="module-card-footer">
+              <span style="font-size:0.75rem;color:var(--green-700);font-weight:700;">Live · Phase 6</span>
+              <a href="pages/community.html" class="btn btn-primary btn-sm">
+                Open Module 4
+              </a>
+            </div>
+          </article>
+
+          <!-- Module 5 -->
+          <article class="module-card">
+            <div class="module-card-top">
+              <div class="module-icon green" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                  <polyline points="9 22 9 12 15 12 15 22" />
+                </svg>
+              </div>
+              <span class="badge badge-green">Module 5 · After</span>
+            </div>
+            <h3>Recovery Management</h3>
+            <p>
+              Help families rebuild after disasters with rehabilitation directories, government relief schemes, insurance guidance, and damage reporting.
+            </p>
+            <ul class="module-list">
+              <li>Rehab, medical &amp; mental health support</li>
+              <li>Relief schemes &amp; document checklists</li>
+              <li>Photo-backed damage &amp; loss reports</li>
+            </ul>
+            <div class="module-card-footer">
+              <span style="font-size:0.75rem;color:var(--green-700);font-weight:700;">Live · Phase 7</span>
+              <a href="pages/recovery.html" class="btn btn-primary btn-sm">
+                Open Module 5
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Emergency Information (Dynamic via JS) -->
+    <section id="intelligence" class="section section-alt">
+      <div class="container">
+        <div class="section-toolbar">
+          <div class="section-header">
+            <span class="section-eyebrow" data-i18n="intelEyebrow">Module 1 · Emergency Intelligence</span>
+            <h2 class="section-title" data-i18n="intelTitle">Featured Emergency Guidance</h2>
+            <p class="section-subtitle" data-i18n="intelSubtitle">
+              Step-by-step preparedness guides in simple language, with clear source attribution and last-updated timestamps.
+            </p>
+          </div>
+          <a href="pages/emergency-intelligence.html" class="btn btn-outline">
+            See All 10 Categories &rarr;
+          </a>
+        </div>
+
+        <div id="featuredEmergencyGrid" class="cards-grid-4" aria-live="polite">
+          <!-- Populated dynamically by assets/js/main.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Nearby Essential Resources Preview (Interactive Filter) -->
+    <section id="resources" class="section">
+      <div class="container">
+        <div class="section-toolbar">
+          <div class="section-header">
+            <span class="section-eyebrow" data-i18n="resourcesEyebrow">Module 3 · Resource Availability</span>
+            <h2 class="section-title" data-i18n="resourcesTitle">Nearby Essential Resources (Preview)</h2>
+            <p class="section-subtitle" data-i18n="resourcesSubtitle">
+              Filter sample availability across drinking water, food, medical supplies, blood banks, and temporary shelters.
+            </p>
+          </div>
+
+          <div class="filter-pills" role="group" aria-label="Filter resources by category">
+            <button type="button" class="filter-pill active" data-resource-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="filter-pill" data-resource-filter="water" aria-pressed="false">Water</button>
+            <button type="button" class="filter-pill" data-resource-filter="food" aria-pressed="false">Food</button>
+            <button type="button" class="filter-pill" data-resource-filter="medical" aria-pressed="false">Medical</button>
+            <button type="button" class="filter-pill" data-resource-filter="shelter" aria-pressed="false">Shelter</button>
+            <button type="button" class="filter-pill" data-resource-filter="blood" aria-pressed="false">Blood Bank</button>
+          </div>
+        </div>
+
+        <div id="resourcePreviewGrid" class="cards-grid-3" aria-live="polite">
+          <!-- Populated dynamically by assets/js/main.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Community Assistance Network -->
+    <section id="community" class="section section-navy">
+      <div class="container community-layout">
+        <div>
+          <span class="section-eyebrow" data-i18n="communityEyebrow">Module 4 · Community Assistance Network</span>
+          <h2 class="section-title" data-i18n="communityTitle">Trusted Help Through Verified Volunteers &amp; NGOs</h2>
+          <p class="section-subtitle" data-i18n="communitySubtitle">
+            Connect affected households with vetted volunteers and registered relief organisations without compromising personal privacy.
+          </p>
+
+          <div class="pill-cloud" aria-label="Volunteer assistance categories">
+            <span class="cat-pill">Medical Assistance</span>
+            <span class="cat-pill">Food Distribution</span>
+            <span class="cat-pill">Rescue Support</span>
+            <span class="cat-pill">Transportation</span>
+            <span class="cat-pill">Shelter Management</span>
+            <span class="cat-pill">Blood Donation</span>
+            <span class="cat-pill">General Assistance</span>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:0.75rem;">
+            <a href="pages/volunteer-register.html" class="btn btn-primary">
+              Register as Volunteer
+            </a>
+            <a href="pages/organisation-dashboard.html?tab=register" class="btn btn-outline-light">
+              Partner as an NGO
+            </a>
+          </div>
+
+          <div class="privacy-box">
+            <h4>Privacy &amp; Safety Safeguard</h4>
+            <p>
+              Vulnerable citizens' phone numbers and exact home locations are masked from public and unverified accounts. Only administrator-verified organisations and authorised coordinators can view full assignment details.
+            </p>
+          </div>
+        </div>
+
+        <div class="community-cards">
+          <div class="dark-card">
+            <div class="dark-card-top">
+              <span class="badge badge-green">Verified Workflow</span>
+              <span class="sample-tag">Sample Metric</span>
+            </div>
+            <h3>Admin-Verified Volunteers</h3>
+            <p>Every volunteer profile passes identity and skill review before accepting field assignments.</p>
+          </div>
+
+          <div class="dark-card">
+            <div class="dark-card-top">
+              <span class="badge badge-blue">Coordination</span>
+              <span class="sample-tag">Sample Metric</span>
+            </div>
+            <h3>Matched Aid &amp; Supplies</h3>
+            <p>Food, clothing, and medicine pledges are routed through verified distribution centres to reduce waste and duplication.</p>
+          </div>
+
+          <div class="dark-card">
+            <div class="dark-card-top">
+              <span class="badge badge-orange">Accountability</span>
+              <span class="sample-tag">Audit Trail</span>
+            </div>
+            <h3>End-to-End Request Tracking</h3>
+            <p>Submitted &rarr; Verified &rarr; Assigned &rarr; In Progress &rarr; Completed, with timestamped updates for every role.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Recovery Management & Official Contacts -->
+    <section id="recovery" class="section">
+      <div class="container">
+        <div class="section-header center">
+          <span class="section-eyebrow" data-i18n="recoveryEyebrow">Module 5 · Recovery Management</span>
+          <h2 class="section-title" data-i18n="recoveryTitle">Long-Term Support After the Emergency Passes</h2>
+          <p class="section-subtitle" data-i18n="recoverySubtitle">
+            Guidance for rehabilitation services, government disaster relief schemes, and damage &amp; loss documentation.
+          </p>
+        </div>
+
+        <div class="cards-grid-3">
+          <article class="info-card info-card-accent-green">
+            <div class="info-card-header">
+              <span class="badge badge-green">Support Services</span>
+            </div>
+            <h3>Rehabilitation &amp; Mental Health</h3>
+            <p>
+              Locate community rehabilitation centres, post-trauma counselling, medical follow-up care, and transitional housing programmes.
+            </p>
+            <div class="info-card-action">
+              <a href="pages/recovery.html" class="btn btn-outline btn-sm">
+                Open Recovery Hub
+              </a>
+            </div>
+          </article>
+
+          <article class="info-card info-card-accent-blue">
+            <div class="info-card-header">
+              <span class="badge badge-blue">Relief Schemes</span>
+            </div>
+            <h3>Government Assistance &amp; Checklists</h3>
+            <p>
+              Plain-language summaries of disaster relief schemes, compensation steps, insurance claims, required documents, and official portals.
+            </p>
+            <div class="info-card-action">
+              <a href="pages/recovery.html?tab=schemes" class="btn btn-outline btn-sm">
+                View Checklist Guide
+              </a>
+            </div>
+          </article>
+
+          <article class="info-card info-card-accent-orange">
+            <div class="info-card-header">
+              <span class="badge badge-orange">Documentation</span>
+            </div>
+            <h3>Damage &amp; Loss Reporting</h3>
+            <p>
+              Submit structured reports for damaged homes or property with supporting photos, location details, and real-time verification tracking.
+            </p>
+            <div class="info-card-action">
+              <a href="pages/recovery-request.html?mode=damage" class="btn btn-outline btn-sm">
+                File Damage Report
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <!-- Official Emergency Contacts Strip -->
+        <div class="helpline-banner" aria-label="Official emergency service contact numbers">
+          <div class="helpline-card">
+            <div>
+              <div class="helpline-label">National Emergency</div>
+              <div class="helpline-num">112</div>
+            </div>
+            <span class="badge badge-red">24/7 Official</span>
+          </div>
+          <div class="helpline-card">
+            <div>
+              <div class="helpline-label">Ambulance / Medical</div>
+              <div class="helpline-num">108</div>
+            </div>
+            <span class="badge badge-blue">24/7 Official</span>
+          </div>
+          <div class="helpline-card">
+            <div>
+              <div class="helpline-label">Fire &amp; Rescue</div>
+              <div class="helpline-num">101</div>
+            </div>
+            <span class="badge badge-orange">24/7 Official</span>
+          </div>
+          <div class="helpline-card">
+            <div>
+              <div class="helpline-label">Disaster Management</div>
+              <div class="helpline-num">1070 / 1077</div>
+            </div>
+            <span class="badge badge-green">State / District</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer id="footer-about" class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="brand" style="margin-bottom:1rem;">
+            <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+              <rect width="40" height="40" rx="10" fill="#1D4ED8" />
+              <path
+                d="M20 7L30 11.2V19.6C30 26.2 25.7 31.3 20 33.4C14.3 31.3 10 26.2 10 19.6V11.2L20 7Z"
+                fill="#0B1F3A"
+                stroke="#93C5FD"
+                stroke-width="1.8"
+              />
+              <path
+                d="M13.5 20.5H17L19.2 15.8L21.8 24.4L23.8 20.5H26.5"
+                stroke="#FFFFFF"
+                stroke-width="2.1"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <span class="brand-text">
+              <span class="brand-name">LIFELINE</span>
+              <span class="brand-sub">Prepared Before. Protected During. Supported After.</span>
+            </span>
+          </div>
+          <p style="margin:0;max-width:34ch;color:#94A3B8;">
+            Unified Emergency Preparedness, Resource and Recovery Management Platform — modular architecture built with HTML, CSS, JavaScript, FastAPI, and MongoDB Atlas.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Core Modules</h4>
+          <ul>
+            <li><a href="#intelligence">Emergency Intelligence</a></li>
+            <li><a href="pages/safe-zones.html">Smart Safe-Zone Finder</a></li>
+            <li><a href="pages/resources.html">Resource Management</a></li>
+            <li><a href="pages/community.html">Community Assistance</a></li>
+            <li><a href="pages/recovery.html">Recovery Management</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Platform Pages (Roadmap)</h4>
+          <ul>
+            <li><a href="pages/register.html">User Registration</a></li>
+            <li><a href="pages/login.html">Login</a></li>
+            <li><a href="pages/user-dashboard.html">User Dashboard</a></li>
+            <li><a href="pages/profile.html">User Profile &amp; Privacy</a></li>
+            <li><a href="pages/admin-dashboard.html">Admin Verification Centre</a></li>
+            <li><a href="pages/notifications.html">Notifications Centre</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Safety &amp; Access</h4>
+          <ul>
+            <li><a href="#top">Official Helplines: 112 / 108 / 101</a></li>
+            <li><a href="#community">Privacy Protection Policy</a></li>
+            <li><a href="#modules" data-open-module="auth">Volunteer Verification</a></li>
+            <li><a href="#modules" data-open-module="auth">Organisation Onboarding</a></li>
+            <li><a href="pages/contact.html">Contact &amp; Support</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-disclaimer">
+        <strong>Important Disclaimer:</strong> LIFELINE is an educational/project emergency-management platform and does <strong>not</strong> replace police, fire, ambulance, NDRF, SDMA, or other official emergency services. In any life-threatening emergency, contact <strong>112</strong> (or your local national emergency number) immediately. Items tagged <strong>SAMPLE DATA</strong> in Phase 1 are illustrative placeholders and will be clearly separated from verified real-world data in production.
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 LIFELINE Project — Phase 1 Foundation</span>
+        <span>Built for Accessibility, Verification &amp; Low-Bandwidth Resilience</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Reusable Accessible Modal (Emergency Details & Phase Previews) -->
+  <div id="lifelineModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <span id="modalBadge" class="badge badge-blue" style="margin-bottom:0.4rem;">Info</span>
+          <h3 id="modalTitle">Modal Title</h3>
+        </div>
+        <button type="button" id="modalCloseBtn" class="modal-close" aria-label="Close modal">&times;</button>
+      </div>
+      <div id="modalBody"></div>
+      <div class="modal-footer">
+        <button type="button" id="modalDismissBtn" class="btn btn-primary btn-sm">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/sample-data.js"></script>
+  <script src="assets/js/auth-store.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

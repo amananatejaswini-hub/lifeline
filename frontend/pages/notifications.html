@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Notifications Centre — LIFELINE</title>
+  <meta name="description" content="In-app emergency advisories, request matches, volunteer assignments, and recovery updates." />
+  <link rel="stylesheet" href="../assets/css/variables.css" />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <link rel="stylesheet" href="../assets/css/app.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <div class="utility-bar" role="region" aria-label="Official helplines and accessibility controls">
+    <div class="container utility-inner">
+      <div class="utility-helplines">
+        <strong>Official Helplines (India):</strong>
+        <span>Emergency: <strong>112</strong></span>
+        <span>Medical: <strong>108</strong></span>
+        <span>Fire: <strong>101</strong></span>
+        <span>Disaster Relief: <strong>1070 / 1077</strong></span>
+      </div>
+      <div class="utility-controls">
+        <button type="button" id="bandwidthToggle" class="bandwidth-toggle" aria-pressed="false">Low-Bandwidth: Off</button>
+        <div class="lang-switcher" role="group" aria-label="Select language">
+          <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="te" aria-pressed="false">తెలుగు</button>
+          <button type="button" class="lang-btn" data-lang="hi" aria-pressed="false">हिन्दी</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="../index.html" class="brand" aria-label="LIFELINE Home">
+        <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <rect width="40" height="40" rx="10" fill="#1D4ED8" />
+          <path d="M20 7L30 11.2V19.6C30 26.2 25.7 31.3 20 33.4C14.3 31.3 10 26.2 10 19.6V11.2L20 7Z" fill="#0B1F3A" stroke="#93C5FD" stroke-width="1.8" />
+          <path d="M13.5 20.5H17L19.2 15.8L21.8 24.4L23.8 20.5H26.5" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">LIFELINE</span>
+          <span class="brand-sub" data-i18n="brandSub">Emergency Management Platform</span>
+        </span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="user-dashboard.html">Dashboard</a></li>
+          <li><a href="notifications.html" class="active">Notifications</a></li>
+          <li><a href="profile.html">Profile</a></li>
+          <li><a href="contact.html">Support</a></li>
+        </ul>
+      </nav>
+
+      <div id="navActions" class="nav-actions"></div>
+
+      <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Toggle navigation menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobileDrawer" class="mobile-drawer" role="navigation" aria-label="Mobile navigation">
+      <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="user-dashboard.html">Dashboard</a></li>
+        <li><a href="notifications.html">Notifications</a></li>
+        <li><a href="profile.html">Profile</a></li>
+      </ul>
+      <div id="mobileDrawerActions" class="mobile-drawer-actions"></div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="user-dashboard.html">Dashboard</a>
+          <span aria-hidden="true">/</span>
+          <span>Notifications</span>
+        </nav>
+        <h1>Notifications Centre</h1>
+        <p>Verified emergency advisories, resource request matches, volunteer assignments, and recovery application updates.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container" style="max-width:900px;">
+        <!-- Live API Connection Status -->
+        <div id="apiStatusBanner" class="info-alert">
+          <div>Checking FastAPI backend status at <code>http://127.0.0.1:8001</code>...</div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <div class="filter-pills" role="group" aria-label="Filter notifications">
+              <button type="button" class="filter-pill active" data-nflt="all">All</button>
+              <button type="button" class="filter-pill" data-nflt="unread">Unread</button>
+              <button type="button" class="filter-pill" data-nflt="alert">Alerts</button>
+              <button type="button" class="filter-pill" data-nflt="request_update">Requests</button>
+              <button type="button" class="filter-pill" data-nflt="recovery_update">Recovery</button>
+            </div>
+            <div style="display:flex;gap:0.5rem;">
+              <a href="profile.html" class="btn btn-outline btn-sm">Email Prefs</a>
+              <button type="button" class="btn btn-primary btn-sm" id="markAllBtn">Mark All Read</button>
+            </div>
+          </div>
+
+          <ul id="notifFeed" class="notif-list" aria-live="polite"></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none;padding-top:0;">
+        <span>&copy; 2026 LIFELINE Project — Phase 8 Notifications</span>
+        <span><a href="user-dashboard.html">Dashboard</a> &middot; <a href="../index.html">Home</a> &middot; <a href="contact.html">Support</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/i18n.js"></script>
+  <script src="../assets/js/auth-store.js"></script>
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/layout.js"></script>
+  <script>
+    (function () {
+      const auth = window.LIFELINE_AUTH;
+      const api = window.LIFELINE_API;
+      const STORE_KEY = "lifeline_notifications_v1";
+
+      const TYPE_BADGE = {
+        alert: { label: "Hazard Alert", cls: "badge-red" },
+        request_update: { label: "Request", cls: "badge-blue" },
+        assignment: { label: "Assignment", cls: "badge-green" },
+        verification: { label: "Verification", cls: "badge-orange" },
+        recovery_update: { label: "Recovery", cls: "badge-green" }
+      };
+
+      const defaultNotifs = [
+        {
+          id: "n-101",
+          type: "alert",
+          title: "Road Closure Advisory — Convent Junction (Sample)",
+          message: "2.5 ft standing rainwater reported. Use elevated NH-16 bypass.",
+          created_at: "2026-12-30 12:18 IST",
+          is_read: false
+        },
+        {
+          id: "n-102",
+          type: "request_update",
+          title: "Resource Request Matched (Sample)",
+          message: "Drinking water request matched with Municipal Water Refill Station — Sector 4.",
+          created_at: "2026-12-30 11:45 IST",
+          is_read: false
+        },
+        {
+          id: "n-103",
+          type: "recovery_update",
+          title: "Recovery Application: Pending Document",
+          message: "REC-401 awaits Ward Secretariat Damage Verification Report.",
+          created_at: "2026-12-30 09:40 IST",
+          is_read: false
+        },
+        {
+          id: "n-104",
+          type: "verification",
+          title: "Privacy Protection Enabled",
+          message: "Exact street addresses remain hidden from unverified public users.",
+          created_at: "2026-12-29 18:00 IST",
+          is_read: true
+        }
+      ];
+
+      let items = defaultNotifs;
+      try {
+        const stored = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
+        if (Array.isArray(stored) && stored.length) items = stored;
+      } catch (_e) {}
+
+      let filter = "all";
+      let usingLiveApi = false;
+
+      function saveLocal() {
+        localStorage.setItem(STORE_KEY, JSON.stringify(items));
+      }
+
+      function render() {
+        const list = items.filter((n) => {
+          if (filter === "unread") return !n.is_read;
+          if (filter !== "all") return n.type === filter;
+          return true;
+        });
+
+        const feed = document.getElementById("notifFeed");
+        if (!list.length) {
+          feed.innerHTML = '<li class="notif-item"><p style="margin:0;color:var(--slate-500);">No notifications match this filter.</p></li>';
+          return;
+        }
+        feed.innerHTML = list
+          .map((n) => {
+            const tb = TYPE_BADGE[n.type] || { label: n.type || "Info", cls: "badge-slate" };
+            return `
+              <li class="notif-item ${n.is_read ? "" : "unread"}">
+                <div>
+                  <div style="display:flex;gap:0.4rem;align-items:center;margin-bottom:0.2rem;">
+                    <span class="badge ${tb.cls}">${auth.escapeHtml(tb.label)}</span>
+                    <strong>${auth.escapeHtml(n.title)}</strong>
+                  </div>
+                  <p>${auth.escapeHtml(n.message)}</p>
+                  <time>${auth.escapeHtml(n.created_at)}</time>
+                </div>
+                ${
+                  n.is_read
+                    ? '<span class="badge badge-slate">Read</span>'
+                    : `<button type="button" class="btn btn-outline btn-sm" data-mark-id="${auth.escapeHtml(n.id)}">Mark Read</button>`
+                }
+              </li>
+            `;
+          })
+          .join("");
+      }
+
+      document.querySelectorAll("[data-nflt]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          filter = btn.getAttribute("data-nflt");
+          document.querySelectorAll("[data-nflt]").forEach((b) => b.classList.toggle("active", b === btn));
+          render();
+        });
+      });
+
+      document.getElementById("notifFeed").addEventListener("click", async (e) => {
+        const btn = e.target.closest("[data-mark-id]");
+        if (!btn) return;
+        const id = btn.getAttribute("data-mark-id");
+        items = items.map((n) => (n.id === id ? Object.assign({}, n, { is_read: true }) : n));
+        if (usingLiveApi) {
+          try { await api.markNotificationRead(id); } catch (_e) {}
+        } else {
+          saveLocal();
+        }
+        render();
+      });
+
+      document.getElementById("markAllBtn").addEventListener("click", async () => {
+        items = items.map((n) => Object.assign({}, n, { is_read: true }));
+        if (usingLiveApi) {
+          try { await api.markAllNotificationsRead(); } catch (_e) {}
+        } else {
+          saveLocal();
+        }
+        render();
+        auth.showToast("All notifications marked read.", "success");
+      });
+
+      async function detectBackend() {
+        const statusEl = document.getElementById("apiStatusBanner");
+        const health = await api.checkHealth();
+        if (health.online && health.database === "connected" && api.getToken()) {
+          try {
+            const live = await api.getNotifications();
+            if (Array.isArray(live)) {
+              items = live;
+              usingLiveApi = true;
+              statusEl.className = "success-alert";
+              statusEl.innerHTML = "<div><strong>Connected to Live FastAPI + MongoDB Atlas</strong> (<code>/api/v1/notifications</code>).</div>";
+              render();
+              return;
+            }
+          } catch (_e) {}
+        }
+        if (health.online) {
+          statusEl.className = "demo-alert";
+          statusEl.innerHTML = `<div><strong>FastAPI server online</strong> (DB: <code>${auth.escapeHtml(health.database)}</code>). Showing browser sample notifications until MongoDB Atlas is connected and signed in via JWT.</div>`;
+        } else {
+          statusEl.className = "demo-alert";
+          statusEl.innerHTML = "<div><strong>Offline / Static Preview Mode:</strong> Start FastAPI (<code>uvicorn app.main:app --reload</code> inside <code>backend/</code>) to connect live MongoDB Atlas notifications.</div>";
+        }
+      }
+
+      render();
+      detectBackend();
+    })();
+  </script>
+</body>
+</html>

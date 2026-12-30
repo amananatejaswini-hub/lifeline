@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Recovery Request &amp; Damage Report — LIFELINE</title>
+  <meta name="description" content="Report damaged houses or property with supporting photos and apply for post-disaster recovery assistance." />
+  <link rel="stylesheet" href="../assets/css/variables.css" />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <link rel="stylesheet" href="../assets/css/app.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <div class="utility-bar" role="region" aria-label="Official helplines and accessibility controls">
+    <div class="container utility-inner">
+      <div class="utility-helplines">
+        <strong>Official Helplines (India):</strong>
+        <span>Emergency: <strong>112</strong></span>
+        <span>Tele-MANAS: <strong>14416</strong></span>
+        <span>Disaster Relief: <strong>1070 / 1077</strong></span>
+      </div>
+      <div class="utility-controls">
+        <button type="button" id="bandwidthToggle" class="bandwidth-toggle" aria-pressed="false">Low-Bandwidth: Off</button>
+        <div class="lang-switcher" role="group" aria-label="Select language">
+          <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="te" aria-pressed="false">తెలుగు</button>
+          <button type="button" class="lang-btn" data-lang="hi" aria-pressed="false">हिन्दी</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="../index.html" class="brand" aria-label="LIFELINE Home">
+        <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <rect width="40" height="40" rx="10" fill="#1D4ED8" />
+          <path d="M20 7L30 11.2V19.6C30 26.2 25.7 31.3 20 33.4C14.3 31.3 10 26.2 10 19.6V11.2L20 7Z" fill="#0B1F3A" stroke="#93C5FD" stroke-width="1.8" />
+          <path d="M13.5 20.5H17L19.2 15.8L21.8 24.4L23.8 20.5H26.5" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">LIFELINE</span>
+          <span class="brand-sub" data-i18n="brandSub">Emergency Management Platform</span>
+        </span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="recovery.html">Recovery</a></li>
+          <li><a href="recovery-request.html" class="active">Report / Apply</a></li>
+          <li><a href="community.html">Community</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </nav>
+
+      <div id="navActions" class="nav-actions"></div>
+
+      <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Toggle navigation menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobileDrawer" class="mobile-drawer" role="navigation" aria-label="Mobile navigation">
+      <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="recovery.html">Recovery Dashboard</a></li>
+        <li><a href="recovery-request.html">Report Damage / Apply</a></li>
+        <li><a href="user-dashboard.html">Dashboard</a></li>
+      </ul>
+      <div id="mobileDrawerActions" class="mobile-drawer-actions"></div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="recovery.html">Recovery</a>
+          <span aria-hidden="true">/</span>
+          <span>Damage Report &amp; Recovery Request</span>
+        </nav>
+        <h1>Damage Reporting &amp; Recovery Request Form</h1>
+        <p>Document damaged homes or property with supporting photographs, or track a recovery/relief scheme application with automatic missing-document detection.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container" style="max-width:860px;">
+        <div class="tabs-bar" role="tablist" aria-label="Form selection">
+          <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-ftab="damage">Damage &amp; Loss Report</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-ftab="request">Recovery Support Application</button>
+        </div>
+
+        <!-- TAB 1: Damage & Loss Reporting -->
+        <div data-fpanel="damage" class="panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">File Damage &amp; Loss Report</h2>
+              <p class="panel-subtitle">Attach up to 3 supporting photos (stored locally as lightweight previews in Phase 7).</p>
+            </div>
+            <span class="sample-tag">Phase 7 Demo</span>
+          </div>
+          <div id="dmgAlert" hidden></div>
+          <form id="damageForm" novalidate>
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label" for="dmgName">Reporter Name <span class="req">*</span></label>
+                <input class="form-control" type="text" id="dmgName" required placeholder="Your full name" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="dmgType">Damage Category <span class="req">*</span></label>
+                <select class="form-control" id="dmgType">
+                  <option value="house">Damaged House / Residence</option>
+                  <option value="property">Shop / Vehicle / Property</option>
+                  <option value="livelihood">Livelihood / Crops / Equipment</option>
+                  <option value="infrastructure">Local Road / Drain / Utility</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="dmgSeverity">Severity Level</label>
+                <select class="form-control" id="dmgSeverity">
+                  <option value="minor">Minor — Cosmetic / Small repairs</option>
+                  <option value="moderate" selected>Moderate — Partial structural or water damage</option>
+                  <option value="severe">Severe — Uninhabitable / major loss</option>
+                  <option value="total_loss">Total Loss</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="dmgDate">Incident Date <span class="req">*</span></label>
+                <input class="form-control" type="date" id="dmgDate" required />
+              </div>
+              <div class="form-group span-2">
+                <label class="form-label" for="dmgLocation">Incident Location / Ward <span class="req">*</span></label>
+                <input class="form-control" type="text" id="dmgLocation" required placeholder="e.g., Gandhi Nagar, Ward 14" />
+              </div>
+              <div class="form-group span-2">
+                <label class="form-label" for="dmgDesc">Description of Damage <span class="req">*</span></label>
+                <textarea class="form-control" id="dmgDesc" required placeholder="Describe what was damaged and whether urgent inspection is needed."></textarea>
+              </div>
+              <div class="form-group span-2">
+                <label class="form-label" for="dmgPhotos">Supporting Photographs (optional, max 3 images)</label>
+                <input class="form-control" type="file" id="dmgPhotos" accept="image/*" multiple />
+                <div id="photoPreviewRow" style="display:flex;gap:0.6rem;flex-wrap:wrap;margin-top:0.6rem;"></div>
+                <span class="form-hint">In Phase 8, photos upload directly to secure object storage via FastAPI.</span>
+              </div>
+            </div>
+            <div class="form-actions">
+              <a href="recovery.html?tab=tracker" class="btn btn-outline">View Tracker</a>
+              <button type="submit" class="btn btn-primary btn-lg">Submit Damage Report</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- TAB 2: Recovery Support Application -->
+        <div data-fpanel="request" hidden class="panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Submit Recovery / Relief Application</h2>
+              <p class="panel-subtitle">Unticked documents are flagged automatically under <em>Pending Requirements</em>.</p>
+            </div>
+          </div>
+          <div id="recAlert" hidden></div>
+          <form id="recoveryReqForm" novalidate>
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label" for="rcName">Applicant Name <span class="req">*</span></label>
+                <input class="form-control" type="text" id="rcName" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="rcSupportType">Support Type</label>
+                <select class="form-control" id="rcSupportType">
+                  <option value="govt_scheme">Government Relief Scheme</option>
+                  <option value="insurance_guidance">Insurance Claim Guidance</option>
+                  <option value="temporary_housing">Temporary Accommodation</option>
+                  <option value="rehabilitation">Rehabilitation Service</option>
+                  <option value="medical_recovery">Medical Recovery Support</option>
+                  <option value="mental_health">Mental Health Referral</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="rcScheme">Scheme / Programme Name</label>
+                <input class="form-control" type="text" id="rcScheme" value="SDRF House Repair Assistance" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="rcLinkReport">Link Existing Damage Report (Optional)</label>
+                <select class="form-control" id="rcLinkReport"></select>
+              </div>
+              <div class="form-group span-2">
+                <span class="form-label">Available Supporting Documents</span>
+                <div style="display:grid;gap:0.45rem;margin-top:0.25rem;" id="rcDocsBox"></div>
+              </div>
+            </div>
+            <div class="form-actions">
+              <a href="recovery.html?tab=tracker" class="btn btn-outline">View Tracker</a>
+              <button type="submit" class="btn btn-primary btn-lg">Submit Recovery Request</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none;padding-top:0;">
+        <span>&copy; 2026 LIFELINE Project — Phase 7 Form</span>
+        <span><a href="recovery.html">Recovery Dashboard</a> &middot; <a href="../index.html">Home</a> &middot; <a href="contact.html">Support</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/i18n.js"></script>
+  <script src="../assets/js/auth-store.js"></script>
+  <script src="../assets/js/recovery-store.js"></script>
+  <script src="../assets/js/layout.js"></script>
+  <script>
+    (function () {
+      const auth = window.LIFELINE_AUTH;
+      const rc = window.LIFELINE_RECOVERY;
+
+      const user = auth.getCurrentUser();
+      if (user) {
+        document.getElementById("dmgName").value = user.fullName || "";
+        document.getElementById("dmgLocation").value = [user.city, user.district].filter(Boolean).join(", ");
+        document.getElementById("rcName").value = user.fullName || "";
+      }
+      document.getElementById("dmgDate").value = new Date().toISOString().slice(0, 10);
+
+      const REQUIRED_DOCS = [
+        "Aadhaar / Government Photo ID",
+        "Bank Account Passbook (front page for DBT)",
+        "Ration Card / Residence Proof",
+        "Damage Verification Report from Village/Ward Secretariat",
+        "Clear Photographs of Damaged House / Property"
+      ];
+
+      document.getElementById("rcDocsBox").innerHTML = REQUIRED_DOCS.map(
+        (d) => `
+        <label class="checkbox-row" style="padding:0.45rem 0.65rem;border:1px solid var(--slate-200);border-radius:var(--radius-sm);background:var(--slate-50);">
+          <input type="checkbox" name="rcDoc" value="${auth.escapeHtml(d)}" />
+          <span>${auth.escapeHtml(d)}</span>
+        </label>`
+      ).join("");
+
+      function populateReportDropdown() {
+        const reports = rc.getReports();
+        document.getElementById("rcLinkReport").innerHTML =
+          '<option value="">None / Not linked</option>' +
+          reports.map((r) => `<option value="${auth.escapeHtml(r.id)}">${auth.escapeHtml(r.id)} — ${auth.escapeHtml(r.damageType)} (${auth.escapeHtml(r.locationLabel)})</option>`).join("");
+      }
+
+      function switchTab(name) {
+        document.querySelectorAll("[data-ftab]").forEach((btn) => {
+          const active = btn.getAttribute("data-ftab") === name;
+          btn.classList.toggle("active", active);
+          btn.setAttribute("aria-selected", String(active));
+        });
+        document.querySelectorAll("[data-fpanel]").forEach((p) => {
+          p.hidden = p.getAttribute("data-fpanel") !== name;
+        });
+      }
+
+      document.querySelectorAll("[data-ftab]").forEach((btn) => {
+        btn.addEventListener("click", () => switchTab(btn.getAttribute("data-ftab")));
+      });
+
+      // Photo thumbnail preview (max 3; compact data URLs only if <= 180 KB)
+      let photoNames = [];
+      let photoPreviews = [];
+      document.getElementById("dmgPhotos").addEventListener("change", (e) => {
+        const files = Array.from(e.target.files || []).slice(0, 3);
+        photoNames = files.map((f) => f.name);
+        photoPreviews = [];
+        const row = document.getElementById("photoPreviewRow");
+        row.innerHTML = "";
+        files.forEach((file) => {
+          if (file.type.startsWith("image/")) {
+            const reader = new FileReader();
+            reader.onload = () => {
+              const img = document.createElement("img");
+              img.src = reader.result;
+              img.alt = file.name;
+              img.style.cssText = "width:92px;height:68px;object-fit:cover;border-radius:6px;border:1px solid var(--slate-300);";
+              row.appendChild(img);
+              if (file.size <= 180 * 1024) {
+                photoPreviews.push(reader.result);
+              }
+            };
+            reader.readAsDataURL(file);
+          }
+        });
+      });
+
+      document.getElementById("damageForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const box = document.getElementById("dmgAlert");
+        const reporterName = document.getElementById("dmgName").value.trim();
+        const locationLabel = document.getElementById("dmgLocation").value.trim();
+        const description = document.getElementById("dmgDesc").value.trim();
+        if (reporterName.length < 2 || !locationLabel || description.length < 10) {
+          box.hidden = false;
+          box.className = "error-alert";
+          box.textContent = "Enter your name, location, and at least 10 characters describing the damage.";
+          return;
+        }
+        const saved = rc.createReport({
+          reporterName,
+          damageType: document.getElementById("dmgType").value,
+          severity: document.getElementById("dmgSeverity").value,
+          incidentDate: document.getElementById("dmgDate").value,
+          locationLabel,
+          description,
+          photoNames,
+          photoPreviews
+        });
+        box.hidden = false;
+        box.className = "success-alert";
+        box.innerHTML = `<div><strong>Damage report ${auth.escapeHtml(saved.id)} filed!</strong> Track it on the <a href="recovery.html?tab=tracker" style="font-weight:700;text-decoration:underline;color:var(--green-700);">Recovery Tracker</a>.</div>`;
+        populateReportDropdown();
+        photoNames = [];
+        photoPreviews = [];
+        document.getElementById("photoPreviewRow").innerHTML = "";
+        document.getElementById("dmgPhotos").value = "";
+        document.getElementById("dmgDesc").value = "";
+        auth.showToast("Damage report " + saved.id + " submitted.", "success");
+      });
+
+      document.getElementById("recoveryReqForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const box = document.getElementById("recAlert");
+        const applicantName = document.getElementById("rcName").value.trim();
+        if (applicantName.length < 2) {
+          box.hidden = false;
+          box.className = "error-alert";
+          box.textContent = "Please enter the applicant's full name.";
+          return;
+        }
+        const checkedDocs = Array.from(document.querySelectorAll('input[name="rcDoc"]:checked')).map((el) => el.value);
+        const missingDocs = REQUIRED_DOCS.filter((d) => !checkedDocs.includes(d));
+        const typeSel = document.getElementById("rcSupportType");
+
+        const saved = rc.createRequest({
+          applicantName,
+          supportType: typeSel.value,
+          supportLabel: typeSel.options[typeSel.selectedIndex].text,
+          schemeName: document.getElementById("rcScheme").value.trim(),
+          linkedReportId: document.getElementById("rcLinkReport").value || null,
+          submittedDocs: checkedDocs,
+          pendingRequirements: missingDocs
+        });
+        box.hidden = false;
+        box.className = "success-alert";
+        box.innerHTML = `<div><strong>Recovery request ${auth.escapeHtml(saved.id)} submitted!</strong> Status: <em>${auth.escapeHtml(saved.status.replace("_", " "))}</em>. <a href="recovery.html?tab=tracker" style="font-weight:700;text-decoration:underline;color:var(--green-700);">View progress tracker &rarr;</a></div>`;
+        auth.showToast("Application " + saved.id + " submitted.", "success");
+      });
+
+      const mode = new URLSearchParams(window.location.search).get("mode");
+      if (mode === "request") switchTab("request");
+      populateReportDropdown();
+    })();
+  </script>
+</body>
+</html>

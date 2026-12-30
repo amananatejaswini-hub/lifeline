@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Safe-Zone Finder — LIFELINE</title>
+  <meta name="description" content="Find verified nearby hospitals, emergency shelters, relief centres, fire stations, blood banks, pharmacies, evacuation centres, and active hazard advisories." />
+  <link rel="stylesheet" href="../assets/css/variables.css" />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <link rel="stylesheet" href="../assets/css/app.css" />
+  <link rel="stylesheet" href="../assets/css/intelligence.css" />
+  <link rel="stylesheet" href="../assets/css/safezones.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <div class="utility-bar" role="region" aria-label="Official helplines and accessibility controls">
+    <div class="container utility-inner">
+      <div class="utility-helplines">
+        <strong>Official Helplines (India):</strong>
+        <span>Emergency: <strong>112</strong></span>
+        <span>Medical: <strong>108</strong></span>
+        <span>Fire: <strong>101</strong></span>
+        <span>Disaster Relief: <strong>1070 / 1077</strong></span>
+      </div>
+      <div class="utility-controls">
+        <button type="button" id="bandwidthToggle" class="bandwidth-toggle" aria-pressed="false">Low-Bandwidth: Off</button>
+        <div class="lang-switcher" role="group" aria-label="Select language">
+          <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="te" aria-pressed="false">తెలుగు</button>
+          <button type="button" class="lang-btn" data-lang="hi" aria-pressed="false">हिन्दी</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="../index.html" class="brand" aria-label="LIFELINE Home">
+        <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <rect width="40" height="40" rx="10" fill="#1D4ED8" />
+          <path d="M20 7L30 11.2V19.6C30 26.2 25.7 31.3 20 33.4C14.3 31.3 10 26.2 10 19.6V11.2L20 7Z" fill="#0B1F3A" stroke="#93C5FD" stroke-width="1.8" />
+          <path d="M13.5 20.5H17L19.2 15.8L21.8 24.4L23.8 20.5H26.5" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">LIFELINE</span>
+          <span class="brand-sub" data-i18n="brandSub">Emergency Management Platform</span>
+        </span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="emergency-intelligence.html">Intelligence</a></li>
+          <li><a href="safe-zones.html" class="active">Safe Zones</a></li>
+          <li><a href="interactive-map.html">Map</a></li>
+          <li><a href="resources.html">Resources</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </nav>
+
+      <div id="navActions" class="nav-actions"></div>
+
+      <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Toggle navigation menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobileDrawer" class="mobile-drawer" role="navigation" aria-label="Mobile navigation">
+      <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="emergency-intelligence.html">Emergency Intelligence</a></li>
+        <li><a href="safe-zones.html">Safe-Zone Finder</a></li>
+        <li><a href="interactive-map.html">Interactive Map</a></li>
+        <li><a href="user-dashboard.html">Dashboard</a></li>
+      </ul>
+      <div id="mobileDrawerActions" class="mobile-drawer-actions"></div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <span>Smart Safe-Zone Finder</span>
+        </nav>
+        <span class="badge badge-green" style="margin-bottom:0.6rem;">Module 2 · Verification-First Directory</span>
+        <h1>Smart Safe-Zone Finder</h1>
+        <p>Locate nearby hospitals, shelters, relief centres, fire stations, blood banks, pharmacies, and evacuation centres — along with verified hazard warnings and road closures.</p>
+        <div class="details-actions">
+          <a href="interactive-map.html" class="btn btn-primary btn-sm">Open Interactive Map &rarr;</a>
+          <a href="#hazards" class="btn btn-outline-light btn-sm">View Active Hazard Advisories</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <!-- Strict Verification Policy Notice -->
+        <div class="demo-alert">
+          <div>
+            <strong>Verification Rule:</strong> LIFELINE <strong>never</strong> labels a facility or evacuation route as safe without reliable verification. Unverified community reports are visibly flagged with a caution warning. Entries tagged <span class="sample-tag">Sample Data</span> illustrate the Visakhapatnam demo corridor.
+          </div>
+        </div>
+
+        <!-- Reference Location Bar -->
+        <div class="loc-bar">
+          <div>
+            <strong>Measuring distances from:</strong>
+            <span id="locLabel">RTC Complex Reference Point (Demo Default)</span>
+          </div>
+          <div class="loc-actions">
+            <button type="button" class="btn btn-primary btn-sm" id="useGeoBtn">Use My Location</button>
+            <button type="button" class="btn btn-outline btn-sm" id="resetGeoBtn">Use Demo Default</button>
+          </div>
+        </div>
+
+        <!-- Search & Filter Toolbar -->
+        <div class="intel-toolbar" style="display:block;">
+          <div style="display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between;">
+            <div class="intel-search-wrap">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+              <input type="search" id="zoneSearch" class="intel-search" placeholder="Search hospital, shelter, MVP, Dwaraka Nagar..." aria-label="Search facilities" />
+            </div>
+
+            <div class="intel-filters">
+              <select id="typeSelect" class="intel-select" aria-label="Filter by facility type"></select>
+              <select id="sortSelect" class="intel-select" aria-label="Sort facilities">
+                <option value="distance">Sort: Nearest First</option>
+                <option value="capacity">Sort: Most Open Capacity</option>
+                <option value="verified">Sort: Verified First</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="amenity-toggles">
+            <label><input type="checkbox" id="fltVerified" /> Verified Only</label>
+            <label><input type="checkbox" id="fltAccessible" /> Wheelchair Accessible</label>
+            <label><input type="checkbox" id="fltWater" /> Drinking Water</label>
+            <label><input type="checkbox" id="fltFood" /> Food Available</label>
+            <label><input type="checkbox" id="fltMedical" /> Medical Facilities</label>
+          </div>
+        </div>
+
+        <div id="zoneCount" style="font-size:var(--text-xs);color:var(--slate-500);margin-bottom:1rem;font-weight:600;"></div>
+
+        <div id="zoneGrid" class="zone-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- Active Hazard Warnings & Road Closures -->
+    <section id="hazards" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Risk Awareness</span>
+          <h2 class="section-title">Officially Reported Affected Areas &amp; Road Closures</h2>
+          <p class="section-subtitle">Locations to avoid based on sample official advisories, each showing its source and last-updated timestamp.</p>
+        </div>
+
+        <div id="hazardAlertGrid" class="hazard-alert-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-disclaimer">
+        <strong>Important Disclaimer:</strong> LIFELINE does <strong>not</strong> replace official emergency services or evacuation orders. Always obey police, fire, SDMA/DDMA advisories and call <strong>112</strong> in immediate danger.
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 LIFELINE Project — Phase 4</span>
+        <span><a href="interactive-map.html">Interactive Map</a> &middot; <a href="../index.html">Home</a> &middot; <a href="contact.html">Support</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/i18n.js"></script>
+  <script src="../assets/js/auth-store.js"></script>
+  <script src="../assets/js/safezone-data.js"></script>
+  <script src="../assets/js/layout.js"></script>
+  <script>
+    (function () {
+      const auth = window.LIFELINE_AUTH;
+      const sz = window.LIFELINE_SAFEZONES;
+
+      let userPoint = Object.assign({}, sz.defaultUserPoint);
+
+      const typeSelect = document.getElementById("typeSelect");
+      const sortSelect = document.getElementById("sortSelect");
+      const searchEl = document.getElementById("zoneSearch");
+      const gridEl = document.getElementById("zoneGrid");
+      const countEl = document.getElementById("zoneCount");
+
+      // Populate facility type filter
+      typeSelect.innerHTML = sz.facilityTypes
+        .map((t) => `<option value="${auth.escapeHtml(t.key)}">${auth.escapeHtml(t.label)}</option>`)
+        .join("");
+
+      function renderHazards() {
+        document.getElementById("hazardAlertGrid").innerHTML = sz.hazards
+          .map((h) => `
+            <article class="hazard-alert-card ${h.severity === "moderate" ? "warn" : ""}">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;">
+                <span class="badge ${auth.escapeHtml(h.badgeClass)}">${auth.escapeHtml(h.typeLabel)}</span>
+                ${h.isSampleData ? '<span class="sample-tag">Sample Data</span>' : ""}
+              </div>
+              <h3>${auth.escapeHtml(h.title)}</h3>
+              <p><strong>Area:</strong> ${auth.escapeHtml(h.area)}</p>
+              <p>${auth.escapeHtml(h.avoidAdvice)}</p>
+              <div class="zone-meta-text" style="margin-top:auto;padding-top:0.5rem;border-top:1px solid var(--slate-100);">
+                <span><strong>Source:</strong> ${auth.escapeHtml(h.source)}</span>
+                <span><strong>Updated:</strong> ${auth.escapeHtml(h.lastUpdated)}</span>
+              </div>
+              <a href="interactive-map.html?hazard=${encodeURIComponent(h.id)}" class="btn btn-outline btn-sm" style="align-self:flex-start;margin-top:0.25rem;">
+                Inspect on Map
+              </a>
+            </article>
+          `)
+          .join("");
+      }
+
+      function renderZones() {
+        const q = searchEl.value.trim().toLowerCase();
+        const typeFilter = typeSelect.value;
+        const verifiedOnly = document.getElementById("fltVerified").checked;
+        const accessibleOnly = document.getElementById("fltAccessible").checked;
+        const waterOnly = document.getElementById("fltWater").checked;
+        const foodOnly = document.getElementById("fltFood").checked;
+        const medOnly = document.getElementById("fltMedical").checked;
+
+        let list = sz.facilities.map((f) =>
+          Object.assign({}, f, {
+            distanceKm: sz.getDistanceKm(userPoint.lat, userPoint.lng, f.lat, f.lng)
+          })
+        );
+
+        list = list.filter((f) => {
+          if (typeFilter !== "all" && f.type !== typeFilter) return false;
+          if (verifiedOnly && f.verificationStatus !== "verified") return false;
+          if (accessibleOnly && !f.accessible) return false;
+          if (waterOnly && !f.hasWater) return false;
+          if (foodOnly && !f.hasFood) return false;
+          if (medOnly && !f.hasMedical) return false;
+          if (q) {
+            const hay = [f.name, f.typeLabel, f.address, f.notes].join(" ").toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        const sortBy = sortSelect.value;
+        if (sortBy === "distance") {
+          list.sort((a, b) => a.distanceKm - b.distanceKm);
+        } else if (sortBy === "capacity") {
+          list.sort((a, b) => (b.capacityAvailable || -1) - (a.capacityAvailable || -1));
+        } else if (sortBy === "verified") {
+          list.sort((a, b) => {
+            if (a.verificationStatus === b.verificationStatus) return a.distanceKm - b.distanceKm;
+            return a.verificationStatus === "verified" ? -1 : 1;
+          });
+        }
+
+        countEl.textContent = "Showing " + list.length + " of " + sz.facilities.length + " listed facilities";
+
+        if (!list.length) {
+          gridEl.innerHTML = '<div class="empty-state"><strong>No facilities match your current filters.</strong> Try clearing one of the amenity checkboxes.</div>';
+          return;
+        }
+
+        gridEl.innerHTML = list
+          .map((f) => {
+            const isVerified = f.verificationStatus === "verified";
+            const capHtml =
+              f.capacityTotal && f.capacityAvailable !== null
+                ? (() => {
+                    const pct = Math.round(((f.capacityTotal - f.capacityAvailable) / f.capacityTotal) * 100);
+                    return `
+                      <div class="cap-box">
+                        <div class="cap-box-top">
+                          <span>Open Capacity</span>
+                          <span>${f.capacityAvailable} of ${f.capacityTotal} available</span>
+                        </div>
+                        <div class="progress-track" style="height:7px;margin:0;">
+                          <div class="progress-fill" style="width:${pct}%;background:${pct > 85 ? "var(--red-600)" : pct > 65 ? "var(--orange-600)" : "var(--green-600)"};"></div>
+                        </div>
+                      </div>`;
+                  })()
+                : "";
+
+            return `
+              <article class="zone-card ${isVerified ? "verified" : "unverified"}">
+                <div class="zone-head">
+                  <span class="zone-type-chip">
+                    <span class="pin-dot" style="background:${auth.escapeHtml(f.color)};">${auth.escapeHtml(f.shortCode)}</span>
+                    ${auth.escapeHtml(f.typeLabel)}
+                  </span>
+                  <div style="display:flex;gap:0.35rem;flex-wrap:wrap;justify-content:flex-end;">
+                    <span class="badge ${isVerified ? "badge-green" : "badge-orange"}">
+                      ${isVerified ? "Verified Source" : "Unverified"}
+                    </span>
+                    ${f.isSampleData ? '<span class="sample-tag">Sample Data</span>' : ""}
+                  </div>
+                </div>
+
+                <h3>${auth.escapeHtml(f.name)}</h3>
+                <p class="zone-address">${auth.escapeHtml(f.address)}</p>
+
+                ${
+                  !isVerified
+                    ? '<div class="unverified-warning">CAUTION: Not yet verified by an administrator. Do NOT rely on this place as a safe zone.</div>'
+                    : ""
+                }
+
+                <div class="zone-distance-row">
+                  <span><strong>Distance:</strong> ${f.distanceKm.toFixed(1)} km</span>
+                  <span><strong>Contact:</strong> ${auth.escapeHtml(f.contact)}</span>
+                </div>
+
+                ${capHtml}
+
+                <div class="amenity-chips">
+                  <span class="amenity-chip ${f.hasWater ? "yes" : ""}">Water: ${f.hasWater ? "Yes" : "No"}</span>
+                  <span class="amenity-chip ${f.hasFood ? "yes" : ""}">Food: ${f.hasFood ? "Yes" : "No"}</span>
+                  <span class="amenity-chip ${f.hasMedical ? "yes" : ""}">Medical: ${f.hasMedical ? "Yes" : "No"}</span>
+                  <span class="amenity-chip ${f.accessible ? "yes" : ""}">Accessible: ${f.accessible ? "Yes" : "No"}</span>
+                </div>
+
+                <p style="margin:0 0 0.75rem;font-size:var(--text-xs);color:var(--slate-600);">${auth.escapeHtml(f.notes)}</p>
+
+                <div class="zone-footer">
+                  <div class="zone-meta-text">
+                    <span><strong>Source:</strong> ${auth.escapeHtml(f.source)}</span>
+                    <span><strong>Updated:</strong> ${auth.escapeHtml(f.lastUpdated)}</span>
+                  </div>
+                  <div style="display:flex;gap:0.4rem;">
+                    <a href="interactive-map.html?focus=${encodeURIComponent(f.id)}" class="btn btn-primary btn-sm">View on Map</a>
+                  </div>
+                </div>
+              </article>
+            `;
+          })
+          .join("");
+      }
+
+      // Event bindings
+      [searchEl, typeSelect, sortSelect].forEach((el) => {
+        el.addEventListener(el.tagName === "INPUT" ? "input" : "change", renderZones);
+      });
+      ["fltVerified", "fltAccessible", "fltWater", "fltFood", "fltMedical"].forEach((id) => {
+        document.getElementById(id).addEventListener("change", renderZones);
+      });
+
+      document.getElementById("useGeoBtn").addEventListener("click", () => {
+        if (!navigator.geolocation) {
+          auth.showToast("Geolocation is not supported in this browser.", "warning");
+          return;
+        }
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            userPoint = {
+              label: "Your Browser Location (" + pos.coords.latitude.toFixed(4) + ", " + pos.coords.longitude.toFixed(4) + ")",
+              lat: pos.coords.latitude,
+              lng: pos.coords.longitude,
+              isDefault: false
+            };
+            document.getElementById("locLabel").textContent = userPoint.label;
+            renderZones();
+            auth.showToast("Distances updated using your location.", "success");
+          },
+          () => {
+            auth.showToast("Location permission denied — continuing with demo reference point.", "warning");
+          }
+        );
+      });
+
+      document.getElementById("resetGeoBtn").addEventListener("click", () => {
+        userPoint = Object.assign({}, sz.defaultUserPoint);
+        document.getElementById("locLabel").textContent = userPoint.label;
+        renderZones();
+      });
+
+      renderHazards();
+      renderZones();
+    })();
+  </script>
+</body>
+</html>

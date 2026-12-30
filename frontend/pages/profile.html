@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Profile &amp; Privacy — LIFELINE</title>
+  <meta name="description" content="Manage your LIFELINE profile, preferred language, privacy masking, notification settings, and password." />
+  <link rel="stylesheet" href="../assets/css/variables.css" />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <link rel="stylesheet" href="../assets/css/app.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <div class="utility-bar" role="region" aria-label="Official helplines and accessibility controls">
+    <div class="container utility-inner">
+      <div class="utility-helplines">
+        <strong>Official Helplines (India):</strong>
+        <span>Emergency: <strong>112</strong></span>
+        <span>Medical: <strong>108</strong></span>
+        <span>Fire: <strong>101</strong></span>
+        <span>Disaster Relief: <strong>1070 / 1077</strong></span>
+      </div>
+      <div class="utility-controls">
+        <button type="button" id="bandwidthToggle" class="bandwidth-toggle" aria-pressed="false">Low-Bandwidth: Off</button>
+        <div class="lang-switcher" role="group" aria-label="Select language">
+          <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="te" aria-pressed="false">తెలుగు</button>
+          <button type="button" class="lang-btn" data-lang="hi" aria-pressed="false">हिन्दी</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="../index.html" class="brand" aria-label="LIFELINE Home">
+        <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <rect width="40" height="40" rx="10" fill="#1D4ED8" />
+          <path d="M20 7L30 11.2V19.6C30 26.2 25.7 31.3 20 33.4C14.3 31.3 10 26.2 10 19.6V11.2L20 7Z" fill="#0B1F3A" stroke="#93C5FD" stroke-width="1.8" />
+          <path d="M13.5 20.5H17L19.2 15.8L21.8 24.4L23.8 20.5H26.5" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">LIFELINE</span>
+          <span class="brand-sub" data-i18n="brandSub">Emergency Management Platform</span>
+        </span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="user-dashboard.html">Dashboard</a></li>
+          <li><a href="profile.html" class="active">Profile</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div id="navActions" class="nav-actions"></div>
+
+      <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Toggle navigation menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobileDrawer" class="mobile-drawer" role="navigation" aria-label="Mobile navigation">
+      <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="user-dashboard.html">Dashboard</a></li>
+        <li><a href="profile.html">My Profile</a></li>
+        <li><a href="contact.html">Contact &amp; Support</a></li>
+      </ul>
+      <div id="mobileDrawerActions" class="mobile-drawer-actions"></div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="user-dashboard.html">Dashboard</a>
+          <span aria-hidden="true">/</span>
+          <span>My Profile</span>
+        </nav>
+        <h1>My Profile &amp; Privacy Settings</h1>
+        <p>Keep your contact details, preferred language, privacy masking, and notification settings up to date.</p>
+      </div>
+    </section>
+
+    <section class="dashboard-wrap">
+      <div class="container profile-grid">
+        <!-- Left Summary Card -->
+        <aside class="panel profile-summary">
+          <div id="profAvatar" class="avatar-circle lg">U</div>
+          <h2 id="profName" style="margin:0 0 0.25rem;color:var(--navy-900);">Loading...</h2>
+          <p id="profEmail" style="margin:0 0 0.75rem;color:var(--slate-500);font-size:var(--text-sm);"></p>
+          <div style="display:flex;justify-content:center;gap:0.4rem;flex-wrap:wrap;">
+            <span id="profRoleBadge" class="badge badge-blue">General User</span>
+            <span id="profVerifyBadge" class="badge badge-green">Verified</span>
+          </div>
+
+          <ul class="profile-meta-list">
+            <li><span>City / State</span><span id="profLocation">—</span></li>
+            <li><span>Preferred Language</span><span id="profLangLabel">English</span></li>
+            <li><span>Address Masking</span><span id="profMaskLabel">Enabled</span></li>
+            <li><span>Account Type</span><span id="profTypeLabel">Standard</span></li>
+          </ul>
+
+          <div style="margin-top:1.25rem;display:grid;gap:0.5rem;">
+            <a href="user-dashboard.html" class="btn btn-outline">Back to Dashboard</a>
+            <button type="button" class="btn btn-outline" style="color:var(--red-700);border-color:var(--red-100);" data-action="logout">Log Out</button>
+          </div>
+        </aside>
+
+        <!-- Right Tabbed Settings Panel -->
+        <div class="panel">
+          <div class="tabs-bar" role="tablist" aria-label="Profile settings tabs">
+            <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="details">Personal Details</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="privacy">Privacy &amp; Alerts</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="security">Password</button>
+          </div>
+
+          <div id="profileAlert" hidden></div>
+
+          <!-- Tab 1: Personal Details -->
+          <form id="detailsForm" data-tab-panel="details" novalidate>
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label" for="editName">Full Name <span class="req">*</span></label>
+                <input class="form-control" type="text" id="editName" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="editPhone">Phone Number <span class="req">*</span></label>
+                <input class="form-control" type="tel" id="editPhone" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="editCity">City / Town <span class="req">*</span></label>
+                <input class="form-control" type="text" id="editCity" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="editDistrict">District</label>
+                <input class="form-control" type="text" id="editDistrict" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="editState">State <span class="req">*</span></label>
+                <input class="form-control" type="text" id="editState" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="editLang">Preferred Language</label>
+                <select class="form-control" id="editLang">
+                  <option value="en">English</option>
+                  <option value="te">తెలుగు (Telugu)</option>
+                  <option value="hi">हिन्दी (Hindi)</option>
+                </select>
+              </div>
+              <div class="form-group span-2" id="editSkillsGroup" hidden>
+                <label class="form-label" for="editSkills">Volunteer Skills</label>
+                <input class="form-control" type="text" id="editSkills" placeholder="First Aid, Food Distribution..." />
+              </div>
+              <div class="form-group span-2" id="editOrgGroup" hidden>
+                <label class="form-label" for="editOrgName">Organisation / NGO Name</label>
+                <input class="form-control" type="text" id="editOrgName" />
+              </div>
+            </div>
+            <div class="form-actions">
+              <span class="form-hint">Updates immediately apply across Phase 2 pages.</span>
+              <button type="submit" class="btn btn-primary">Save Changes</button>
+            </div>
+          </form>
+
+          <!-- Tab 2: Privacy & Notifications -->
+          <form id="privacyForm" data-tab-panel="privacy" hidden>
+            <div class="info-alert">
+              <div><strong>Privacy Safeguard:</strong> Keeping address masking enabled ensures only verified relief organisations and authorised coordinators can view exact locations on your requests.</div>
+            </div>
+
+            <div style="display:grid;gap:0.9rem;">
+              <label class="checkbox-row" style="padding:0.85rem;border:1px solid var(--slate-200);border-radius:var(--radius-md);">
+                <input type="checkbox" id="prefMaskAddress" />
+                <span><strong style="display:block;color:var(--navy-900);font-size:var(--text-sm);">Mask my exact address &amp; phone from public users</strong>Recommended for all citizens and vulnerable households.</span>
+              </label>
+              <label class="checkbox-row" style="padding:0.85rem;border:1px solid var(--slate-200);border-radius:var(--radius-md);">
+                <input type="checkbox" id="prefNotifyAlerts" />
+                <span><strong style="display:block;color:var(--navy-900);font-size:var(--text-sm);">In-app official emergency alerts</strong>Show verified hazard warnings and road closures in your dashboard.</span>
+              </label>
+              <label class="checkbox-row" style="padding:0.85rem;border:1px solid var(--slate-200);border-radius:var(--radius-md);">
+                <input type="checkbox" id="prefNotifyRequests" />
+                <span><strong style="display:block;color:var(--navy-900);font-size:var(--text-sm);">Request &amp; recovery status updates</strong>Receive updates when a request is verified, matched, or completed.</span>
+              </label>
+              <label class="checkbox-row" style="padding:0.85rem;border:1px solid var(--slate-200);border-radius:var(--radius-md);">
+                <input type="checkbox" id="prefNotifyEmail" />
+                <span><strong style="display:block;color:var(--navy-900);font-size:var(--text-sm);">Email notification copy (Phase 8 SMTP)</strong>Send important verification and status updates by email once backend is live.</span>
+              </label>
+            </div>
+
+            <div class="form-actions">
+              <span class="form-hint">Preferences are stored on your account.</span>
+              <button type="submit" class="btn btn-primary">Save Preferences</button>
+            </div>
+          </form>
+
+          <!-- Tab 3: Password Change -->
+          <form id="passwordForm" data-tab-panel="security" hidden novalidate>
+            <div class="demo-alert">
+              <div><strong>Demo Note:</strong> Password changes update your local browser account. Phase 8 moves password storage to server-side Argon2 hashing.</div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="curPassword">Current Password <span class="req">*</span></label>
+              <input class="form-control" type="password" id="curPassword" autocomplete="current-password" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="newPassword">New Password <span class="req">*</span></label>
+              <input class="form-control" type="password" id="newPassword" autocomplete="new-password" placeholder="Minimum 8 characters" required />
+              <div class="pw-meter">
+                <div class="pw-meter-bar"><div id="profPwFill" class="pw-meter-fill"></div></div>
+                <div id="profPwLabel" class="pw-meter-label">Enter a new password (min 8 characters)</div>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="confPassword">Confirm New Password <span class="req">*</span></label>
+              <input class="form-control" type="password" id="confPassword" autocomplete="new-password" required />
+            </div>
+
+            <div class="form-actions">
+              <span></span>
+              <button type="submit" class="btn btn-primary">Update Password</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none;padding-top:0;">
+        <span>&copy; 2026 LIFELINE Project — Phase 2 Profile</span>
+        <span><a href="../index.html">Home</a> &middot; <a href="user-dashboard.html">Dashboard</a> &middot; <a href="contact.html">Support</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/i18n.js"></script>
+  <script src="../assets/js/auth-store.js"></script>
+  <script src="../assets/js/layout.js"></script>
+  <script>
+    (function () {
+      const auth = window.LIFELINE_AUTH;
+      let user = auth.requireAuth("login.html");
+      if (!user) return;
+
+      const LANG_NAMES = { en: "English", te: "తెలుగు (Telugu)", hi: "हिन्दी (Hindi)" };
+      const alertBox = document.getElementById("profileAlert");
+
+      function showAlert(msg, kind) {
+        alertBox.hidden = false;
+        alertBox.className = kind === "error" ? "error-alert" : "success-alert";
+        alertBox.textContent = msg;
+      }
+
+      function populateUI() {
+        document.getElementById("profAvatar").textContent = auth.getInitials(user.fullName);
+        document.getElementById("profName").textContent = user.fullName;
+        document.getElementById("profEmail").textContent = user.email;
+        const roleBadge = document.getElementById("profRoleBadge");
+        roleBadge.textContent = auth.getRoleLabel(user.role);
+        roleBadge.className = "badge " + auth.getRoleBadgeClass(user.role);
+
+        const verifyBadge = document.getElementById("profVerifyBadge");
+        verifyBadge.textContent = user.verificationStatus === "verified" ? "Verified" : "Pending Verification";
+        verifyBadge.className = "badge " + (user.verificationStatus === "verified" ? "badge-green" : "badge-orange");
+
+        document.getElementById("profLocation").textContent = [user.city, user.state].filter(Boolean).join(", ") || "—";
+        document.getElementById("profLangLabel").textContent = LANG_NAMES[user.preferredLang] || "English";
+        document.getElementById("profMaskLabel").textContent = user.privacyMaskAddress ? "Enabled" : "Off";
+        document.getElementById("profTypeLabel").textContent = user.isDemoAccount ? "Seeded Demo" : "Registered (Local)";
+
+        document.getElementById("editName").value = user.fullName || "";
+        document.getElementById("editPhone").value = user.phone || "";
+        document.getElementById("editCity").value = user.city || "";
+        document.getElementById("editDistrict").value = user.district || "";
+        document.getElementById("editState").value = user.state || "";
+        document.getElementById("editLang").value = user.preferredLang || "en";
+
+        document.getElementById("editSkillsGroup").hidden = user.role !== "volunteer";
+        document.getElementById("editOrgGroup").hidden = user.role !== "organisation";
+        document.getElementById("editSkills").value = user.skills || "";
+        document.getElementById("editOrgName").value = user.organisationName || "";
+
+        document.getElementById("prefMaskAddress").checked = Boolean(user.privacyMaskAddress);
+        document.getElementById("prefNotifyAlerts").checked = user.notifyAlerts !== false;
+        document.getElementById("prefNotifyRequests").checked = user.notifyRequests !== false;
+        document.getElementById("prefNotifyEmail").checked = Boolean(user.notifyEmail);
+      }
+
+      // Tab switching
+      document.querySelectorAll("[data-tab]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = btn.getAttribute("data-tab");
+          alertBox.hidden = true;
+          document.querySelectorAll("[data-tab]").forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle("active", active);
+            b.setAttribute("aria-selected", String(active));
+          });
+          document.querySelectorAll("[data-tab-panel]").forEach((panel) => {
+            panel.hidden = panel.getAttribute("data-tab-panel") !== target;
+          });
+        });
+      });
+
+      // Personal details submit
+      document.getElementById("detailsForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const fullName = document.getElementById("editName").value.trim();
+        const phone = document.getElementById("editPhone").value.trim();
+        const city = document.getElementById("editCity").value.trim();
+        const district = document.getElementById("editDistrict").value.trim();
+        const state = document.getElementById("editState").value.trim();
+        const preferredLang = document.getElementById("editLang").value;
+
+        if (fullName.length < 2 || city.length < 2 || state.length < 2) {
+          showAlert("Name, city, and state must each be at least 2 characters.", "error");
+          return;
+        }
+        const res = await auth.updateProfile({
+          fullName,
+          phone,
+          city,
+          district,
+          state,
+          preferredLang,
+          skills: document.getElementById("editSkills").value.trim(),
+          organisationName: document.getElementById("editOrgName").value.trim()
+        });
+        if (!res.ok) {
+          showAlert(res.error, "error");
+          return;
+        }
+        user = res.user;
+        populateUI();
+        if (window.LIFELINE_LAYOUT) {
+          window.LIFELINE_LAYOUT.applyPrefs();
+          window.LIFELINE_LAYOUT.refreshAuth();
+        }
+        showAlert("Personal details updated successfully.", "success");
+        auth.showToast("Profile saved.", "success");
+      });
+
+      // Privacy & notifications submit
+      document.getElementById("privacyForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const res = await auth.updateProfile({
+          privacyMaskAddress: document.getElementById("prefMaskAddress").checked,
+          notifyAlerts: document.getElementById("prefNotifyAlerts").checked,
+          notifyRequests: document.getElementById("prefNotifyRequests").checked,
+          notifyEmail: document.getElementById("prefNotifyEmail").checked
+        });
+        if (!res.ok) {
+          showAlert(res.error, "error");
+          return;
+        }
+        user = res.user;
+        populateUI();
+        showAlert("Privacy and notification preferences saved.", "success");
+        auth.showToast("Preferences updated.", "success");
+      });
+
+      // Password strength
+      const newPwInput = document.getElementById("newPassword");
+      newPwInput.addEventListener("input", () => {
+        const s = auth.evaluatePasswordStrength(newPwInput.value);
+        document.getElementById("profPwFill").style.width = s.percent + "%";
+        document.getElementById("profPwFill").style.backgroundColor = s.color;
+        document.getElementById("profPwLabel").textContent = s.label;
+      });
+
+      // Password change submit
+      document.getElementById("passwordForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const cur = document.getElementById("curPassword").value;
+        const next = newPwInput.value;
+        const conf = document.getElementById("confPassword").value;
+
+        if (!cur) return showAlert("Enter your current password.", "error");
+        if (next.length < 8) return showAlert("New password must be at least 8 characters.", "error");
+        if (next !== conf) return showAlert("New passwords do not match.", "error");
+
+        const res = await auth.changePassword(cur, next);
+        if (!res.ok) return showAlert(res.error, "error");
+
+        document.getElementById("passwordForm").reset();
+        document.getElementById("profPwFill").style.width = "0%";
+        document.getElementById("profPwLabel").textContent = "Enter a new password (min 8 characters)";
+        showAlert("Password updated successfully.", "success");
+        auth.showToast("Password changed.", "success");
+      });
+
+      populateUI();
+    })();
+  </script>
+</body>
+</html>

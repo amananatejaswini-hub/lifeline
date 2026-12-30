@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Organisation Dashboard — LIFELINE</title>
+  <meta name="description" content="Coordinator workspace for verified NGOs and relief organisations to manage assistance requests, assign verified volunteers, track completion, and register new organisations." />
+  <link rel="stylesheet" href="../assets/css/variables.css" />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <link rel="stylesheet" href="../assets/css/app.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <div class="utility-bar" role="region" aria-label="Official helplines and accessibility controls">
+    <div class="container utility-inner">
+      <div class="utility-helplines">
+        <strong>Official Helplines (India):</strong>
+        <span>Emergency: <strong>112</strong></span>
+        <span>Medical: <strong>108</strong></span>
+        <span>Fire: <strong>101</strong></span>
+        <span>Disaster Relief: <strong>1070 / 1077</strong></span>
+      </div>
+      <div class="utility-controls">
+        <button type="button" id="bandwidthToggle" class="bandwidth-toggle" aria-pressed="false">Low-Bandwidth: Off</button>
+        <div class="lang-switcher" role="group" aria-label="Select language">
+          <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="te" aria-pressed="false">తెలుగు</button>
+          <button type="button" class="lang-btn" data-lang="hi" aria-pressed="false">हिन्दी</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="../index.html" class="brand" aria-label="LIFELINE Home">
+        <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <rect width="40" height="40" rx="10" fill="#1D4ED8" />
+          <path d="M20 7L30 11.2V19.6C30 26.2 25.7 31.3 20 33.4C14.3 31.3 10 26.2 10 19.6V11.2L20 7Z" fill="#0B1F3A" stroke="#93C5FD" stroke-width="1.8" />
+          <path d="M13.5 20.5H17L19.2 15.8L21.8 24.4L23.8 20.5H26.5" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">LIFELINE</span>
+          <span class="brand-sub" data-i18n="brandSub">Emergency Management Platform</span>
+        </span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="community.html">Community</a></li>
+          <li><a href="volunteer-register.html">Volunteer</a></li>
+          <li><a href="organisation-dashboard.html" class="active">Org Dashboard</a></li>
+          <li><a href="resources.html?tab=provider">Inventory</a></li>
+        </ul>
+      </nav>
+
+      <div id="navActions" class="nav-actions"></div>
+
+      <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Toggle navigation menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobileDrawer" class="mobile-drawer" role="navigation" aria-label="Mobile navigation">
+      <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="community.html">Community Assistance</a></li>
+        <li><a href="volunteer-register.html">Volunteer Registration</a></li>
+        <li><a href="organisation-dashboard.html">Organisation Dashboard</a></li>
+        <li><a href="resources.html?tab=provider">Resource Inventory</a></li>
+      </ul>
+      <div id="mobileDrawerActions" class="mobile-drawer-actions"></div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="community.html">Community</a>
+          <span aria-hidden="true">/</span>
+          <span>Organisation Dashboard</span>
+        </nav>
+        <h1>Organisation &amp; Coordinator Dashboard</h1>
+        <p>Assign verified volunteers to incoming help requests, track field progress to completion, manage donations, and onboard new relief organisations.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div id="orgAuthBanner" class="demo-alert"></div>
+
+        <!-- KPI Summary -->
+        <div class="kpi-grid" style="margin-bottom:1.5rem;">
+          <div class="kpi-card">
+            <div class="kpi-label">Open Help Requests</div>
+            <div class="kpi-value" style="color:var(--orange-700);" id="kOpenReq">0</div>
+            <div class="kpi-note">Awaiting volunteer assignment</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Verified Volunteers</div>
+            <div class="kpi-value" style="color:var(--green-700);" id="kVerVol">0</div>
+            <div class="kpi-note">Eligible for dispatch</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Active Assignments</div>
+            <div class="kpi-value" style="color:var(--blue-700);" id="kActiveAsn">0</div>
+            <div class="kpi-note">Assigned / In progress</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Completed Tasks</div>
+            <div class="kpi-value" id="kDoneAsn">0</div>
+            <div class="kpi-note">Recorded completion logs</div>
+          </div>
+        </div>
+
+        <div class="tabs-bar" role="tablist" aria-label="Organisation dashboard tabs">
+          <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-otab="coord">Coordinate &amp; Assign</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-otab="register">Register NGO Profile</button>
+        </div>
+
+        <!-- TAB 1: Coordination & Assignment -->
+        <div data-opanel="coord" style="display:grid;gap:1.5rem;">
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Assign Verified Volunteer to Open Request</h2>
+                <p class="panel-subtitle">Pending/unverified volunteers are blocked automatically to enforce community safety.</p>
+              </div>
+              <a href="resources.html?tab=provider" class="btn btn-outline btn-sm">Manage Resource Stock &rarr;</a>
+            </div>
+
+            <div id="assignAlert" hidden></div>
+
+            <form id="assignForm" class="form-grid" style="align-items:end;">
+              <div class="form-group">
+                <label class="form-label" for="selReq">Select Open Request / Donation</label>
+                <select class="form-control" id="selReq"></select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="selVol">Select Verified Volunteer</label>
+                <select class="form-control" id="selVol"></select>
+              </div>
+              <div class="form-group span-2" style="display:flex;justify-content:flex-end;">
+                <button type="submit" class="btn btn-primary">Assign Volunteer</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Assignment Progress &amp; Completion Records</h2>
+                <p class="panel-subtitle">Track each assignment from dispatch through completion.</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>ID / Request</th>
+                    <th>Volunteer</th>
+                    <th>Category</th>
+                    <th>Status &amp; Notes</th>
+                    <th>Update Progress</th>
+                  </tr>
+                </thead>
+                <tbody id="assignmentsBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Incoming Requests &amp; Pledges (Coordinator View)</h2>
+                <p class="panel-subtitle">Exact street details are visible here only to verified <code>organisation</code> / <code>admin</code> sessions in production.</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Type / Category</th>
+                    <th>Area / Private Details</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="coordRequestsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: Register New NGO / Organisation -->
+        <div data-opanel="register" hidden class="panel" style="max-width:760px;">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Register Relief Organisation / NGO</h2>
+              <p class="panel-subtitle">New organisations start as <strong>Pending Verification</strong> until reviewed by Admin (Phase 9).</p>
+            </div>
+          </div>
+          <div id="orgRegAlert" hidden></div>
+          <form id="orgRegForm" novalidate>
+            <div class="form-grid">
+              <div class="form-group span-2">
+                <label class="form-label" for="orgName">Organisation Name <span class="req">*</span></label>
+                <input class="form-control" type="text" id="orgName" required placeholder="e.g., Coastal Care Relief Foundation" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="orgType">Organisation Type</label>
+                <select class="form-control" id="orgType">
+                  <option value="NGO">Registered NGO / Trust</option>
+                  <option value="Volunteer Group">Community Volunteer Group</option>
+                  <option value="Hospital / Clinic">Hospital / Health Unit</option>
+                  <option value="Government Cell">Municipal / Government Cell</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="orgContact">Official Phone / Contact <span class="req">*</span></label>
+                <input class="form-control" type="text" id="orgContact" required placeholder="e.g., 0891-XXXXXXX" />
+              </div>
+              <div class="form-group span-2">
+                <label class="form-label" for="orgAreas">Service Areas (comma-separated) <span class="req">*</span></label>
+                <input class="form-control" type="text" id="orgAreas" required placeholder="e.g., MVP Colony, Dwaraka Nagar, East Ward" />
+              </div>
+              <div class="form-group span-2">
+                <label class="form-label" for="orgCaps">Capabilities (comma-separated) <span class="req">*</span></label>
+                <input class="form-control" type="text" id="orgCaps" required placeholder="e.g., Food Distribution, Medical Assistance, Shelter" />
+              </div>
+            </div>
+            <div class="form-actions">
+              <a href="community.html" class="btn btn-outline">View NGO Directory</a>
+              <button type="submit" class="btn btn-primary">Submit Organisation Profile</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none;padding-top:0;">
+        <span>&copy; 2026 LIFELINE Project — Phase 6 Org Dashboard</span>
+        <span><a href="community.html">Community Hub</a> &middot; <a href="volunteer-register.html">Volunteers</a> &middot; <a href="../index.html">Home</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/i18n.js"></script>
+  <script src="../assets/js/auth-store.js"></script>
+  <script src="../assets/js/community-store.js"></script>
+  <script src="../assets/js/layout.js"></script>
+  <script>
+    (function () {
+      const auth = window.LIFELINE_AUTH;
+      const cm = window.LIFELINE_COMMUNITY;
+      const user = auth.getCurrentUser();
+      const isAuthorised = user && (user.role === "organisation" || user.role === "admin");
+
+      const banner = document.getElementById("orgAuthBanner");
+      if (isAuthorised) {
+        banner.className = "success-alert";
+        banner.innerHTML = `<div><strong>Authorised Coordinator View:</strong> Signed in as <strong>${auth.escapeHtml(user.organisationName || user.fullName)}</strong>. Full private contact details are visible for dispatch.</div>`;
+      } else {
+        banner.className = "demo-alert";
+        banner.innerHTML = `<div><strong>Privacy Protection Active:</strong> You are not signed in as a verified <strong>Organisation</strong>. Private phone numbers and door addresses remain <strong>masked</strong> below. <a href="login.html" style="font-weight:700;text-decoration:underline;color:var(--orange-700);">Log in as org@lifeline.demo</a> to unlock coordinator contact details.</div>`;
+      }
+
+      function switchTab(name) {
+        document.querySelectorAll("[data-otab]").forEach((btn) => {
+          const active = btn.getAttribute("data-otab") === name;
+          btn.classList.toggle("active", active);
+          btn.setAttribute("aria-selected", String(active));
+        });
+        document.querySelectorAll("[data-opanel]").forEach((p) => {
+          p.hidden = p.getAttribute("data-opanel") !== name;
+        });
+      }
+
+      document.querySelectorAll("[data-otab]").forEach((btn) => {
+        btn.addEventListener("click", () => switchTab(btn.getAttribute("data-otab")));
+      });
+
+      function renderAll() {
+        const reqs = cm.getRawRequests();
+        const vols = cm.getVolunteers();
+        const verifiedVols = vols.filter((v) => v.verificationStatus === "verified");
+        const asns = cm.getAssignments();
+        const openReqs = reqs.filter((r) => r.status === "submitted");
+
+        document.getElementById("kOpenReq").textContent = String(openReqs.length);
+        document.getElementById("kVerVol").textContent = String(verifiedVols.length);
+        document.getElementById("kActiveAsn").textContent = String(asns.filter((a) => a.status !== "completed").length);
+        document.getElementById("kDoneAsn").textContent = String(asns.filter((a) => a.status === "completed").length);
+
+        const selReq = document.getElementById("selReq");
+        selReq.innerHTML = openReqs.length
+          ? openReqs.map((r) => `<option value="${auth.escapeHtml(r.id)}">${auth.escapeHtml(r.id)} — ${auth.escapeHtml(cm.getCategoryLabel(r.category))} (${auth.escapeHtml(r.generalArea)})</option>`).join("")
+          : '<option value="">No open requests pending</option>';
+
+        document.getElementById("selVol").innerHTML = verifiedVols
+          .map((v) => `<option value="${auth.escapeHtml(v.id)}">${auth.escapeHtml(v.name)} (${auth.escapeHtml(v.location)})</option>`)
+          .join("");
+
+        document.getElementById("assignmentsBody").innerHTML = asns
+          .map((a) => {
+            const cls = a.status === "completed" ? "badge-green" : a.status === "in_progress" ? "badge-blue" : "badge-orange";
+            return `
+              <tr>
+                <td><code>${auth.escapeHtml(a.id)}</code><br /><span style="font-size:0.72rem;color:var(--slate-500);">Req: ${auth.escapeHtml(a.requestId)}</span></td>
+                <td><strong>${auth.escapeHtml(a.volunteerName)}</strong></td>
+                <td>${auth.escapeHtml(cm.getCategoryLabel(a.category))}</td>
+                <td>
+                  <span class="badge ${cls}">${auth.escapeHtml(a.status)}</span>
+                  <div style="font-size:0.72rem;color:var(--slate-600);margin-top:0.2rem;">${auth.escapeHtml(a.notes)}</div>
+                </td>
+                <td>
+                  ${
+                    a.status === "assigned"
+                      ? `<button type="button" class="btn btn-outline btn-sm" data-asn-status="in_progress" data-asn-id="${auth.escapeHtml(a.id)}">Start Task</button>`
+                      : a.status === "in_progress"
+                      ? `<button type="button" class="btn btn-primary btn-sm" data-asn-status="completed" data-asn-id="${auth.escapeHtml(a.id)}">Mark Completed</button>`
+                      : `<span style="font-size:0.72rem;color:var(--green-700);font-weight:700;">Done ${auth.escapeHtml(a.completedAt || "")}</span>`
+                  }
+                </td>
+              </tr>
+            `;
+          })
+          .join("");
+
+        document.getElementById("coordRequestsBody").innerHTML = reqs
+          .map(
+            (r) => `
+          <tr>
+            <td><code>${auth.escapeHtml(r.id)}</code></td>
+            <td><strong>${r.kind === "offer_donation" ? "Supply Pledge" : "Help Request"}</strong><br /><span style="font-size:0.72rem;color:var(--slate-600);">${auth.escapeHtml(cm.getCategoryLabel(r.category))}</span></td>
+            <td>
+              <strong>${auth.escapeHtml(r.generalArea)}</strong><br />
+              <span style="font-size:0.72rem;color:var(--slate-600);">${
+                isAuthorised
+                  ? auth.escapeHtml(r.requesterName) + " · " + auth.escapeHtml(r.privatePhone) + " · " + auth.escapeHtml(r.privateAddress)
+                  : auth.escapeHtml(r.publicAlias) + " · [Masked — log in as Org]"
+              }</span>
+            </td>
+            <td><span class="badge ${r.status === "completed" ? "badge-green" : r.status === "assigned" || r.status === "in_progress" ? "badge-blue" : "badge-orange"}">${auth.escapeHtml(r.status)}</span></td>
+          </tr>`
+          )
+          .join("");
+      }
+
+      document.getElementById("assignForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const reqId = document.getElementById("selReq").value;
+        const volId = document.getElementById("selVol").value;
+        const alertBox = document.getElementById("assignAlert");
+        if (!reqId || !volId) {
+          alertBox.hidden = false;
+          alertBox.className = "error-alert";
+          alertBox.textContent = "Select both an open request and a verified volunteer.";
+          return;
+        }
+        const res = cm.assignVolunteer(reqId, volId, (user && (user.organisationName || user.fullName)) || "Demo Coordinator");
+        alertBox.hidden = false;
+        if (!res.ok) {
+          alertBox.className = "error-alert";
+          alertBox.textContent = res.error;
+          return;
+        }
+        alertBox.className = "success-alert";
+        alertBox.textContent = "Assigned " + res.assignment.volunteerName + " to " + reqId + " (" + res.assignment.id + ").";
+        auth.showToast("Volunteer assigned (" + res.assignment.id + ")", "success");
+        renderAll();
+      });
+
+      document.getElementById("assignmentsBody").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-asn-id]");
+        if (!btn) return;
+        const id = btn.getAttribute("data-asn-id");
+        const nextStatus = btn.getAttribute("data-asn-status");
+        const note = nextStatus === "completed" ? "Assistance delivered & confirmed by coordinator." : "Volunteer active / en route.";
+        cm.updateAssignmentStatus(id, nextStatus, note);
+        auth.showToast("Assignment updated to " + nextStatus.replace("_", " "), "success");
+        renderAll();
+      });
+
+      document.getElementById("orgRegForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("orgName").value.trim();
+        const contact = document.getElementById("orgContact").value.trim();
+        const areas = document.getElementById("orgAreas").value.trim();
+        const caps = document.getElementById("orgCaps").value.trim();
+        const box = document.getElementById("orgRegAlert");
+        if (name.length < 3 || !contact || !areas || !caps) {
+          box.hidden = false;
+          box.className = "error-alert";
+          box.textContent = "Please fill in all required organisation details.";
+          return;
+        }
+        const saved = cm.registerOrg({
+          name,
+          type: document.getElementById("orgType").value,
+          contact,
+          serviceAreas: areas,
+          capabilities: caps.split(",").map((s) => s.trim()).filter(Boolean)
+        });
+        box.hidden = false;
+        box.className = "success-alert";
+        box.innerHTML = `<div><strong>${auth.escapeHtml(saved.name)} submitted!</strong> Status: <em>Pending Verification</em> until approved by an Administrator in Phase 9.</div>`;
+        e.target.reset();
+        auth.showToast("Organisation registered for review.", "success");
+      });
+
+      if (new URLSearchParams(window.location.search).get("tab") === "register") switchTab("register");
+      renderAll();
+    })();
+  </script>
+</body>
+</html>

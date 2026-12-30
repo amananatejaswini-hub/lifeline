@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About LIFELINE — Mission, Safety Principles &amp; Roadmap</title>
+  <meta name="description" content="Learn about LIFELINE's vision, five core emergency-management modules, privacy safeguards, and 10-phase roadmap." />
+  <link rel="stylesheet" href="../assets/css/variables.css" />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <link rel="stylesheet" href="../assets/css/app.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <div class="utility-bar" role="region" aria-label="Official helplines and accessibility controls">
+    <div class="container utility-inner">
+      <div class="utility-helplines">
+        <strong>Official Helplines (India):</strong>
+        <span>Emergency: <strong>112</strong></span>
+        <span>Medical: <strong>108</strong></span>
+        <span>Fire: <strong>101</strong></span>
+        <span>Disaster Relief: <strong>1070 / 1077</strong></span>
+      </div>
+      <div class="utility-controls">
+        <button type="button" id="bandwidthToggle" class="bandwidth-toggle" aria-pressed="false">Low-Bandwidth: Off</button>
+        <div class="lang-switcher" role="group" aria-label="Select language">
+          <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="te" aria-pressed="false">తెలుగు</button>
+          <button type="button" class="lang-btn" data-lang="hi" aria-pressed="false">हिन्दी</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="../index.html" class="brand" aria-label="LIFELINE Home">
+        <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <rect width="40" height="40" rx="10" fill="#1D4ED8" />
+          <path d="M20 7L30 11.2V19.6C30 26.2 25.7 31.3 20 33.4C14.3 31.3 10 26.2 10 19.6V11.2L20 7Z" fill="#0B1F3A" stroke="#93C5FD" stroke-width="1.8" />
+          <path d="M13.5 20.5H17L19.2 15.8L21.8 24.4L23.8 20.5H26.5" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">LIFELINE</span>
+          <span class="brand-sub" data-i18n="brandSub">Emergency Management Platform</span>
+        </span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="emergency-intelligence.html">Intelligence</a></li>
+          <li><a href="../index.html#resources">Resources</a></li>
+          <li><a href="../index.html#community">Community</a></li>
+          <li><a href="../index.html#recovery">Recovery</a></li>
+          <li><a href="about.html" class="active">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div id="navActions" class="nav-actions"></div>
+
+      <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Toggle navigation menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobileDrawer" class="mobile-drawer" role="navigation" aria-label="Mobile navigation">
+      <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="about.html">About LIFELINE</a></li>
+        <li><a href="contact.html">Contact &amp; Support</a></li>
+        <li><a href="user-dashboard.html">User Dashboard</a></li>
+      </ul>
+      <div id="mobileDrawerActions" class="mobile-drawer-actions"></div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <span>About LIFELINE</span>
+        </nav>
+        <h1>Prepared Before. Protected During. Supported After.</h1>
+        <p>
+          LIFELINE is a unified emergency preparedness, resource, and recovery management platform designed to help communities stay informed, coordinated, and resilient across the entire disaster lifecycle — not just during a panic call.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="split-2">
+          <div class="panel">
+            <span class="badge badge-blue" style="margin-bottom:0.75rem;">Our Purpose</span>
+            <h2 style="margin:0 0 0.75rem;color:var(--navy-900);">Why Not Just Another SOS App?</h2>
+            <p style="color:var(--slate-600);margin:0 0 1rem;">
+              Most emergency apps focus narrowly on a single panic button. Real emergencies involve days of preparation before a storm, complex resource coordination while roads and power are disrupted, and months of recovery afterwards.
+            </p>
+            <p style="color:var(--slate-600);margin:0;">
+              LIFELINE complements official services (112, 108, 101, NDRF, SDMA) by bringing reliable multilingual guidance, verified safe zones, live supply visibility, vetted volunteer networks, and structured post-disaster recovery into one accessible platform.
+            </p>
+          </div>
+
+          <div class="panel">
+            <span class="badge badge-green" style="margin-bottom:0.75rem;">Safety Commitments</span>
+            <h2 style="margin:0 0 0.75rem;color:var(--navy-900);">Core Trust &amp; Privacy Principles</h2>
+            <ul class="module-list" style="margin-bottom:0;">
+              <li><strong>No unverified "safe" labels:</strong> Shelters and evacuation routes are only marked verified after official source checks.</li>
+              <li><strong>Source &amp; timestamp always visible:</strong> Users see where guidance came from and when it was last updated.</li>
+              <li><strong>Privacy for vulnerable people:</strong> Exact home addresses and phone numbers are never exposed to unverified accounts.</li>
+              <li><strong>Clear sample data separation:</strong> Demo entries always carry a visible <code>SAMPLE DATA</code> label.</li>
+              <li><strong>Low-bandwidth friendly:</strong> Minimal scripts, system fonts, and a built-in Lite Mode toggle.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-header center">
+          <span class="section-eyebrow">Four Access Levels</span>
+          <h2 class="section-title">Designed for Every Participant in Relief</h2>
+          <p class="section-subtitle">
+            Role-based access control ensures every user sees the tools they need while protecting sensitive community data.
+          </p>
+        </div>
+
+        <div class="cards-grid-4">
+          <article class="info-card info-card-accent-blue">
+            <div class="info-card-header"><span class="badge badge-blue">Role 1</span></div>
+            <h3>General User</h3>
+            <p>Browse multilingual guides, find verified nearby facilities, submit resource or help requests, and track recovery claims.</p>
+          </article>
+          <article class="info-card info-card-accent-green">
+            <div class="info-card-header"><span class="badge badge-green">Role 2</span></div>
+            <h3>Volunteer</h3>
+            <p>Register skills and availability, undergo admin verification, accept authorised assignments, and log completion progress.</p>
+          </article>
+          <article class="info-card info-card-accent-orange">
+            <div class="info-card-header"><span class="badge badge-orange">Role 3</span></div>
+            <h3>Organisation / NGO</h3>
+            <p>Maintain verified profile, publish food/water/medical inventory, receive matched requests, and coordinate assigned volunteers.</p>
+          </article>
+          <article class="info-card info-card-accent-red">
+            <div class="info-card-header"><span class="badge badge-red">Role 4</span></div>
+            <h3>Administrator</h3>
+            <p>Verify NGOs and volunteers, publish official emergency alerts and guides, review damage reports, and monitor platform health.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Technology &amp; Roadmap</span>
+          <h2 class="section-title">10-Phase Modular Build Plan</h2>
+          <p class="section-subtitle">
+            Built step-by-step using HTML, CSS, JavaScript, Python (FastAPI), and MongoDB Atlas so future mobile app integration is effortless.
+          </p>
+        </div>
+
+        <div class="roadmap-timeline">
+          <div class="phase-card done">
+            <div class="phase-num">1</div>
+            <div>
+              <h3>Architecture, DB Design &amp; Landing Page <span class="badge badge-green">Done</span></h3>
+              <p>Folder tree, 14 MongoDB schemas, ER diagram, design system, and multilingual landing page.</p>
+            </div>
+          </div>
+          <div class="phase-card done">
+            <div class="phase-num">2</div>
+            <div>
+              <h3>Accounts, Dashboards &amp; Support <span class="badge badge-green">Done</span></h3>
+              <p>About, Registration, Login, User Dashboard, Profile, and Contact &amp; Support pages.</p>
+            </div>
+          </div>
+          <div class="phase-card done">
+            <div class="phase-num">3</div>
+            <div>
+              <h3>Emergency Intelligence Module <span class="badge badge-green">Done</span></h3>
+              <p>10 hazard categories, detailed guides (EN/TE/HI), checklists, and preparedness quiz.</p>
+            </div>
+          </div>
+          <div class="phase-card done">
+            <div class="phase-num">4</div>
+            <div>
+              <h3>Smart Safe-Zone Finder <span class="badge badge-green">Done</span></h3>
+              <p>Interactive map, facility directory, verified routes, road closures, and hazard warnings.</p>
+            </div>
+          </div>
+          <div class="phase-card done">
+            <div class="phase-num">5</div>
+            <div>
+              <h3>Emergency Resource Management <span class="badge badge-green">Done</span></h3>
+              <p>Inventory status tracker, resource request form, provider updates, and priority matching.</p>
+            </div>
+          </div>
+          <div class="phase-card done">
+            <div class="phase-num">6</div>
+            <div>
+              <h3>Community Assistance Network <span class="badge badge-green">Done</span></h3>
+              <p>Volunteer registration, NGO onboarding, coordinator assignments, and donation pledges.</p>
+            </div>
+          </div>
+          <div class="phase-card done">
+            <div class="phase-num">7</div>
+            <div>
+              <h3>Recovery Management <span class="badge badge-green">Done</span></h3>
+              <p>Rehab services, government schemes, document checklists, and photo-backed damage reports.</p>
+            </div>
+          </div>
+          <div class="phase-card done">
+            <div class="phase-num">8</div>
+            <div>
+              <h3>FastAPI + MongoDB Atlas Integration <span class="badge badge-green">Done</span></h3>
+              <p>Connect all pages to live REST endpoints, JWT auth, salted password hashing, and notifications.</p>
+            </div>
+          </div>
+          <div class="phase-card done">
+            <div class="phase-num">9</div>
+            <div>
+              <h3>Admin Verification &amp; Security <span class="badge badge-green">Done</span></h3>
+              <p>Admin dashboard, NGO/volunteer approvals, audit logs, and role-based API hardening.</p>
+            </div>
+          </div>
+          <div class="phase-card done">
+            <div class="phase-num">10</div>
+            <div>
+              <h3>Testing &amp; Deployment <span class="badge badge-green">Done</span></h3>
+              <p>Automated smoke tests, security header/rate-limit checks, Render blueprint &amp; demo guide.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="info-alert" style="margin-top:2rem;margin-bottom:0;">
+          <div>
+            <strong>Ready to explore your account?</strong> Create a demo account on the <a href="register.html" style="color:var(--blue-700);font-weight:700;text-decoration:underline;">Registration page</a> or try a pre-seeded role on the <a href="login.html" style="color:var(--blue-700);font-weight:700;text-decoration:underline;">Login page</a>.
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-disclaimer">
+        <strong>Important Disclaimer:</strong> LIFELINE is an educational/project emergency-management platform and does <strong>not</strong> replace police, fire, ambulance, NDRF, SDMA, or other official emergency services. In any life-threatening emergency, call <strong>112</strong> immediately.
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 LIFELINE Project — Phase 2</span>
+        <span>
+          <a href="../index.html">Home</a> &middot;
+          <a href="contact.html">Contact &amp; Support</a> &middot;
+          <a href="login.html">Log In</a>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/i18n.js"></script>
+  <script src="../assets/js/auth-store.js"></script>
+  <script src="../assets/js/layout.js"></script>
+</body>
+</html>

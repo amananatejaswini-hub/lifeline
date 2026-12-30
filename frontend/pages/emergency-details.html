@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Emergency Guide Details — LIFELINE</title>
+  <meta name="description" content="Detailed multilingual emergency safety guide showing causes, warning signs, prevention, precautions, and Before, During, and After actions." />
+  <link rel="stylesheet" href="../assets/css/variables.css" />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <link rel="stylesheet" href="../assets/css/app.css" />
+  <link rel="stylesheet" href="../assets/css/intelligence.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <div class="utility-bar" role="region" aria-label="Official helplines and accessibility controls">
+    <div class="container utility-inner">
+      <div class="utility-helplines">
+        <strong>Official Helplines (India):</strong>
+        <span>Emergency: <strong>112</strong></span>
+        <span>Medical: <strong>108</strong></span>
+        <span>Fire: <strong>101</strong></span>
+        <span>Disaster Relief: <strong>1070 / 1077</strong></span>
+      </div>
+      <div class="utility-controls">
+        <button type="button" id="bandwidthToggle" class="bandwidth-toggle" aria-pressed="false">Low-Bandwidth: Off</button>
+        <div class="lang-switcher" role="group" aria-label="Select language">
+          <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="te" aria-pressed="false">తెలుగు</button>
+          <button type="button" class="lang-btn" data-lang="hi" aria-pressed="false">हिन्दी</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="../index.html" class="brand" aria-label="LIFELINE Home">
+        <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <rect width="40" height="40" rx="10" fill="#1D4ED8" />
+          <path d="M20 7L30 11.2V19.6C30 26.2 25.7 31.3 20 33.4C14.3 31.3 10 26.2 10 19.6V11.2L20 7Z" fill="#0B1F3A" stroke="#93C5FD" stroke-width="1.8" />
+          <path d="M13.5 20.5H17L19.2 15.8L21.8 24.4L23.8 20.5H26.5" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">LIFELINE</span>
+          <span class="brand-sub" data-i18n="brandSub">Emergency Management Platform</span>
+        </span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="emergency-intelligence.html" class="active">Intelligence</a></li>
+          <li><a href="../index.html#resources">Resources</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div id="navActions" class="nav-actions"></div>
+
+      <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Toggle navigation menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobileDrawer" class="mobile-drawer" role="navigation" aria-label="Mobile navigation">
+      <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="emergency-intelligence.html">Emergency Intelligence</a></li>
+        <li><a href="user-dashboard.html">Dashboard</a></li>
+        <li><a href="contact.html">Contact &amp; Support</a></li>
+      </ul>
+      <div id="mobileDrawerActions" class="mobile-drawer-actions"></div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="emergency-intelligence.html">Emergency Intelligence</a>
+          <span aria-hidden="true">/</span>
+          <span id="crumbTitle">Guide</span>
+        </nav>
+
+        <h1 id="guideTitle">Loading guide...</h1>
+        <p id="guideSummary"></p>
+
+        <div class="details-hero-meta" id="heroBadges"></div>
+
+        <div class="details-actions">
+          <a href="emergency-intelligence.html" class="btn btn-outline-light btn-sm" id="backHubBtn">&larr; Back to All Categories</a>
+          <button type="button" class="btn btn-white btn-sm" id="printGuideBtn">Print / Save Offline</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <!-- Interactive Before / During / After Step-by-Step Guidance -->
+        <div class="phase-grid">
+          <article class="phase-guide-card before">
+            <h2><span id="lblBefore">Before</span> <span class="badge badge-blue">Prepare</span></h2>
+            <div id="stepsBefore" class="step-check-list"></div>
+          </article>
+
+          <article class="phase-guide-card during">
+            <h2><span id="lblDuring">During</span> <span class="badge badge-red">Protect</span></h2>
+            <div id="stepsDuring" class="step-check-list"></div>
+          </article>
+
+          <article class="phase-guide-card after">
+            <h2><span id="lblAfter">After</span> <span class="badge badge-green">Recover</span></h2>
+            <div id="stepsAfter" class="step-check-list"></div>
+          </article>
+        </div>
+
+        <!-- Causes, Warning Signs, Prevention & Safety Precautions -->
+        <div class="split-2" style="margin-bottom:1.5rem;">
+          <section class="panel">
+            <h2 class="panel-title" id="lblCauses" style="margin-bottom:0.85rem;">Common Causes</h2>
+            <ul id="listCauses" class="info-bullets"></ul>
+          </section>
+
+          <section class="panel">
+            <h2 class="panel-title" id="lblWarningSigns" style="margin-bottom:0.85rem;">Warning Signs</h2>
+            <ul id="listWarnings" class="info-bullets"></ul>
+          </section>
+        </div>
+
+        <div class="split-2">
+          <section class="panel">
+            <h2 class="panel-title" id="lblPrevention" style="margin-bottom:0.85rem;">Prevention Methods</h2>
+            <ul id="listPrevention" class="info-bullets"></ul>
+          </section>
+
+          <section class="panel">
+            <h2 class="panel-title" id="lblPrecautions" style="margin-bottom:0.85rem;">Safety Precautions</h2>
+            <ul id="listPrecautions" class="info-bullets"></ul>
+          </section>
+        </div>
+
+        <!-- Official Emergency Contacts Strip -->
+        <div class="helpline-banner" aria-label="Official emergency numbers">
+          <div class="helpline-card">
+            <div><div class="helpline-label">National Emergency</div><div class="helpline-num">112</div></div>
+            <span class="badge badge-red">24/7 Official</span>
+          </div>
+          <div class="helpline-card">
+            <div><div class="helpline-label">Ambulance / Medical</div><div class="helpline-num">108</div></div>
+            <span class="badge badge-blue">24/7 Official</span>
+          </div>
+          <div class="helpline-card">
+            <div><div class="helpline-label">Fire &amp; Rescue</div><div class="helpline-num">101</div></div>
+            <span class="badge badge-orange">24/7 Official</span>
+          </div>
+          <div class="helpline-card">
+            <div><div class="helpline-label">Disaster Control Room</div><div class="helpline-num">1070 / 1077</div></div>
+            <span class="badge badge-green">State / District</span>
+          </div>
+        </div>
+
+        <!-- Source & Last Updated Attribution -->
+        <div class="source-box" id="sourceBox"></div>
+      </div>
+    </section>
+
+    <section class="section section-alt related-section">
+      <div class="container">
+        <div class="section-header" style="margin-bottom:1.5rem;">
+          <h2 class="section-title" id="lblRelated" style="font-size:var(--text-2xl);">Other Emergency Categories</h2>
+        </div>
+        <div id="relatedGrid" class="related-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-disclaimer">
+        <strong>Important Disclaimer:</strong> LIFELINE provides preparedness education and does <strong>not</strong> replace official emergency services. Call <strong>112</strong> immediately in any life-threatening emergency.
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 LIFELINE Project — Phase 3 Details</span>
+        <span><a href="emergency-intelligence.html">All Categories</a> &middot; <a href="../index.html">Home</a> &middot; <a href="contact.html">Support</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/i18n.js"></script>
+  <script src="../assets/js/auth-store.js"></script>
+  <script src="../assets/js/emergency-data.js"></script>
+  <script src="../assets/js/layout.js"></script>
+  <script>
+    (function () {
+      const auth = window.LIFELINE_AUTH;
+      const data = window.LIFELINE_INTELLIGENCE;
+
+      const params = new URLSearchParams(window.location.search);
+      const slug = params.get("slug") || "floods";
+      const guide = data.categories.find((c) => c.slug === slug) || data.categories[0];
+
+      const STEP_KEY = "lifeline_steps_" + guide.slug;
+      let checkedSteps = {};
+      try {
+        checkedSteps = JSON.parse(localStorage.getItem(STEP_KEY) || "{}") || {};
+      } catch (_e) {}
+
+      let currentLang = auth.getPrefs().lang || "en";
+
+      function renderSteps(containerId, phaseKey, items) {
+        const container = document.getElementById(containerId);
+        container.innerHTML = items
+          .map((line, idx) => {
+            const key = phaseKey + "_" + idx;
+            const done = Boolean(checkedSteps[key]);
+            return `
+              <label class="step-item ${done ? "checked" : ""}">
+                <input type="checkbox" data-step-key="${key}" ${done ? "checked" : ""} />
+                <span>${auth.escapeHtml(line)}</span>
+              </label>
+            `;
+          })
+          .join("");
+      }
+
+      function renderBullets(id, items) {
+        document.getElementById(id).innerHTML = items
+          .map((line) => `<li>${auth.escapeHtml(line)}</li>`)
+          .join("");
+      }
+
+      function render(lang) {
+        currentLang = lang;
+        const t = data.ui[lang] || data.ui.en;
+        const title = guide.title[lang] || guide.title.en;
+        const summary = guide.summary[lang] || guide.summary.en;
+
+        document.title = title + " — LIFELINE Emergency Guide";
+        document.getElementById("crumbTitle").textContent = title;
+        document.getElementById("guideTitle").textContent = title;
+        document.getElementById("guideSummary").textContent = summary;
+
+        document.getElementById("heroBadges").innerHTML = `
+          <span class="badge ${auth.escapeHtml(guide.badgeClass)}">${auth.escapeHtml(guide.riskLabel)}</span>
+          <span class="badge badge-slate">${auth.escapeHtml(guide.groupLabel)}</span>
+          ${guide.isSampleData ? '<span class="sample-tag">Sample Data</span>' : ""}
+        `;
+
+        document.getElementById("backHubBtn").innerHTML = "&larr; " + auth.escapeHtml(t.backToHub);
+        document.getElementById("printGuideBtn").textContent = t.printGuide;
+        document.getElementById("lblBefore").textContent = t.before;
+        document.getElementById("lblDuring").textContent = t.during;
+        document.getElementById("lblAfter").textContent = t.after;
+        document.getElementById("lblCauses").textContent = t.causes;
+        document.getElementById("lblWarningSigns").textContent = t.warningSigns;
+        document.getElementById("lblPrevention").textContent = t.prevention;
+        document.getElementById("lblPrecautions").textContent = t.precautions;
+        document.getElementById("lblRelated").textContent = t.relatedTitle;
+
+        renderSteps("stepsBefore", "before", guide.before[lang] || guide.before.en);
+        renderSteps("stepsDuring", "during", guide.during[lang] || guide.during.en);
+        renderSteps("stepsAfter", "after", guide.after[lang] || guide.after.en);
+
+        renderBullets("listCauses", guide.causes[lang] || guide.causes.en);
+        renderBullets("listWarnings", guide.warningSigns);
+        renderBullets("listPrevention", guide.prevention);
+        renderBullets("listPrecautions", guide.precautions);
+
+        document.getElementById("sourceBox").innerHTML = `
+          <span><strong>${auth.escapeHtml(t.source)}:</strong> ${auth.escapeHtml(guide.source)}</span>
+          <span><strong>${auth.escapeHtml(t.updated)}:</strong> ${auth.escapeHtml(guide.lastUpdated)}</span>
+        `;
+
+        const others = data.categories.filter((c) => c.slug !== guide.slug).slice(0, 3);
+        document.getElementById("relatedGrid").innerHTML = others
+          .map((c) => `
+            <a href="emergency-details.html?slug=${encodeURIComponent(c.slug)}" class="related-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
+                <span class="badge ${auth.escapeHtml(c.badgeClass)}">${auth.escapeHtml(c.riskLabel)}</span>
+                <span style="font-size:0.75rem;color:var(--slate-500);">${auth.escapeHtml(c.groupLabel)}</span>
+              </div>
+              <strong style="font-size:var(--text-base);color:var(--navy-900);margin-top:0.25rem;">${auth.escapeHtml(c.title[lang] || c.title.en)}</strong>
+              <span style="font-size:var(--text-xs);color:var(--slate-600);">${auth.escapeHtml(c.summary[lang] || c.summary.en)}</span>
+            </a>
+          `)
+          .join("");
+      }
+
+      document.addEventListener("change", (e) => {
+        const key = e.target.getAttribute("data-step-key");
+        if (!key) return;
+        checkedSteps[key] = e.target.checked;
+        localStorage.setItem(STEP_KEY, JSON.stringify(checkedSteps));
+        e.target.closest(".step-item").classList.toggle("checked", e.target.checked);
+      });
+
+      document.getElementById("printGuideBtn").addEventListener("click", () => {
+        window.print();
+      });
+
+      window.LIFELINE_ON_LANG_CHANGE = (lang) => render(lang);
+      render(currentLang);
+    })();
+  </script>
+</body>
+</html>
