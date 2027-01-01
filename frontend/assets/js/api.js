@@ -51,6 +51,9 @@
   }
 
   async function checkHealth() {
+    if (!DEFAULT_BASE) {
+      return { online: false, database: "offline_bundle" };
+    }
     try {
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), 1800);

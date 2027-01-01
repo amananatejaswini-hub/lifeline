@@ -621,7 +621,7 @@
 
           const mins = Math.max(1, Math.round((Date.now() - new Date(j.startedAtIso).getTime()) / 60000));
           snap.innerHTML = `
-            <div><strong>Current Location:</strong> <code>${Number(j.lat).toFixed(4)}, ${Number(j.lng).toFixed(4)}</code> (${auth.escapeHtml(j.lastGpsAt)})</div>
+            <div><strong>Current Location:</strong> <code>${Number(j.lat).toFixed(5)}, ${Number(j.lng).toFixed(5)}</code>${j.accuracyM ? " (±" + Math.round(j.accuracyM) + " m)" : ""} · ${auth.escapeHtml(j.lastGpsAt)}</div>
             <div><strong>Destination:</strong> ${auth.escapeHtml(j.destination)}</div>
             <div><strong>Duration:</strong> ${mins} min &middot; <strong>Alerts Triggered:</strong> ${j.alertsSent || 0}</div>
             <div><strong>Channel Mode:</strong> ${device.internetOn ? "Online Push + Backend" : device.cellularOn ? "Offline Cellular SMS Fallback" : "Local Offline Queue"}</div>
@@ -757,13 +757,15 @@
         setTgl("tglCellular", "tglCellBadge", device.cellularOn);
 
         const cur = currentCoords();
+        const activeJ = ws.getActiveJourney();
         const smsText = ws.buildSmsText({
           userName,
           statusText: device.battery <= s.criticalBattery ? "Critical Battery / Journey Safety Alert" : "Journey Safety Alert",
           lat: cur.lat,
           lng: cur.lng,
           updatedAt: cur.updatedAt,
-          batteryPct: device.battery
+          batteryPct: device.battery,
+          accuracyM: activeJ ? activeJ.accuracyM : null
         });
         document.getElementById("smsPreviewBox").textContent = smsText;
 
@@ -887,14 +889,31 @@
         renderAll();
       });
 
+      window.LIFELINE_ON_GPS_FIX = (loc) => {
+        if (!loc || typeof loc.lat !== "number") return;
+        const j = ws.getActiveJourney();
+        if (j) {
+          ws.updateJourney({ lat: loc.lat, lng: loc.lng, accuracyM: loc.accuracy || null, lastGpsAt: ws.nowTimeStr() });
+        }
+        device.gpsOn = true;
+        auth.showToast("Live GPS fix acquired (" + (loc.provider || "gps") + ", ±" + Math.round(loc.accuracy || 0) + " m)", "success");
+        renderAll();
+      };
+
       document.getElementById("btnUseRealGps").addEventListener("click", () => {
         if (nativeApp && typeof nativeApp.getLastKnownLocation === "function") {
           try {
             const loc = JSON.parse(nativeApp.getLastKnownLocation() || "{}");
             if (loc.ok) {
-              ws.updateJourney({ lat: loc.lat, lng: loc.lng, lastGpsAt: ws.nowTimeStr() });
-              auth.showToast("Updated with Android GPS (" + loc.provider + ").", "success");
+              ws.updateJourney({ lat: loc.lat, lng: loc.lng, accuracyM: loc.accuracy || null, lastGpsAt: ws.nowTimeStr() });
+              auth.showToast("Updated with Android GPS (" + loc.provider + ", ±" + Math.round(loc.accuracy || 0) + " m).", "success");
               renderAll();
+              if (typeof nativeApp.requestFreshGpsFix === "function") nativeApp.requestFreshGpsFix();
+              return;
+            }
+            if (typeof nativeApp.requestFreshGpsFix === "function") {
+              nativeApp.requestFreshGpsFix();
+              auth.showToast("Requesting fresh satellite GPS fix — hold still outdoors briefly...", "info");
               return;
             }
           } catch (_e) {}
@@ -1058,7 +1077,10 @@
         if (name.length < 2 || phone.replace(/\D/g, "").length < 10) {
           return auth.showToast("Enter valid contact name and 10-digit phone.", "warning");
         }
-        ws.addContact({ name, phone, relation: document.getElementById("ecRelation").value.trim() });
+        const added = ws.addContact({ name, phone, relation: document.getElementById("ecRelation").value.trim() });
+        if (!added) {
+          return auth.showToast("This phone number is already in your trusted contacts.", "warning");
+        }
         e.target.reset();
         auth.showToast("Trusted contact added.", "success");
         renderAll();

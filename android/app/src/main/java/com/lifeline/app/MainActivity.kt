@@ -185,7 +185,9 @@ class MainActivity : AppCompatActivity() {
                 val cm = ctx.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
                 val net = cm.activeNetwork
                 val caps = cm.getNetworkCapabilities(net)
-                hasInternet = caps != null && caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
+                hasInternet = caps != null &&
+                    caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) &&
+                    caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)
             } catch (_: Exception) {
             }
 
@@ -220,25 +222,76 @@ class MainActivity : AppCompatActivity() {
             }
             return try {
                 val lm = ctx.getSystemService(Context.LOCATION_SERVICE) as LocationManager
-                val gpsLoc: Location? = lm.getLastKnownLocation(LocationManager.GPS_PROVIDER)
-                val netLoc: Location? = lm.getLastKnownLocation(LocationManager.NETWORK_PROVIDER)
-                val best = gpsLoc ?: netLoc
+                val candidates = listOfNotNull(
+                    lm.getLastKnownLocation(LocationManager.GPS_PROVIDER),
+                    lm.getLastKnownLocation(LocationManager.NETWORK_PROVIDER),
+                    lm.getLastKnownLocation(LocationManager.PASSIVE_PROVIDER)
+                )
+                // Prefer freshest fix; if within 2 minutes of each other, prefer better accuracy
+                val best = candidates.maxWithOrNull { a, b ->
+                    val timeDiff = a.time - b.time
+                    if (kotlin.math.abs(timeDiff) > 120_000L) {
+                        timeDiff.compareTo(0L)
+                    } else {
+                        b.accuracy.compareTo(a.accuracy)
+                    }
+                }
                 if (best != null) {
                     obj.put("ok", true)
                     obj.put("lat", best.latitude)
                     obj.put("lng", best.longitude)
                     obj.put("accuracy", best.accuracy.toDouble())
-                    obj.put("provider", best.provider ?: "unknown")
+                    obj.put("provider", best.provider ?: "gps")
                     obj.put("time", best.time)
                 } else {
                     obj.put("ok", false)
-                    obj.put("error", "No cached GPS fix yet — step outdoors briefly.")
+                    obj.put("error", "No GPS fix yet — requesting active satellite fix.")
                 }
                 obj.toString()
             } catch (e: Exception) {
                 obj.put("ok", false)
                 obj.put("error", e.message ?: "GPS error")
                 obj.toString()
+            }
+        }
+
+        @SuppressLint("MissingPermission")
+        @JavascriptInterface
+        fun requestFreshGpsFix(): Boolean {
+            if (!hasLocationPermission()) return false
+            return try {
+                val lm = ctx.getSystemService(Context.LOCATION_SERVICE) as LocationManager
+                val listener = object : android.location.LocationListener {
+                    override fun onLocationChanged(location: Location) {
+                        try { lm.removeUpdates(this) } catch (_: Exception) {}
+                        val payload = JSONObject()
+                            .put("lat", location.latitude)
+                            .put("lng", location.longitude)
+                            .put("accuracy", location.accuracy.toDouble())
+                            .put("provider", location.provider ?: "gps")
+                            .toString()
+                        runOnUiThread {
+                            webView.evaluateJavascript(
+                                "if (window.LIFELINE_ON_GPS_FIX) window.LIFELINE_ON_GPS_FIX($payload);",
+                                null
+                            )
+                        }
+                    }
+                    override fun onProviderEnabled(provider: String) {}
+                    override fun onProviderDisabled(provider: String) {}
+                    @Deprecated("Deprecated in Java")
+                    override fun onStatusChanged(provider: String?, status: Int, extras: Bundle?) {}
+                }
+                runOnUiThread {
+                    if (lm.isProviderEnabled(LocationManager.GPS_PROVIDER)) {
+                        lm.requestLocationUpdates(LocationManager.GPS_PROVIDER, 0L, 0f, listener, android.os.Looper.getMainLooper())
+                    } else if (lm.isProviderEnabled(LocationManager.NETWORK_PROVIDER)) {
+                        lm.requestLocationUpdates(LocationManager.NETWORK_PROVIDER, 0L, 0f, listener, android.os.Looper.getMainLooper())
+                    }
+                }
+                true
+            } catch (_: Exception) {
+                false
             }
         }
 

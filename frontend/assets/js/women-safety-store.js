@@ -227,12 +227,17 @@
 
   function addContact(payload) {
     const list = getContacts();
+    const normDigits = (p) => String(p || "").replace(/\D/g, "").slice(-10);
+    const incoming = normDigits(payload.phone);
+    if (incoming.length >= 7 && list.some((c) => normDigits(c.phone) === incoming)) {
+      return null; // Prevent duplicate trusted-contact SMS
+    }
     const rec = {
       id: "ec-" + Date.now().toString(36),
       name: String(payload.name || "").trim(),
       phone: String(payload.phone || "").trim(),
       relation: String(payload.relation || "Family").trim(),
-      isPrimary: Boolean(payload.isPrimary),
+      isPrimary: Boolean(payload.isPrimary) || list.length === 0,
       isSampleData: false
     };
     list.push(rec);
@@ -307,9 +312,12 @@
     return list[idx];
   }
 
-  function buildSmsText({ userName, statusText, lat, lng, updatedAt, batteryPct }) {
-    const latStr = Number(lat).toFixed(4);
-    const lngStr = Number(lng).toFixed(4);
+  function buildSmsText({ userName, statusText, lat, lng, updatedAt, batteryPct, accuracyM }) {
+    const latStr = Number(lat).toFixed(5);
+    const lngStr = Number(lng).toFixed(5);
+    const accLine = typeof accuracyM === "number" && accuracyM > 0
+      ? "GPS Accuracy: ±" + Math.round(accuracyM) + " m"
+      : "";
     return [
       "LIFELINE SAFETY ALERT",
       "",
@@ -320,12 +328,12 @@
       "Last Known Location:",
       "Latitude: " + latStr,
       "Longitude: " + lngStr,
-      "",
+      accLine,
       "Last Location Updated: " + (updatedAt || nowTimeStr()),
       "",
       "Please check on the user.",
       "Map: https://www.google.com/maps?q=" + latStr + "," + lngStr
-    ].join("\n");
+    ].filter((line, idx, arr) => !(line === "" && arr[idx - 1] === "") && line !== undefined).join("\n");
   }
 
   function getNotifications() {
@@ -507,7 +515,7 @@
     return getRiskZones().filter((z) => {
       if (z.verificationStatus !== "verified") return false;
       if (z.riskLevel === "low") return false;
-      return distKm(lat, lng, z.lat, z.lng) * 1000 <= Math.max(z.radiusM, 400);
+      return distKm(lat, lng, z.lat, z.lng) * 1000 <= Number(z.radiusM || 0);
     });
   }
 
