@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Women Safety &amp; Offline Journey Assistance — LIFELINE</title>
+  <meta name="description" content="Battery-aware and connectivity-aware safe journey monitoring, verified high-risk area warnings, offline cellular SMS alerts, trusted contact notifications, and safe arrival check-in." />
+  <link rel="stylesheet" href="../assets/css/variables.css" />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <link rel="stylesheet" href="../assets/css/app.css" />
+  <link rel="stylesheet" href="../assets/css/women-safety.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <div class="utility-bar" role="region" aria-label="Official helplines and accessibility controls">
+    <div class="container utility-inner">
+      <div class="utility-helplines">
+        <strong>Official Helplines (India):</strong>
+        <span>Emergency: <strong>112</strong></span>
+        <span>Women Helpline: <strong>181 / 1091</strong></span>
+        <span>Medical: <strong>108</strong></span>
+        <span>Police: <strong>100</strong></span>
+      </div>
+      <div class="utility-controls">
+        <button type="button" id="bandwidthToggle" class="bandwidth-toggle" aria-pressed="false">Low-Bandwidth: Off</button>
+        <div class="lang-switcher" role="group" aria-label="Select language">
+          <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="te" aria-pressed="false">తెలుగు</button>
+          <button type="button" class="lang-btn" data-lang="hi" aria-pressed="false">हिन्दी</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="../index.html" class="brand" aria-label="LIFELINE Home">
+        <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <rect width="40" height="40" rx="10" fill="#7C3AED" />
+          <path d="M20 7L30 11.2V19.6C30 26.2 25.7 31.3 20 33.4C14.3 31.3 10 26.2 10 19.6V11.2L20 7Z" fill="#0B1F3A" stroke="#F9A8D4" stroke-width="1.8" />
+          <path d="M13.5 20.5H17L19.2 15.8L21.8 24.4L23.8 20.5H26.5" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">LIFELINE</span>
+          <span class="brand-sub">Women Safety &amp; Safe Journey</span>
+        </span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="women-safety.html" class="active">Women Safety</a></li>
+          <li><a href="safe-zones.html">Safe Zones</a></li>
+          <li><a href="emergency-intelligence.html">Intelligence</a></li>
+          <li><a href="user-dashboard.html">Dashboard</a></li>
+          <li><a href="admin-dashboard.html">Admin</a></li>
+        </ul>
+      </nav>
+
+      <div id="navActions" class="nav-actions"></div>
+
+      <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Toggle navigation menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobileDrawer" class="mobile-drawer" role="navigation" aria-label="Mobile navigation">
+      <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="women-safety.html">Women Safety</a></li>
+        <li><a href="safe-zones.html">Safe Zones</a></li>
+        <li><a href="user-dashboard.html">Dashboard</a></li>
+        <li><a href="admin-dashboard.html">Admin Centre</a></li>
+      </ul>
+      <div id="mobileDrawerActions" class="mobile-drawer-actions"></div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="ws-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <span>Women Safety &amp; Offline Location Assistance</span>
+        </nav>
+        <div style="display:flex;flex-wrap:wrap;gap:0.45rem;align-items:center;">
+          <span class="badge ws-badge-pink">Battery-Aware Protection</span>
+          <span class="badge ws-badge-purple">Offline SMS Fallback</span>
+          <span class="sample-tag">Web Demo · Android Kotlin Architecture Ready</span>
+        </div>
+        <h1>Intelligent Women Safety &amp; Offline Location Assistance</h1>
+        <p>Proactive journey monitoring, verified high-risk area warnings, adaptive battery protection, internet-independent SMS fallback (where cellular coverage exists), and safe-arrival check-ins — not just an SOS button.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:2rem;">
+      <div class="container">
+        <!-- Live Telemetry Strip (always visible across tabs) -->
+        <div class="ws-telemetry-grid" aria-label="Device and journey telemetry">
+          <div class="ws-stat-card ok" id="cardBattery">
+            <div class="ws-stat-label">Battery Level</div>
+            <div class="ws-stat-value" id="telBattery">78%</div>
+            <div class="ws-stat-note" id="telBatteryNote">Normal GPS interval (30s)</div>
+          </div>
+          <div class="ws-stat-card ok" id="cardInternet">
+            <div class="ws-stat-label">Internet Status</div>
+            <div class="ws-stat-value" id="telInternet" style="font-size:1.35rem;margin:0.4rem 0;">Online</div>
+            <div class="ws-stat-note" id="telInternetNote">Push + backend sync active</div>
+          </div>
+          <div class="ws-stat-card ok" id="cardGps">
+            <div class="ws-stat-label">GPS &amp; Cellular</div>
+            <div class="ws-stat-value" id="telGps" style="font-size:1.35rem;margin:0.4rem 0;">GPS Ready · Cell OK</div>
+            <div class="ws-stat-note" id="telGpsNote">Satellite fix works without data</div>
+          </div>
+          <div class="ws-stat-card" id="cardJourney">
+            <div class="ws-stat-label">Journey Status</div>
+            <div class="ws-stat-value" id="telJourney" style="font-size:1.35rem;margin:0.4rem 0;">Idle</div>
+            <div class="ws-stat-note" id="telJourneyNote">Start a monitored journey</div>
+          </div>
+        </div>
+
+        <!-- Tabs covering all Women Safety screens -->
+        <div class="ws-tabs-scroll" role="tablist" aria-label="Women safety modules">
+          <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-wtab="home">Live Monitor</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-wtab="start">Start Journey</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-wtab="map">High-Risk Area Map</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-wtab="battery">Battery &amp; Offline SMS</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-wtab="contacts">Contacts &amp; Alerts</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-wtab="history">Journey History</button>
+        </div>
+
+        <!-- TAB 1: Home Dashboard & Live Journey Monitor -->
+        <div data-wpanel="home">
+          <div id="liveBanner" class="ws-journey-banner">
+            <div>
+              <span class="badge ws-badge-purple" id="bannerBadge">No Active Journey</span>
+              <h2 id="bannerTitle">Ready for a Safe Journey?</h2>
+              <p id="bannerDesc">Configure your destination, expected arrival time, and trusted contacts to begin battery-aware monitoring.</p>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:0.6rem;" id="bannerActions">
+              <button type="button" class="btn btn-ws btn-lg" data-goto-wtab="start">Start Safe Journey</button>
+            </div>
+          </div>
+
+          <div id="liveRiskWarning" class="error-alert" hidden role="alert"></div>
+
+          <div class="split-2" style="align-items:start;">
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title">Live Journey Snapshot</h2>
+                  <p class="panel-subtitle">Simulated GPS steps or real browser geolocation.</p>
+                </div>
+                <span class="sample-tag">Privacy Masked</span>
+              </div>
+              <div id="liveSnapshotBody" style="display:grid;gap:0.6rem;font-size:var(--text-sm);color:var(--slate-700);"></div>
+              <div id="liveControls" style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:1.1rem;" hidden>
+                <button type="button" class="btn btn-primary btn-sm" id="btnNextWaypoint">Advance GPS Point &rarr;</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btnUseRealGps">Read Device GPS</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btnSimDeviation" style="color:var(--orange-700);border-color:var(--orange-100);">Simulate Deviation</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btnSimDelay" style="color:var(--orange-700);border-color:var(--orange-100);">Simulate Delay</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btnEnterRisk" style="color:var(--red-700);border-color:var(--red-100);">Test Risk Zone Alert</button>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title">Trusted Contacts &amp; Recent Alerts</h2>
+                  <p class="panel-subtitle">Authorised recipients for journey &amp; safety updates.</p>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm" data-goto-wtab="contacts">Manage</button>
+              </div>
+              <div id="homeContacts" style="display:grid;gap:0.55rem;margin-bottom:1rem;"></div>
+              <h3 style="margin:0 0 0.5rem;font-size:var(--text-sm);color:var(--navy-900);">Latest Safety Alert</h3>
+              <div id="homeLatestAlert" style="font-size:var(--text-xs);color:var(--slate-600);">No alerts triggered yet.</div>
+            </div>
+          </div>
+
+          <div class="ws-limits-box" style="margin-top:1.5rem;">
+            <h3>Honest Technical Limitations &amp; Safety Notice</h3>
+            <ul>
+              <li><strong>GPS works without mobile internet</strong> when the device obtains a satellite fix, though obtaining the fix may take time indoors.</li>
+              <li><strong>GPS alone cannot send locations</strong> — sending requires internet (push/API) or cellular signal (SMS fallback).</li>
+              <li><strong>No normal phone app can transmit after complete power-off</strong>; LIFELINE attempts its best transmission before shutdown at configurable battery thresholds (20% / 10% / 5%).</li>
+              <li>This web demo simulates Android SMS &amp; background battery events; full background execution requires the native Android Kotlin service documented in <code>docs/WOMEN_SAFETY_ARCHITECTURE.md</code>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- TAB 2: Start Safe Journey -->
+        <div data-wpanel="start" hidden class="panel" style="max-width:780px;">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Start a Monitored Safe Journey</h2>
+              <p class="panel-subtitle">Explicit location-sharing consent is required before monitoring starts.</p>
+            </div>
+          </div>
+          <div id="startAlert" hidden></div>
+          <form id="startJourneyForm" novalidate>
+            <div class="form-grid">
+              <div class="form-group span-2">
+                <label class="form-label" for="jOrigin">Starting Location <span class="req">*</span></label>
+                <input class="form-control" type="text" id="jOrigin" value="RTC Complex Bus Stand" required />
+              </div>
+              <div class="form-group span-2">
+                <label class="form-label" for="jDest">Destination <span class="req">*</span></label>
+                <input class="form-control" type="text" id="jDest" value="MVP Sector 5 Hostel" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="jEta">Expected Arrival Time <span class="req">*</span></label>
+                <input class="form-control" type="time" id="jEta" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="jGrace">Check-in Grace Period (minutes)</label>
+                <input class="form-control" type="number" id="jGrace" min="5" max="60" value="15" />
+                <span class="form-hint">Delayed arrival is NOT treated as proof of an emergency.</span>
+              </div>
+            </div>
+
+            <div style="margin-top:1rem;">
+              <label class="checkbox-row" style="padding:0.75rem;border:1px solid var(--ws-purple-100);border-radius:var(--radius-md);background:var(--ws-purple-50);">
+                <input type="checkbox" id="jConsent" required />
+                <span><strong>Explicit Consent:</strong> I consent to sharing my journey location, timestamp, and battery status only with my registered trusted emergency contacts. I can stop monitoring at any time.</span>
+              </label>
+            </div>
+
+            <div class="form-actions">
+              <button type="button" class="btn btn-outline" data-goto-wtab="home">Cancel</button>
+              <button type="submit" class="btn btn-ws btn-lg">Start Safe Journey Monitoring</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- TAB 3: High-Risk Area Map & Community Safety Reports -->
+        <div data-wpanel="map" hidden>
+          <div class="info-alert">
+            <div>
+              <strong>Verification-First Risk Policy:</strong> Areas are classified (<em>Low / Moderate / High / Critical</em>) only using verified incidents, official advisories, or Admin-reviewed reports. <strong>No area is claimed to be guaranteed safe.</strong>
+            </div>
+          </div>
+
+          <div class="split-2" style="align-items:start;">
+            <div class="ws-map-wrap">
+              <div class="map-topbar">
+                <span><strong>Verified Risk-Zone Corridor</strong> (Visakhapatnam Demo)</span>
+                <span class="sample-tag">Sample Data</span>
+              </div>
+              <div class="ws-map-stage">
+                <svg id="wsRiskMap" viewBox="0 0 640 410" style="width:100%;height:100%;display:block;" role="img" aria-label="Interactive high-risk area map">
+                  <rect x="0" y="0" width="640" height="410" fill="#EDF4FA" />
+                  <path d="M 480 410 C 500 310, 540 210, 610 90 L 640 0 L 640 410 Z" fill="#C7E0F4" />
+                  <path d="M 0 245 L 270 190 L 490 125 L 610 60" fill="none" stroke="#FFFFFF" stroke-width="6" />
+                  <path d="M 165 0 L 245 180 L 300 410" fill="none" stroke="#FFFFFF" stroke-width="5" />
+                  <g id="wsRouteLine"></g>
+                  <g id="wsZoneShapes"></g>
+                  <g id="wsUserMarker"></g>
+                </svg>
+              </div>
+              <div class="map-legend">
+                <span class="legend-item"><span class="legend-swatch" style="background:rgba(22,163,74,0.35);border:1.5px solid #16A34A;"></span> Low</span>
+                <span class="legend-item"><span class="legend-swatch" style="background:rgba(37,99,235,0.3);border:1.5px solid #2563EB;"></span> Moderate</span>
+                <span class="legend-item"><span class="legend-swatch" style="background:rgba(217,119,6,0.35);border:1.5px solid #D97706;"></span> High</span>
+                <span class="legend-item"><span class="legend-swatch" style="background:rgba(220,38,38,0.38);border:1.5px solid #DC2626;"></span> Critical</span>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <h2 class="panel-title">Report Potentially Unsafe Location</h2>
+                <span class="badge ws-badge-purple">Admin Reviewed</span>
+              </div>
+              <div id="srAlert" hidden></div>
+              <form id="safetyReportForm" novalidate>
+                <div class="form-group">
+                  <label class="form-label" for="srArea">Area / Landmark <span class="req">*</span></label>
+                  <input class="form-control" type="text" id="srArea" required placeholder="e.g., Dark alley near Bus Stop 4" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="srRisk">Suggested Risk Category</label>
+                  <select class="form-control" id="srRisk">
+                    <option value="moderate">Moderate Risk (poor visibility)</option>
+                    <option value="high" selected>High Risk (unlit / isolated)</option>
+                    <option value="critical">Critical Risk (verified hazard)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="srDesc">Factual Observation <span class="req">*</span></label>
+                  <textarea class="form-control" id="srDesc" required placeholder="Describe lighting, transit availability, or factual safety issue (no assumptions/stereotypes)."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Submit for Admin Review</button>
+              </form>
+              <p class="form-hint" style="margin:0.75rem 0 0;">Admins verify submitted reports in <a href="admin-dashboard.html" style="color:var(--blue-700);font-weight:600;text-decoration:underline;">Admin Dashboard &rarr; Women Safety</a> before publishing.</p>
+            </div>
+          </div>
+
+          <div id="riskZonesList" class="cards-grid-4" style="margin-top:1.5rem;"></div>
+        </div>
+
+        <!-- TAB 4: Battery Monitoring & Offline SMS Communication -->
+        <div data-wpanel="battery" hidden style="display:grid;gap:1.5rem;">
+          <div class="split-2" style="align-items:start;">
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title">Smart Battery Monitoring</h2>
+                  <p class="panel-subtitle">Real Battery API (when supported) + test slider for thresholds.</p>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm" id="btnReadRealBattery">Read Real Battery</button>
+              </div>
+
+              <div class="ws-battery-shell">
+                <div class="ws-battery-track">
+                  <div id="batBarFill" class="ws-battery-fill" style="width:78%;"></div>
+                </div>
+                <strong id="batPctDisplay" style="font-size:var(--text-xl);min-width:52px;text-align:right;">78%</strong>
+              </div>
+
+              <label class="form-label" for="batSlider">Simulate Battery Level (test 20% / 10% / 5% triggers)</label>
+              <input type="range" id="batSlider" min="1" max="100" value="78" style="width:100%;margin:0.4rem 0 0.85rem;accent-color:var(--ws-purple-600);" />
+              <div id="batStatusMsg" class="info-alert" style="margin-bottom:1rem;"></div>
+
+              <h3 style="margin:0 0 0.5rem;font-size:var(--text-sm);color:var(--navy-900);">Configurable Thresholds</h3>
+              <div class="form-grid" style="grid-template-columns:repeat(3,1fr);">
+                <div class="form-group">
+                  <label class="form-label" for="thWarn">Low Warning (%)</label>
+                  <input class="form-control" type="number" id="thWarn" min="10" max="50" value="20" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="thUpdate">Send Update (%)</label>
+                  <input class="form-control" type="number" id="thUpdate" min="5" max="30" value="10" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="thCrit">Critical Final (%)</label>
+                  <input class="form-control" type="number" id="thCrit" min="1" max="15" value="5" />
+                </div>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" id="saveThresholdsBtn" style="margin-top:0.5rem;">Save Thresholds</button>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title">Connectivity &amp; Offline SMS Engine</h2>
+                  <p class="panel-subtitle">GPS, Mobile Internet, and Cellular SMS tracked separately.</p>
+                </div>
+              </div>
+
+              <div class="ws-toggle-grid">
+                <button type="button" class="ws-toggle-card active" id="tglGps" aria-pressed="true">
+                  <span>GPS Fix</span>
+                  <span class="badge badge-green" id="tglGpsBadge">ON</span>
+                </button>
+                <button type="button" class="ws-toggle-card active" id="tglInternet" aria-pressed="true">
+                  <span>Internet</span>
+                  <span class="badge badge-green" id="tglNetBadge">ON</span>
+                </button>
+                <button type="button" class="ws-toggle-card active" id="tglCellular" aria-pressed="true">
+                  <span>Cellular SMS</span>
+                  <span class="badge badge-green" id="tglCellBadge">ON</span>
+                </button>
+              </div>
+
+              <h3 style="margin:0 0 0.4rem;font-size:var(--text-sm);color:var(--navy-900);">Generated SMS Fallback Payload</h3>
+              <pre class="ws-sms-preview" id="smsPreviewBox"></pre>
+
+              <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:0.9rem;">
+                <button type="button" class="btn btn-ws btn-sm" id="btnTestAlert">Send Test Safety Alert</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btnRetryQueue">Retry Offline Queue (<span id="queueCount">0</span>)</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btnCopySms">Copy SMS Text</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Queued Offline Transmissions</h2>
+                <p class="panel-subtitle">Stored locally when neither internet nor cellular signal is available.</p>
+              </div>
+              <span class="badge badge-orange" id="queueBadge">0 Queued</span>
+            </div>
+            <div id="offlineQueueList"></div>
+          </div>
+        </div>
+
+        <!-- TAB 5: Trusted Contacts, Notification Preferences & Alert Log -->
+        <div data-wpanel="contacts" hidden style="display:grid;gap:1.5rem;">
+          <div class="split-2" style="align-items:start;">
+            <div class="panel">
+              <div class="panel-header">
+                <h2 class="panel-title">Emergency Contacts</h2>
+              </div>
+              <div id="contactsList" style="display:grid;gap:0.65rem;margin-bottom:1.1rem;"></div>
+              <form id="addContactForm" style="border-top:1px solid var(--slate-200);padding-top:1rem;">
+                <h3 style="margin:0 0 0.65rem;font-size:var(--text-sm);color:var(--navy-900);">Add Trusted Contact</h3>
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label class="form-label" for="ecName">Name <span class="req">*</span></label>
+                    <input class="form-control" type="text" id="ecName" required placeholder="e.g., Priya (Sister)" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="ecPhone">Mobile Number <span class="req">*</span></label>
+                    <input class="form-control" type="tel" id="ecPhone" required placeholder="+91 98XXX XXXXX" />
+                  </div>
+                  <div class="form-group span-2">
+                    <label class="form-label" for="ecRelation">Relationship</label>
+                    <input class="form-control" type="text" id="ecRelation" value="Family" />
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-sm" style="margin-top:0.5rem;">Add Contact</button>
+              </form>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <h2 class="panel-title">Automatic Notification Triggers</h2>
+                <span class="badge ws-badge-purple">Deduplicated</span>
+              </div>
+              <div style="display:grid;gap:0.65rem;" id="notifPrefsBox"></div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <h2 class="panel-title">Notification &amp; SMS Transmission History</h2>
+            </div>
+            <ul id="wsNotifHistory" class="notif-list"></ul>
+          </div>
+        </div>
+
+        <!-- TAB 6: Journey History -->
+        <div data-wpanel="history" hidden class="panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Journey History</h2>
+              <p class="panel-subtitle">Past safe arrivals and cancelled journeys.</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Journey ID</th>
+                  <th>Route</th>
+                  <th>Outcome</th>
+                  <th>Duration</th>
+                  <th>Alerts</th>
+                  <th>Final Battery</th>
+                  <th>Completed</th>
+                </tr>
+              </thead>
+              <tbody id="wsHistoryBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-disclaimer">
+        <strong>Safety &amp; Emergency Notice:</strong> LIFELINE Women Safety complements — and does <strong>not</strong> replace — official police or emergency responders. In immediate danger, call <strong>112</strong>, <strong>181</strong> (Women Helpline), or <strong>100</strong>.
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 LIFELINE — Women Safety &amp; Offline Location Assistance</span>
+        <span><a href="../index.html">Home</a> &middot; <a href="user-dashboard.html">Dashboard</a> &middot; <a href="admin-dashboard.html">Admin Centre</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/i18n.js"></script>
+  <script src="../assets/js/auth-store.js"></script>
+  <script src="../assets/js/women-safety-store.js"></script>
+  <script src="../assets/js/layout.js"></script>
+  <script>
+    (function () {
+      const auth = window.LIFELINE_AUTH;
+      const ws = window.LIFELINE_WS;
+
+      const device = {
+        battery: 78,
+        gpsOn: true,
+        internetOn: true,
+        cellularOn: true
+      };
+
+      // Automatically sync real hardware telemetry when running inside LIFELINE.apk
+      const nativeApp = window.LIFELINE_NATIVE || null;
+      if (nativeApp) {
+        try {
+          const realBat = nativeApp.getBatteryPercent();
+          if (realBat >= 0) device.battery = realBat;
+          const conn = JSON.parse(nativeApp.getConnectivityStatus() || "{}");
+          if (typeof conn.internet === "boolean") device.internetOn = conn.internet;
+          if (typeof conn.cellular === "boolean") device.cellularOn = conn.cellular;
+          if (typeof conn.gpsEnabled === "boolean") device.gpsOn = conn.gpsEnabled;
+        } catch (_e) {}
+      }
+
+      const user = auth.getCurrentUser();
+      const userName = (user && user.fullName) || "Registered User";
+
+      // Default ETA = now + 35 minutes
+      const etaDefault = new Date(Date.now() + 35 * 60000);
+      document.getElementById("jEta").value =
+        String(etaDefault.getHours()).padStart(2, "0") + ":" + String(etaDefault.getMinutes()).padStart(2, "0");
+
+      function switchTab(name) {
+        document.querySelectorAll("[data-wtab]").forEach((b) => {
+          const active = b.getAttribute("data-wtab") === name;
+          b.classList.toggle("active", active);
+          b.setAttribute("aria-selected", String(active));
+        });
+        document.querySelectorAll("[data-wpanel]").forEach((p) => {
+          p.hidden = p.getAttribute("data-wpanel") !== name;
+        });
+      }
+
+      document.querySelectorAll("[data-wtab]").forEach((btn) => {
+        btn.addEventListener("click", () => switchTab(btn.getAttribute("data-wtab")));
+      });
+      document.addEventListener("click", (e) => {
+        const jump = e.target.closest("[data-goto-wtab]");
+        if (jump) switchTab(jump.getAttribute("data-goto-wtab"));
+      });
+
+      function currentCoords() {
+        const j = ws.getActiveJourney();
+        if (j) return { lat: j.lat, lng: j.lng, updatedAt: j.lastGpsAt };
+        return { lat: ws.WAYPOINTS[0].lat, lng: ws.WAYPOINTS[0].lng, updatedAt: ws.nowTimeStr() };
+      }
+
+      function renderTelemetry() {
+        const s = ws.getSettings();
+        const j = ws.getActiveJourney();
+
+        const batCard = document.getElementById("cardBattery");
+        document.getElementById("telBattery").textContent = device.battery + "%";
+        if (device.battery <= s.criticalBattery) {
+          batCard.className = "ws-stat-card crit";
+          document.getElementById("telBatteryNote").textContent = "Critical! Final location alert mode";
+        } else if (device.battery <= s.updateBattery) {
+          batCard.className = "ws-stat-card warn";
+          document.getElementById("telBatteryNote").textContent = "Very low — reduced GPS (90s)";
+        } else if (device.battery <= s.warnBattery) {
+          batCard.className = "ws-stat-card warn";
+          document.getElementById("telBatteryNote").textContent = "Low battery warning active";
+        } else {
+          batCard.className = "ws-stat-card ok";
+          document.getElementById("telBatteryNote").textContent = "Normal GPS interval (30s)";
+        }
+
+        const netCard = document.getElementById("cardInternet");
+        netCard.className = "ws-stat-card " + (device.internetOn ? "ok" : device.cellularOn ? "warn" : "crit");
+        document.getElementById("telInternet").textContent = device.internetOn ? "Online" : "No Internet";
+        document.getElementById("telInternetNote").textContent = device.internetOn
+          ? "Push + backend sync active"
+          : device.cellularOn
+          ? "Fallback: Cellular SMS enabled"
+          : "Queued locally until signal returns";
+
+        const gpsCard = document.getElementById("cardGps");
+        gpsCard.className = "ws-stat-card " + (device.gpsOn ? "ok" : "warn");
+        document.getElementById("telGps").textContent =
+          (device.gpsOn ? "GPS Fix" : "No GPS") + " · " + (device.cellularOn ? "Cell OK" : "No Cell");
+        document.getElementById("telGpsNote").textContent = device.gpsOn
+          ? "Coordinates available without data"
+          : "Using last known stored location";
+
+        const jCard = document.getElementById("cardJourney");
+        if (j) {
+          jCard.className = "ws-stat-card " + (j.deviated || j.delayed ? "warn" : "ok");
+          document.getElementById("telJourney").textContent = j.deviated ? "Deviated" : j.delayed ? "Delayed" : "Active";
+          document.getElementById("telJourneyNote").textContent = j.id + " · " + (j.alertsSent || 0) + " alert(s)";
+        } else {
+          jCard.className = "ws-stat-card";
+          document.getElementById("telJourney").textContent = "Idle";
+          document.getElementById("telJourneyNote").textContent = "Start a monitored journey";
+        }
+      }
+
+      function renderLiveMonitor() {
+        const j = ws.getActiveJourney();
+        const banner = document.getElementById("liveBanner");
+        const badge = document.getElementById("bannerBadge");
+        const title = document.getElementById("bannerTitle");
+        const desc = document.getElementById("bannerDesc");
+        const actions = document.getElementById("bannerActions");
+        const snap = document.getElementById("liveSnapshotBody");
+        const ctrls = document.getElementById("liveControls");
+        const riskBox = document.getElementById("liveRiskWarning");
+
+        if (!j) {
+          banner.className = "ws-journey-banner";
+          badge.textContent = "No Active Journey";
+          title.textContent = "Ready for a Safe Journey?";
+          desc.textContent = "Set your destination, expected arrival time, and trusted contacts to start battery-aware protection.";
+          actions.innerHTML = '<button type="button" class="btn btn-ws btn-lg" data-goto-wtab="start">Start Safe Journey</button>';
+          snap.innerHTML = '<p style="margin:0;color:var(--slate-500);">No journey is currently running. Your location is not being monitored.</p>';
+          ctrls.hidden = true;
+          riskBox.hidden = true;
+        } else {
+          const isWarn = j.deviated || j.delayed;
+          banner.className = "ws-journey-banner" + (isWarn ? " alert" : "");
+          badge.textContent = j.deviated ? "Route Deviation Detected" : j.delayed ? "Arrival Delayed" : "Monitoring Active";
+          title.textContent = j.origin + " → " + j.destination;
+          desc.textContent = "Started " + j.startedAtLabel + " · Expected Arrival: " + (j.expectedArrival || "Not set") + " (+" + j.graceMinutes + " min grace)";
+          actions.innerHTML = `
+            <button type="button" class="btn btn-white btn-sm" id="btnConfirmArrival">I Arrived Safely</button>
+            <button type="button" class="btn btn-outline-light btn-sm" id="btnCancelJourney">Stop / Cancel Alert</button>
+          `;
+          ctrls.hidden = false;
+
+          const mins = Math.max(1, Math.round((Date.now() - new Date(j.startedAtIso).getTime()) / 60000));
+          snap.innerHTML = `
+            <div><strong>Current Location:</strong> <code>${Number(j.lat).toFixed(4)}, ${Number(j.lng).toFixed(4)}</code> (${auth.escapeHtml(j.lastGpsAt)})</div>
+            <div><strong>Destination:</strong> ${auth.escapeHtml(j.destination)}</div>
+            <div><strong>Duration:</strong> ${mins} min &middot; <strong>Alerts Triggered:</strong> ${j.alertsSent || 0}</div>
+            <div><strong>Channel Mode:</strong> ${device.internetOn ? "Online Push + Backend" : device.cellularOn ? "Offline Cellular SMS Fallback" : "Local Offline Queue"}</div>
+          `;
+
+          const hitZones = ws.checkRiskZones(j.lat, j.lng);
+          if (hitZones.length) {
+            riskBox.hidden = false;
+            riskBox.innerHTML = `<div><strong>High-Risk Zone Warning (${auth.escapeHtml(hitZones[0].riskLevel.toUpperCase())}):</strong> You entered <em>${auth.escapeHtml(hitZones[0].title)}</em>. Reason: ${auth.escapeHtml(hitZones[0].reason)} <strong>Alternative:</strong> ${auth.escapeHtml(hitZones[0].alternativeRoute)} (Source: ${auth.escapeHtml(hitZones[0].source)})</div>`;
+          } else {
+            riskBox.hidden = true;
+          }
+
+          document.getElementById("btnConfirmArrival").addEventListener("click", () => {
+            if (nativeApp && typeof nativeApp.stopJourneyService === "function") {
+              nativeApp.stopJourneyService();
+            }
+            if (ws.getSettings().notifyArrival) {
+              ws.dispatchAlert({
+                type: "arrival",
+                statusText: "SAFE ARRIVAL CONFIRMED at " + j.destination,
+                lat: j.lat,
+                lng: j.lng,
+                batteryPct: device.battery,
+                internetOn: device.internetOn,
+                cellularOn: device.cellularOn,
+                gpsOn: device.gpsOn,
+                userName
+              });
+            }
+            ws.finishJourney("safe_arrival", device.battery);
+            auth.showToast("Safe arrival confirmed! Trusted contacts notified.", "success");
+            renderAll();
+          });
+
+          document.getElementById("btnCancelJourney").addEventListener("click", () => {
+            if (nativeApp && typeof nativeApp.stopJourneyService === "function") {
+              nativeApp.stopJourneyService();
+            }
+            ws.finishJourney("cancelled", device.battery);
+            auth.showToast("Journey monitoring stopped & accidental alert cancelled.", "info");
+            renderAll();
+          });
+        }
+
+        const contacts = ws.getContacts();
+        document.getElementById("homeContacts").innerHTML = contacts.slice(0, 3).map(
+          (c) => `<div style="display:flex;justify-content:space-between;font-size:var(--text-xs);padding:0.45rem 0.65rem;border:1px solid var(--slate-200);border-radius:var(--radius-sm);background:var(--slate-50);"><strong>${auth.escapeHtml(c.name)}</strong><span>${auth.escapeHtml(c.phone)}</span></div>`
+        ).join("");
+
+        const latest = ws.getNotifications()[0];
+        document.getElementById("homeLatestAlert").innerHTML = latest
+          ? `<div class="notif-item ${latest.deliveryStatus === "queued" ? "unread" : ""}"><div><strong>${auth.escapeHtml(latest.statusText)}</strong><p>${auth.escapeHtml(latest.note)}</p><time>${auth.escapeHtml(latest.createdAt)} · ${auth.escapeHtml(latest.channel)}</time></div><span class="badge ${latest.deliveryStatus === "queued" ? "badge-orange" : "badge-green"}">${auth.escapeHtml(latest.deliveryStatus)}</span></div>`
+          : "No alerts triggered yet.";
+      }
+
+      function renderRiskMap() {
+        const BOUNDS = { minLat: 17.694, maxLat: 17.752, minLng: 83.274, maxLng: 83.350 };
+        const proj = (lat, lng) => ({
+          x: Math.round(((lng - BOUNDS.minLng) / (BOUNDS.maxLng - BOUNDS.minLng)) * 640),
+          y: Math.round(((BOUNDS.maxLat - lat) / (BOUNDS.maxLat - BOUNDS.minLat)) * 410)
+        });
+        const colors = { low: "#16A34A", moderate: "#2563EB", high: "#D97706", critical: "#DC2626" };
+
+        const routePts = ws.WAYPOINTS.map((p) => { const xy = proj(p.lat, p.lng); return xy.x + "," + xy.y; }).join(" ");
+        document.getElementById("wsRouteLine").innerHTML = `<polyline points="${routePts}" fill="none" stroke="#7C3AED" stroke-width="4" stroke-dasharray="7 5" opacity="0.85" />`;
+
+        const zones = ws.getRiskZones().filter((z) => z.verificationStatus === "verified");
+        document.getElementById("wsZoneShapes").innerHTML = zones.map((z) => {
+          const xy = proj(z.lat, z.lng);
+          const r = Math.max(20, Math.round(z.radiusM / 13));
+          const c = colors[z.riskLevel] || "#64748B";
+          return `<g><circle cx="${xy.x}" cy="${xy.y}" r="${r}" fill="${c}" fill-opacity="0.22" stroke="${c}" stroke-width="2" /><text x="${xy.x}" y="${xy.y + 4}" text-anchor="middle" fill="${c}" font-size="10" font-weight="800">${z.riskLevel.toUpperCase()}</text></g>`;
+        }).join("");
+
+        const cur = currentCoords();
+        const uxy = proj(cur.lat, cur.lng);
+        document.getElementById("wsUserMarker").innerHTML = `<circle cx="${uxy.x}" cy="${uxy.y}" r="8" fill="#DB2777" stroke="#FFFFFF" stroke-width="2.5" /><text x="${uxy.x}" y="${uxy.y - 12}" text-anchor="middle" fill="#0B1F3A" font-size="10" font-weight="800">YOU</text>`;
+
+        document.getElementById("riskZonesList").innerHTML = zones.map((z) => `
+          <article class="info-card">
+            <div class="info-card-header">
+              <span class="ws-risk-zone-chip ws-risk-${auth.escapeHtml(z.riskLevel)}">${auth.escapeHtml(z.riskLevel.toUpperCase())} RISK</span>
+              ${z.isSampleData ? '<span class="sample-tag">Sample</span>' : ""}
+            </div>
+            <h3>${auth.escapeHtml(z.title)}</h3>
+            <p style="font-size:var(--text-xs);margin-bottom:0.45rem;"><strong>Area:</strong> ${auth.escapeHtml(z.area)}<br />${auth.escapeHtml(z.reason)}</p>
+            <div class="meta-lines">
+              <span><strong>Alternative:</strong> ${auth.escapeHtml(z.alternativeRoute)}</span>
+              <span><strong>Source:</strong> ${auth.escapeHtml(z.source)} (${auth.escapeHtml(z.verifiedDate)})</span>
+            </div>
+          </article>
+        `).join("");
+      }
+
+      function renderBatteryAndSms() {
+        const s = ws.getSettings();
+        const fill = document.getElementById("batBarFill");
+        fill.style.width = device.battery + "%";
+        fill.className = "ws-battery-fill" + (device.battery <= s.criticalBattery ? " crit" : device.battery <= s.warnBattery ? " warn" : "");
+        document.getElementById("batPctDisplay").textContent = device.battery + "%";
+        document.getElementById("batSlider").value = String(device.battery);
+
+        document.getElementById("thWarn").value = String(s.warnBattery);
+        document.getElementById("thUpdate").value = String(s.updateBattery);
+        document.getElementById("thCrit").value = String(s.criticalBattery);
+
+        const batMsg = document.getElementById("batStatusMsg");
+        if (device.battery <= s.criticalBattery) {
+          batMsg.className = "error-alert";
+          batMsg.innerHTML = `<div><strong>Critical Battery (${device.battery}%):</strong> Final best-effort location transmission triggered before shutdown.</div>`;
+        } else if (device.battery <= s.updateBattery) {
+          batMsg.className = "demo-alert";
+          batMsg.innerHTML = `<div><strong>Urgent Low (${device.battery}%):</strong> Sending last known coordinates &amp; throttling background tasks.</div>`;
+        } else if (device.battery <= s.warnBattery) {
+          batMsg.className = "demo-alert";
+          batMsg.innerHTML = `<div><strong>Low Battery Warning (${device.battery}%):</strong> Consider enabling Power Saver or using a power bank.</div>`;
+        } else {
+          batMsg.className = "success-alert";
+          batMsg.innerHTML = `<div><strong>Healthy Battery (${device.battery}%):</strong> Standard GPS monitoring active.</div>`;
+        }
+
+        const setTgl = (id, badgeId, on) => {
+          const btn = document.getElementById(id);
+          btn.className = "ws-toggle-card " + (on ? "active" : "off");
+          btn.setAttribute("aria-pressed", String(on));
+          const b = document.getElementById(badgeId);
+          b.textContent = on ? "ON" : "OFF";
+          b.className = "badge " + (on ? "badge-green" : "badge-red");
+        };
+        setTgl("tglGps", "tglGpsBadge", device.gpsOn);
+        setTgl("tglInternet", "tglNetBadge", device.internetOn);
+        setTgl("tglCellular", "tglCellBadge", device.cellularOn);
+
+        const cur = currentCoords();
+        const smsText = ws.buildSmsText({
+          userName,
+          statusText: device.battery <= s.criticalBattery ? "Critical Battery / Journey Safety Alert" : "Journey Safety Alert",
+          lat: cur.lat,
+          lng: cur.lng,
+          updatedAt: cur.updatedAt,
+          batteryPct: device.battery
+        });
+        document.getElementById("smsPreviewBox").textContent = smsText;
+
+        const q = ws.getQueue();
+        document.getElementById("queueCount").textContent = String(q.length);
+        document.getElementById("queueBadge").textContent = q.length + " Queued";
+        document.getElementById("offlineQueueList").innerHTML = q.length
+          ? '<ul class="notif-list">' + q.map((item) => `<li class="notif-item unread"><div><strong>${auth.escapeHtml(item.statusText)}</strong><p>Coords: ${item.lat}, ${item.lng} · Battery: ${item.batteryPct}%</p><time>Stored at ${auth.escapeHtml(item.createdAt)}</time></div><span class="badge badge-orange">Queued</span></li>`).join("") + "</ul>"
+          : '<p style="margin:0;font-size:var(--text-sm);color:var(--slate-500);">Offline queue is empty — all alerts have been transmitted.</p>';
+      }
+
+      function renderContactsAndHistory() {
+        const contacts = ws.getContacts();
+        document.getElementById("contactsList").innerHTML = contacts.length
+          ? contacts.map((c) => `
+              <div class="ws-contact-card">
+                <div>
+                  <strong>${auth.escapeHtml(c.name)} ${c.isPrimary ? '<span class="badge ws-badge-pink">Primary</span>' : ""}</strong>
+                  <p>${auth.escapeHtml(c.relation)} · ${auth.escapeHtml(c.phone)}</p>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm" data-del-contact="${auth.escapeHtml(c.id)}">Remove</button>
+              </div>`).join("")
+          : '<p style="margin:0;font-size:var(--text-sm);color:var(--slate-500);">Add at least one trusted emergency contact.</p>';
+
+        const s = ws.getSettings();
+        const prefItems = [
+          ["notifyStart", "Journey start notification"],
+          ["notifyRiskZone", "High-risk zone entry warning"],
+          ["notifyBattery", "Low & critical battery alerts"],
+          ["notifyDeviation", "Unexpected route deviation alert"],
+          ["notifyDelay", "Delayed arrival check-in reminder"],
+          ["notifyArrival", "Safe arrival confirmation"]
+        ];
+        document.getElementById("notifPrefsBox").innerHTML = prefItems.map(([k, lbl]) => `
+          <label class="checkbox-row" style="padding:0.55rem 0.7rem;border:1px solid var(--slate-200);border-radius:var(--radius-sm);background:var(--slate-50);">
+            <input type="checkbox" data-pref-key="${k}" ${s[k] ? "checked" : ""} />
+            <span style="font-size:var(--text-sm);">${lbl}</span>
+          </label>`).join("");
+
+        const notifs = ws.getNotifications();
+        document.getElementById("wsNotifHistory").innerHTML = notifs.length
+          ? notifs.map((n) => `
+              <li class="notif-item ${n.deliveryStatus === "queued" ? "unread" : ""}">
+                <div>
+                  <strong>${auth.escapeHtml(n.statusText)}</strong>
+                  <p>${auth.escapeHtml(n.note)} &middot; Coords: <code>${n.lat}, ${n.lng}</code> &middot; Battery: ${n.batteryPct}%</p>
+                  <time>${auth.escapeHtml(n.createdAt)} &middot; Channel: ${auth.escapeHtml(n.channel)} &middot; To: ${auth.escapeHtml(n.recipients)}</time>
+                </div>
+                <span class="badge ${n.deliveryStatus === "queued" ? "badge-orange" : "badge-green"}">${auth.escapeHtml(n.deliveryStatus)}</span>
+              </li>`).join("")
+          : '<li class="notif-item"><p style="margin:0;color:var(--slate-500);">No notifications sent yet.</p></li>';
+
+        document.getElementById("wsHistoryBody").innerHTML = ws.getHistory().map((h) => `
+          <tr>
+            <td><code>${auth.escapeHtml(h.id)}</code></td>
+            <td>${auth.escapeHtml(h.origin)} &rarr; ${auth.escapeHtml(h.destination)}</td>
+            <td><span class="badge ${h.outcome === "safe_arrival" ? "badge-green" : "badge-slate"}">${auth.escapeHtml(h.outcome.replace("_", " "))}</span></td>
+            <td>${h.durationMin} min</td>
+            <td>${h.alertsSent}</td>
+            <td>${h.finalBattery}%</td>
+            <td style="font-size:var(--text-xs);color:var(--slate-500);">${auth.escapeHtml(h.completedAt)}</td>
+          </tr>`).join("");
+      }
+
+      function renderAll() {
+        if (nativeApp && typeof nativeApp.syncTrustedContacts === "function") {
+          try {
+            nativeApp.syncTrustedContacts(JSON.stringify(ws.getContacts()), userName);
+          } catch (_e) {}
+        }
+        renderTelemetry();
+        renderLiveMonitor();
+        renderRiskMap();
+        renderBatteryAndSms();
+        renderContactsAndHistory();
+      }
+
+      // Event Bindings
+      document.getElementById("startJourneyForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const box = document.getElementById("startAlert");
+        const origin = document.getElementById("jOrigin").value.trim();
+        const dest = document.getElementById("jDest").value.trim();
+        const eta = document.getElementById("jEta").value;
+        const consent = document.getElementById("jConsent").checked;
+        if (!origin || !dest || !eta || !consent) {
+          box.hidden = false;
+          box.className = "error-alert";
+          box.textContent = "Complete origin, destination, expected arrival time, and explicit location-sharing consent.";
+          return;
+        }
+        const j = ws.startJourney({ origin, destination: dest, expectedArrival: eta, graceMinutes: document.getElementById("jGrace").value });
+        if (nativeApp && typeof nativeApp.startJourneyService === "function") {
+          nativeApp.startJourneyService(j.origin + " → " + j.destination);
+        }
+        if (ws.getSettings().notifyStart) {
+          ws.dispatchAlert({
+            type: "journey_start",
+            statusText: "Journey Started: " + j.origin + " → " + j.destination,
+            lat: j.lat,
+            lng: j.lng,
+            batteryPct: device.battery,
+            internetOn: device.internetOn,
+            cellularOn: device.cellularOn,
+            gpsOn: device.gpsOn,
+            userName
+          });
+        }
+        auth.showToast("Safe journey monitoring started!", "success");
+        switchTab("home");
+        renderAll();
+      });
+
+      document.getElementById("btnNextWaypoint").addEventListener("click", () => {
+        const j = ws.getActiveJourney();
+        if (!j) return;
+        const nextIdx = Math.min(ws.WAYPOINTS.length - 1, (j.waypointIdx || 0) + 1);
+        const wp = ws.WAYPOINTS[nextIdx];
+        ws.updateJourney({ waypointIdx: nextIdx, lat: wp.lat, lng: wp.lng, lastGpsAt: ws.nowTimeStr(), deviated: false });
+        auth.showToast("Moved to GPS point: " + wp.label, "info");
+        renderAll();
+      });
+
+      document.getElementById("btnUseRealGps").addEventListener("click", () => {
+        if (nativeApp && typeof nativeApp.getLastKnownLocation === "function") {
+          try {
+            const loc = JSON.parse(nativeApp.getLastKnownLocation() || "{}");
+            if (loc.ok) {
+              ws.updateJourney({ lat: loc.lat, lng: loc.lng, lastGpsAt: ws.nowTimeStr() });
+              auth.showToast("Updated with Android GPS (" + loc.provider + ").", "success");
+              renderAll();
+              return;
+            }
+          } catch (_e) {}
+        }
+        if (!navigator.geolocation) return auth.showToast("Geolocation unavailable in this browser.", "warning");
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            ws.updateJourney({ lat: pos.coords.latitude, lng: pos.coords.longitude, lastGpsAt: ws.nowTimeStr() });
+            auth.showToast("Updated with device GPS coordinates.", "success");
+            renderAll();
+          },
+          () => auth.showToast("GPS permission denied — keeping last known coordinates.", "warning")
+        );
+      });
+
+      document.getElementById("btnSimDeviation").addEventListener("click", () => {
+        const j = ws.getActiveJourney();
+        if (!j) return;
+        ws.updateJourney({ deviated: true });
+        if (ws.getSettings().notifyDeviation) {
+          ws.dispatchAlert({ type: "deviation", statusText: "Unexpected Route Deviation Detected", lat: j.lat, lng: j.lng, batteryPct: device.battery, internetOn: device.internetOn, cellularOn: device.cellularOn, gpsOn: device.gpsOn, userName });
+        }
+        auth.showToast("Deviation alert triggered (can be cancelled anytime).", "warning");
+        renderAll();
+      });
+
+      document.getElementById("btnSimDelay").addEventListener("click", () => {
+        const j = ws.getActiveJourney();
+        if (!j) return;
+        ws.updateJourney({ delayed: true });
+        if (ws.getSettings().notifyDelay) {
+          ws.dispatchAlert({ type: "delay", statusText: "Delayed Arrival Check-In Reminder (not proof of emergency)", lat: j.lat, lng: j.lng, batteryPct: device.battery, internetOn: device.internetOn, cellularOn: device.cellularOn, gpsOn: device.gpsOn, userName });
+        }
+        auth.showToast("Delayed arrival check-in sent.", "warning");
+        renderAll();
+      });
+
+      document.getElementById("btnEnterRisk").addEventListener("click", () => {
+        const j = ws.getActiveJourney();
+        const zone = ws.getRiskZones().find((z) => z.riskLevel === "high" || z.riskLevel === "critical");
+        if (!j || !zone) return;
+        ws.updateJourney({ lat: zone.lat, lng: zone.lng, lastGpsAt: ws.nowTimeStr() });
+        if (ws.getSettings().notifyRiskZone) {
+          ws.dispatchAlert({ type: "risk_zone", statusText: "Entered Verified " + zone.riskLevel.toUpperCase() + " Risk Zone: " + zone.title, lat: zone.lat, lng: zone.lng, batteryPct: device.battery, internetOn: device.internetOn, cellularOn: device.cellularOn, gpsOn: device.gpsOn, userName });
+        }
+        auth.showToast("Risk-zone warning triggered!", "warning");
+        renderAll();
+      });
+
+      // Battery slider & auto-threshold alerts
+      let lastAutoBat = null;
+      document.getElementById("batSlider").addEventListener("input", (e) => {
+        device.battery = Number(e.target.value);
+        const s = ws.getSettings();
+        const cur = currentCoords();
+        if (s.notifyBattery && device.battery <= s.criticalBattery && lastAutoBat !== "crit") {
+          lastAutoBat = "crit";
+          ws.dispatchAlert({ type: "battery_critical", statusText: "Critical Battery (" + device.battery + "%) — Final Location Attempt", lat: cur.lat, lng: cur.lng, batteryPct: device.battery, internetOn: device.internetOn, cellularOn: device.cellularOn, gpsOn: device.gpsOn, userName });
+          auth.showToast("Critical battery alert dispatched!", "error");
+        } else if (s.notifyBattery && device.battery <= s.updateBattery && device.battery > s.criticalBattery && lastAutoBat !== "upd") {
+          lastAutoBat = "upd";
+          ws.dispatchAlert({ type: "battery_low", statusText: "Low Battery (" + device.battery + "%) — Location Update", lat: cur.lat, lng: cur.lng, batteryPct: device.battery, internetOn: device.internetOn, cellularOn: device.cellularOn, gpsOn: device.gpsOn, userName });
+          auth.showToast("Low battery location update sent.", "warning");
+        } else if (device.battery > s.warnBattery) {
+          lastAutoBat = null;
+        }
+        renderAll();
+      });
+
+      document.getElementById("btnReadRealBattery").addEventListener("click", async () => {
+        if (nativeApp && typeof nativeApp.getBatteryPercent === "function") {
+          const pct = nativeApp.getBatteryPercent();
+          if (pct >= 0) {
+            device.battery = pct;
+            auth.showToast("Read real Android battery: " + pct + "%", "success");
+            renderAll();
+            return;
+          }
+        }
+        if (!navigator.getBattery) return auth.showToast("Battery Status API not supported here — use the slider to simulate.", "info");
+        const bat = await navigator.getBattery();
+        device.battery = Math.round(bat.level * 100);
+        auth.showToast("Read real device battery: " + device.battery + "%", "success");
+        renderAll();
+      });
+
+      document.getElementById("saveThresholdsBtn").addEventListener("click", () => {
+        ws.saveSettings({
+          warnBattery: Number(document.getElementById("thWarn").value) || 20,
+          updateBattery: Number(document.getElementById("thUpdate").value) || 10,
+          criticalBattery: Number(document.getElementById("thCrit").value) || 5
+        });
+        auth.showToast("Battery thresholds saved.", "success");
+        renderAll();
+      });
+
+      ["tglGps", "tglInternet", "tglCellular"].forEach((id) => {
+        document.getElementById(id).addEventListener("click", () => {
+          if (id === "tglGps") device.gpsOn = !device.gpsOn;
+          if (id === "tglInternet") device.internetOn = !device.internetOn;
+          if (id === "tglCellular") device.cellularOn = !device.cellularOn;
+          renderAll();
+        });
+      });
+
+      document.getElementById("btnTestAlert").addEventListener("click", () => {
+        const cur = currentCoords();
+        const entry = ws.dispatchAlert({
+          type: "manual_test",
+          statusText: "Journey Safety Alert (Test)",
+          lat: cur.lat,
+          lng: cur.lng,
+          batteryPct: device.battery,
+          internetOn: device.internetOn,
+          cellularOn: device.cellularOn,
+          gpsOn: device.gpsOn,
+          userName
+        });
+        auth.showToast("Alert " + entry.deliveryStatus.toUpperCase() + " via " + entry.channel, entry.deliveryStatus === "queued" ? "warning" : "success");
+        renderAll();
+      });
+
+      document.getElementById("btnRetryQueue").addEventListener("click", () => {
+        const res = ws.retryOfflineQueue(device.internetOn, device.cellularOn);
+        auth.showToast(res.flushed ? "Retried & sent " + res.flushed + " queued alert(s)!" : "No queued alerts flushed (check signal).", res.flushed ? "success" : "warning");
+        renderAll();
+      });
+
+      document.getElementById("btnCopySms").addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(document.getElementById("smsPreviewBox").textContent);
+          auth.showToast("SMS payload copied to clipboard.", "success");
+        } catch (_e) {
+          auth.showToast("Select and copy the SMS text box manually.", "info");
+        }
+      });
+
+      document.getElementById("safetyReportForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const box = document.getElementById("srAlert");
+        const area = document.getElementById("srArea").value.trim();
+        const desc = document.getElementById("srDesc").value.trim();
+        if (area.length < 3 || desc.length < 10) {
+          box.hidden = false;
+          box.className = "error-alert";
+          box.textContent = "Provide an area/landmark and factual description (at least 10 characters).";
+          return;
+        }
+        const saved = ws.submitSafetyReport({ area, suggestedRiskLevel: document.getElementById("srRisk").value, description: desc });
+        e.target.reset();
+        box.hidden = false;
+        box.className = "success-alert";
+        box.innerHTML = `<div><strong>Report ${auth.escapeHtml(saved.id)} submitted</strong> for Admin verification. It will not affect risk zones until reviewed.</div>`;
+        auth.showToast("Safety report queued for Admin review.", "success");
+      });
+
+      document.getElementById("addContactForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("ecName").value.trim();
+        const phone = document.getElementById("ecPhone").value.trim();
+        if (name.length < 2 || phone.replace(/\D/g, "").length < 10) {
+          return auth.showToast("Enter valid contact name and 10-digit phone.", "warning");
+        }
+        ws.addContact({ name, phone, relation: document.getElementById("ecRelation").value.trim() });
+        e.target.reset();
+        auth.showToast("Trusted contact added.", "success");
+        renderAll();
+      });
+
+      document.getElementById("contactsList").addEventListener("click", (e) => {
+        const del = e.target.closest("[data-del-contact]");
+        if (!del) return;
+        ws.removeContact(del.getAttribute("data-del-contact"));
+        renderAll();
+      });
+
+      document.getElementById("notifPrefsBox").addEventListener("change", (e) => {
+        const key = e.target.getAttribute("data-pref-key");
+        if (!key) return;
+        ws.saveSettings({ [key]: e.target.checked });
+      });
+
+      renderAll();
+    })();
+  </script>
+</body>
+</html>

@@ -20,6 +20,11 @@ LIFELINE is **not** an SOS-only app. It supports communities across all three ph
   - `render.yaml` & `backend/Procfile` — ready-to-deploy Render Blueprint for both API & static frontend
   - `.gitignore` — blocks `.env`, `__pycache__/`, and `uploads/`
   - `docs/DEPLOYMENT_AND_DEMO.md` — Atlas setup, Render deployment steps & 5-minute hackathon/project demo script
+- [x] **Women Safety & Offline Location Assistance Extension (Module 6):**
+  - `docs/WOMEN_SAFETY_ARCHITECTURE.md` — Kotlin vs. Flutter evaluation, 6 new MongoDB collections, privacy rules & honest technical limitations
+  - `frontend/pages/women-safety.html` + `assets/css/women-safety.css` + `assets/js/women-safety-store.js` — Safe Journey Monitoring, High-Risk Area Map, Smart Battery Thresholds (20%/10%/5%), Offline Cellular SMS Fallback & Retry Queue, Trusted Contacts & Safe Arrival Check-in
+  - `backend/app/routers/women_safety.py` — `/api/v1/women-safety/*` REST endpoints with explicit consent & privacy-preserving Admin stats (no live locations exposed)
+  - Integrated directly into `index.html`, `user-dashboard.html`, and `admin-dashboard.html` (new **Women Safety** review tab)
 
 ### Run the FastAPI Backend (Phase 8)
 

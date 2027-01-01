@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">LIFELINE</string>
+    <string name="notif_channel_name">LIFELINE Safe Journey</string>
+    <string name="notif_channel_desc">Persistent status notification while journey monitoring is active.</string>
+</resources>

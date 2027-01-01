@@ -136,6 +136,7 @@
           <div class="tabs-bar" role="tablist" aria-label="Administrator tabs">
             <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-atab="verify">Verification Queues</button>
             <button type="button" class="tab-btn" role="tab" aria-selected="false" data-atab="alerts">Publish Alerts</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-atab="womensafety">Women Safety</button>
             <button type="button" class="tab-btn" role="tab" aria-selected="false" data-atab="users">Users &amp; Audit Log</button>
             <button type="button" class="tab-btn" role="tab" aria-selected="false" data-atab="security">Security Checklist</button>
           </div>
@@ -244,6 +245,89 @@
             </div>
           </div>
 
+          <!-- TAB: Women Safety (Privacy-Preserving Review & Risk Zones) -->
+          <div data-apanel="womensafety" hidden style="display:grid;gap:1.5rem;">
+            <div class="info-alert" style="margin-bottom:0;">
+              <div>
+                <strong>Privacy Guardrail Enforced:</strong> Administrators review <em>community safety reports</em>, manage <em>verified risk zones</em>, and monitor <em>anonymous aggregate statistics</em>. Individual users' live locations are <strong>never</strong> exposed in this dashboard.
+              </div>
+            </div>
+
+            <div class="kpi-grid">
+              <div class="kpi-card">
+                <div class="kpi-label">Safe Arrivals (Anon)</div>
+                <div class="kpi-value" style="color:var(--green-700);" id="wsAdmArrivals">0</div>
+                <div class="kpi-note">Total completed journeys</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-label">Active Journeys</div>
+                <div class="kpi-value" style="color:var(--blue-700);" id="wsAdmActive">0</div>
+                <div class="kpi-note">Count only — no live coords</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-label">Verified Risk Zones</div>
+                <div class="kpi-value" id="wsAdmZones">0</div>
+                <div class="kpi-note">Source-backed advisories</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-label">Pending Safety Reports</div>
+                <div class="kpi-value" style="color:var(--orange-700);" id="wsAdmPending">0</div>
+                <div class="kpi-note">Awaiting admin review</div>
+              </div>
+            </div>
+
+            <div class="split-2" style="align-items:start;">
+              <div class="panel">
+                <div class="panel-header">
+                  <div>
+                    <h2 class="panel-title">Community Safety Reports Queue</h2>
+                    <p class="panel-subtitle">Verify factual unsafe-location reports before adding to map.</p>
+                  </div>
+                </div>
+                <div id="wsAdmReportsList" style="display:grid;gap:0.75rem;"></div>
+              </div>
+
+              <div class="panel">
+                <div class="panel-header">
+                  <div>
+                    <h2 class="panel-title">Add Verified Risk Zone</h2>
+                    <p class="panel-subtitle">Requires verified reason &amp; official/reviewed source.</p>
+                  </div>
+                </div>
+                <form id="wsAddZoneForm" novalidate>
+                  <div class="form-group">
+                    <label class="form-label" for="wzTitle">Zone Title <span class="req">*</span></label>
+                    <input class="form-control" type="text" id="wzTitle" required placeholder="e.g., Unlit Bus-Stand Approach Lane" />
+                  </div>
+                  <div class="form-grid">
+                    <div class="form-group">
+                      <label class="form-label" for="wzArea">Area Label <span class="req">*</span></label>
+                      <input class="form-control" type="text" id="wzArea" required placeholder="Ward / Landmark" />
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label" for="wzLevel">Risk Category</label>
+                      <select class="form-control" id="wzLevel">
+                        <option value="low">Low Risk</option>
+                        <option value="moderate" selected>Moderate Risk</option>
+                        <option value="high">High Risk</option>
+                        <option value="critical">Critical Risk</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="form-group" style="margin-top:0.7rem;">
+                    <label class="form-label" for="wzSource">Verified Source <span class="req">*</span></label>
+                    <input class="form-control" type="text" id="wzSource" required placeholder="e.g., Police Beat / Lighting Audit" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="wzReason">Factual Reason <span class="req">*</span></label>
+                    <textarea class="form-control" id="wzReason" required placeholder="Why this zone is classified as risky (no assumptions/stereotypes)."></textarea>
+                  </div>
+                  <button type="submit" class="btn btn-primary btn-sm">Publish Verified Risk Zone</button>
+                </form>
+              </div>
+            </div>
+          </div>
+
           <!-- TAB 3: Users & Audit Log -->
           <div data-apanel="users" hidden style="display:grid;gap:1.5rem;">
             <div class="panel">
@@ -334,6 +418,7 @@
   <script src="../assets/js/resource-store.js"></script>
   <script src="../assets/js/community-store.js"></script>
   <script src="../assets/js/recovery-store.js"></script>
+  <script src="../assets/js/women-safety-store.js"></script>
   <script src="../assets/js/layout.js"></script>
   <script>
     (function () {
@@ -342,6 +427,7 @@
       const rs = window.LIFELINE_RESOURCES;
       const cm = window.LIFELINE_COMMUNITY;
       const rc = window.LIFELINE_RECOVERY;
+      const ws = window.LIFELINE_WS;
 
       const AUDIT_KEY = "lifeline_admin_audit_v1";
       const ALERT_KEY = "lifeline_admin_alerts_v1";
@@ -601,6 +687,71 @@
       });
 
       renderQueues();
+      renderWomenSafetyAdmin();
+
+      function renderWomenSafetyAdmin() {
+        if (!ws) return;
+        const st = ws.getAggregateStats();
+        document.getElementById("wsAdmArrivals").textContent = String(st.safeArrivals);
+        document.getElementById("wsAdmActive").textContent = String(st.activeJourneyCount);
+        document.getElementById("wsAdmZones").textContent = String(st.verifiedRiskZones);
+        document.getElementById("wsAdmPending").textContent = String(st.pendingSafetyReports);
+
+        const reps = ws.getSafetyReports();
+        document.getElementById("wsAdmReportsList").innerHTML = reps.length
+          ? reps.map((r) => `
+              <div class="notif-item ${r.verificationStatus === "pending" ? "unread" : ""}">
+                <div>
+                  <strong><code>${auth.escapeHtml(r.id)}</code> &middot; ${auth.escapeHtml(r.area)}</strong>
+                  <p>${auth.escapeHtml(r.description)}</p>
+                  <time>Suggested: ${auth.escapeHtml(r.suggestedRiskLevel)} &middot; Reporter masked &middot; ${auth.escapeHtml(r.createdAt)}</time>
+                </div>
+                <div style="display:flex;gap:0.35rem;flex-wrap:wrap;justify-content:flex-end;">
+                  ${
+                    r.verificationStatus === "pending"
+                      ? `<button type="button" class="btn btn-primary btn-sm" data-ws-review="${auth.escapeHtml(r.id)}" data-ws-st="verified">Verify</button>
+                         <button type="button" class="btn btn-outline btn-sm" data-ws-review="${auth.escapeHtml(r.id)}" data-ws-st="rejected">Reject</button>`
+                      : `<span class="badge ${r.verificationStatus === "verified" ? "badge-green" : "badge-slate"}">${auth.escapeHtml(r.verificationStatus)}</span>`
+                  }
+                </div>
+              </div>`).join("")
+          : '<p style="margin:0;color:var(--slate-500);font-size:var(--text-sm);">No safety reports submitted yet.</p>';
+      }
+
+      document.getElementById("wsAdmReportsList").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-ws-review]");
+        if (!btn) return;
+        const id = btn.getAttribute("data-ws-review");
+        const st = btn.getAttribute("data-ws-st");
+        ws.reviewSafetyReport(id, st, "Reviewed in Admin Control Centre.");
+        logAction(user.email, "Safety Report " + st, "Women Safety report " + id + " marked " + st + ".");
+        auth.showToast("Safety report " + id + " marked " + st + ".", "success");
+        renderWomenSafetyAdmin();
+        renderQueues();
+      });
+
+      document.getElementById("wsAddZoneForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const title = document.getElementById("wzTitle").value.trim();
+        const area = document.getElementById("wzArea").value.trim();
+        const source = document.getElementById("wzSource").value.trim();
+        const reason = document.getElementById("wzReason").value.trim();
+        if (title.length < 3 || !area || !source || reason.length < 8) {
+          return auth.showToast("Fill in Title, Area, Verified Source, and Factual Reason.", "warning");
+        }
+        const added = ws.addRiskZone({
+          title,
+          area,
+          riskLevel: document.getElementById("wzLevel").value,
+          source,
+          reason
+        });
+        logAction(user.email, "Risk Zone Added", added.title + " (" + added.riskLevel + ", Source: " + source + ")");
+        e.target.reset();
+        auth.showToast("Verified risk zone published to Women Safety map!", "success");
+        renderWomenSafetyAdmin();
+        renderQueues();
+      });
     })();
   </script>
 </body>

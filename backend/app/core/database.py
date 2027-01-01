@@ -57,6 +57,15 @@ async def ensure_indexes() -> None:
 
     await db.notifications.create_index([("user_id", 1), ("is_read", 1), ("created_at", -1)])
 
+    # Women Safety & Offline Location Assistance collections
+    await db.emergency_contacts.create_index("user_id")
+    await db.journey_sessions.create_index([("user_id", 1), ("status", 1)])
+    await db.journey_locations.create_index([("journey_id", 1), ("recorded_at", -1)])
+    await db.risk_zones.create_index([("geo", "2dsphere")], sparse=True)
+    await db.risk_zones.create_index([("verification_status", 1), ("risk_level", 1)])
+    await db.safety_reports.create_index("verification_status")
+    await db.journey_history.create_index([("user_id", 1), ("completed_at", -1)])
+
 
 async def close_client() -> None:
     global _client

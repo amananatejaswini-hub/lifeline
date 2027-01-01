@@ -20,6 +20,7 @@ from app.routers import (
     recovery,
     resources,
     safezones,
+    women_safety,
 )
 
 logger = logging.getLogger(__name__)
@@ -100,6 +101,7 @@ app.include_router(community.router, prefix=prefix)
 app.include_router(recovery.router, prefix=prefix)
 app.include_router(notifications.router, prefix=prefix)
 app.include_router(admin.router, prefix=prefix)
+app.include_router(women_safety.router, prefix=prefix)
 
 
 @app.get("/", tags=["Health"])

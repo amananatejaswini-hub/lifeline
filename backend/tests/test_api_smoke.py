@@ -42,6 +42,9 @@ class LifelineBackendTests(unittest.TestCase):
             "/api/v1/resource-requests/my",
             "/api/v1/admin/overview",
             "/api/v1/admin/pending",
+            "/api/v1/women-safety/contacts",
+            "/api/v1/women-safety/admin/stats",
+            "/api/v1/women-safety/admin/safety-reports",
         ]:
             res = self.client.get(path)
             self.assertEqual(res.status_code, 401, f"Expected 401 for {path}")

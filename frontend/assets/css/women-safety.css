@@ -1,0 +1,314 @@
+/* ==========================================================================
+   LIFELINE Women Safety & Offline Location Assistance Stylesheet
+   Palette: Navy blue, white, purple/pink safety accents, red (critical),
+            orange (caution), green (safe arrival / verified).
+   ========================================================================== */
+
+:root {
+  --ws-purple-700: #6D28D9;
+  --ws-purple-600: #7C3AED;
+  --ws-purple-100: #EDE9FE;
+  --ws-purple-50:  #F5F3FF;
+  --ws-pink-600:   #DB2777;
+  --ws-pink-100:   #FCE7F3;
+  --ws-pink-50:    #FDF2F8;
+}
+
+.ws-hero {
+  background: linear-gradient(135deg, #061325 0%, #1E1B4B 52%, #6D28D9 100%);
+  color: var(--white);
+  padding: var(--space-10) 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.ws-hero h1 {
+  margin: 0.35rem 0 0.4rem;
+  font-size: clamp(1.75rem, 3vw, 2.45rem);
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+}
+
+.ws-hero p {
+  margin: 0;
+  max-width: 66ch;
+  color: #E9D5FF;
+  font-size: var(--text-base);
+}
+
+.ws-badge-purple {
+  background: var(--ws-purple-50);
+  color: var(--ws-purple-700);
+  border: 1px solid var(--ws-purple-100);
+}
+
+.ws-badge-pink {
+  background: var(--ws-pink-50);
+  color: var(--ws-pink-600);
+  border: 1px solid var(--ws-pink-100);
+}
+
+.btn-ws {
+  background: linear-gradient(135deg, var(--ws-purple-600), var(--ws-pink-600));
+  color: var(--white);
+  border: none;
+}
+
+.btn-ws:hover {
+  filter: brightness(1.06);
+}
+
+/* Status Telemetry Strip */
+.ws-telemetry-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+}
+
+.ws-stat-card {
+  background: var(--white);
+  border: 1px solid var(--slate-200);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  box-shadow: var(--shadow-sm);
+  border-top: 4px solid var(--ws-purple-600);
+}
+
+.ws-stat-card.ok { border-top-color: var(--green-600); }
+.ws-stat-card.warn { border-top-color: var(--orange-600); }
+.ws-stat-card.crit { border-top-color: var(--red-600); }
+
+.ws-stat-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--slate-500);
+}
+
+.ws-stat-value {
+  font-size: var(--text-2xl);
+  font-weight: 800;
+  color: var(--navy-900);
+  margin: 0.2rem 0;
+}
+
+.ws-stat-note {
+  font-size: var(--text-xs);
+  color: var(--slate-600);
+}
+
+/* Journey Live Banner */
+.ws-journey-banner {
+  background: linear-gradient(135deg, var(--navy-900) 0%, #312E81 100%);
+  color: var(--white);
+  border-radius: var(--radius-xl);
+  padding: var(--space-6);
+  margin-bottom: var(--space-6);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  box-shadow: var(--shadow-md);
+}
+
+.ws-journey-banner.arrived {
+  background: linear-gradient(135deg, #14532D 0%, #15803D 100%);
+}
+
+.ws-journey-banner.alert {
+  background: linear-gradient(135deg, #7F1D1D 0%, #B91C1C 100%);
+}
+
+.ws-journey-banner h2 {
+  margin: 0.35rem 0 0.2rem;
+  font-size: var(--text-2xl);
+}
+
+.ws-journey-banner p {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: rgba(255, 255, 255, 0.88);
+}
+
+/* Battery Bar */
+.ws-battery-shell {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin: var(--space-3) 0;
+}
+
+.ws-battery-track {
+  flex: 1;
+  height: 22px;
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--navy-900);
+  padding: 2px;
+  background: var(--slate-100);
+}
+
+.ws-battery-fill {
+  height: 100%;
+  border-radius: 3px;
+  background: var(--green-600);
+  transition: width 220ms ease, background-color 220ms ease;
+}
+
+.ws-battery-fill.warn { background: var(--orange-600); }
+.ws-battery-fill.crit { background: var(--red-600); }
+
+/* SMS Preview Box */
+.ws-sms-preview {
+  background: var(--navy-950);
+  color: #E2E8F0;
+  font-family: "Cascadia Code", Consolas, "Courier New", monospace;
+  font-size: 0.78rem;
+  line-height: 1.55;
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  white-space: pre-wrap;
+  word-break: break-word;
+  border: 1px solid rgba(196, 181, 253, 0.25);
+}
+
+/* Network Switch Matrix */
+.ws-toggle-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.ws-toggle-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: 0.75rem 0.9rem;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--slate-200);
+  background: var(--white);
+  cursor: pointer;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--navy-900);
+}
+
+.ws-toggle-card.active {
+  border-color: var(--green-600);
+  background: var(--green-50);
+}
+
+.ws-toggle-card.off {
+  border-color: var(--red-600);
+  background: var(--red-50);
+}
+
+/* Risk Map */
+.ws-map-wrap {
+  background: var(--white);
+  border: 1px solid var(--slate-200);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.ws-map-stage {
+  height: 410px;
+  background: #F1F5F9;
+}
+
+.ws-risk-zone-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--radius-full);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.ws-risk-low      { background: var(--green-100);  color: var(--green-700); }
+.ws-risk-moderate { background: var(--blue-100);   color: var(--blue-700); }
+.ws-risk-high     { background: var(--orange-100); color: var(--orange-700); }
+.ws-risk-critical { background: var(--red-100);    color: var(--red-700); }
+
+/* Limitations Box */
+.ws-limits-box {
+  background: var(--slate-50);
+  border: 1px solid var(--slate-200);
+  border-left: 4px solid var(--ws-purple-600);
+  border-radius: var(--radius-md);
+  padding: var(--space-4) var(--space-5);
+  font-size: var(--text-xs);
+  color: var(--slate-700);
+}
+
+.ws-limits-box h3 {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--navy-900);
+}
+
+.ws-limits-box ul {
+  margin: 0;
+  padding-left: 1.2rem;
+  display: grid;
+  gap: 0.28rem;
+}
+
+/* Contact Chip */
+.ws-contact-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  border: 1px solid var(--slate-200);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+  background: var(--white);
+}
+
+.ws-contact-card strong {
+  color: var(--navy-900);
+  font-size: var(--text-sm);
+}
+
+.ws-contact-card p {
+  margin: 0.15rem 0 0;
+  font-size: var(--text-xs);
+  color: var(--slate-600);
+}
+
+.ws-tabs-scroll {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  border-bottom: 1px solid var(--slate-200);
+  margin-bottom: var(--space-5);
+}
+
+.ws-tabs-scroll .tab-btn.active {
+  color: var(--ws-purple-700);
+  border-bottom-color: var(--ws-purple-600);
+}
+
+@media (max-width: 1024px) {
+  .ws-telemetry-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 720px) {
+  .ws-telemetry-grid,
+  .ws-toggle-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ws-map-stage {
+    height: 320px;
+  }
+}
