@@ -84,6 +84,74 @@ class LifelineBackendTests(unittest.TestCase):
         self.assertEqual(statuses[:20], [401] * 20)
         self.assertEqual(statuses[20], 429)
 
+    def test_tampered_and_invalid_jwt_rejected(self):
+        for bad_token in ["not-a-jwt", "a.b.c", create_access_token("u1", "general_user")[:-4] + "XXXX"]:
+            res = self.client.get("/api/v1/auth/me", headers={"Authorization": f"Bearer {bad_token}"})
+            self.assertEqual(res.status_code, 401)
+
+    def test_validation_rejects_bad_payloads(self):
+        # Invalid email & short password must return 422 before hitting DB
+        r1 = self.client.post(
+            "/api/v1/auth/register",
+            json={"full_name": "T", "email": "bad-email", "phone": "123", "password": "short"},
+        )
+        self.assertEqual(r1.status_code, 422)
+
+        # Invalid role escalation rejected by Pydantic Literal
+        r2 = self.client.post(
+            "/api/v1/auth/register",
+            json={
+                "full_name": "Bad Role",
+                "email": "bad@example.com",
+                "phone": "9848000000",
+                "password": "Password@123",
+                "role": "admin",
+            },
+        )
+        self.assertEqual(r2.status_code, 422)
+
+        # Out-of-range GPS coords rejected by Women Safety schema
+        r3 = self.client.post(
+            "/api/v1/women-safety/journeys/fake/locations",
+            json={"lat": 199.0, "lng": 83.0, "battery_pct": 50},
+        )
+        self.assertIn(r3.status_code, (401, 422))
+
+    def test_all_expected_routes_registered(self):
+        paths = {r.path for r in app.routes if hasattr(r, "methods")}
+        required = {
+            "/",
+            "/health",
+            "/api/v1/auth/register",
+            "/api/v1/auth/login",
+            "/api/v1/auth/me",
+            "/api/v1/emergencies/categories",
+            "/api/v1/emergencies/guides",
+            "/api/v1/safe-locations",
+            "/api/v1/resources",
+            "/api/v1/resource-requests",
+            "/api/v1/organisations",
+            "/api/v1/volunteers",
+            "/api/v1/assistance-requests",
+            "/api/v1/recovery/reports",
+            "/api/v1/recovery/requests",
+            "/api/v1/notifications",
+            "/api/v1/admin/overview",
+            "/api/v1/admin/pending",
+            "/api/v1/women-safety/contacts",
+            "/api/v1/women-safety/journeys",
+            "/api/v1/women-safety/risk-zones",
+            "/api/v1/women-safety/safety-reports",
+            "/api/v1/women-safety/offline-sync",
+            "/api/v1/women-safety/admin/stats",
+        }
+        missing = required - paths
+        self.assertEqual(missing, set(), f"Missing routes: {missing}")
+
+    def test_haversine_edge_cases(self):
+        self.assertEqual(haversine_km(17.7, 83.3, 17.7, 83.3), 0.0)
+        self.assertAlmostEqual(haversine_km(0.0, 0.0, 0.0, 1.0), 111.19, delta=0.05)
+
 
 if __name__ == "__main__":
     unittest.main()
