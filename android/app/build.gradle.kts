@@ -11,16 +11,53 @@ android {
         applicationId = "com.lifeline.app"
         minSdk = 24
         targetSdk = 34
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = 2
+        versionName = "1.1.0"
+    }
+
+    flavorDimensions += "smsMode"
+    productFlavors {
+        // Recommended: Play Protect friendly, NO dangerous SEND_SMS permission.
+        // Uses offline GPS + native pre-filled SMS composer to ALL trusted contacts.
+        create("safe") {
+            dimension = "smsMode"
+            applicationIdSuffix = ".safe"
+            resValue("string", "app_name", "LIFELINE")
+            buildConfigField("boolean", "AUTO_SMS_ENABLED", "false")
+        }
+        // Optional research/demo build: includes SEND_SMS for automatic background SMS.
+        // Note: Google Play Protect may warn/block sideloaded APKs declaring SEND_SMS.
+        create("autosms") {
+            dimension = "smsMode"
+            applicationIdSuffix = ".autosms"
+            resValue("string", "app_name", "LIFELINE AutoSMS")
+            buildConfigField("boolean", "AUTO_SMS_ENABLED", "true")
+        }
+    }
+
+    signingConfigs {
+        create("release") {
+            val keystorePath = System.getenv("LIFELINE_KEYSTORE_PATH")
+            if (!keystorePath.isNullOrBlank()) {
+                storeFile = file(keystorePath)
+                storePassword = System.getenv("LIFELINE_KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("LIFELINE_KEY_ALIAS")
+                keyPassword = System.getenv("LIFELINE_KEY_PASSWORD")
+            }
+        }
+    }
+
+    buildFeatures {
+        buildConfig = true
     }
 
     buildTypes {
         release {
             isMinifyEnabled = false
-        }
-        debug {
-            applicationIdSuffix = ""
+            val keystorePath = System.getenv("LIFELINE_KEYSTORE_PATH")
+            if (!keystorePath.isNullOrBlank()) {
+                signingConfig = signingConfigs.getByName("release")
+            }
         }
     }
 

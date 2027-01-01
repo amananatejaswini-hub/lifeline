@@ -16,6 +16,7 @@ import android.content.pm.ServiceInfo
 import android.location.Location
 import android.location.LocationListener
 import android.location.LocationManager
+import android.net.Uri
 import android.os.BatteryManager
 import android.os.Build
 import android.os.Bundle
@@ -30,16 +31,23 @@ import java.util.Date
 import java.util.Locale
 
 /**
- * Persistent Foreground Service keeping safe-journey GPS tracking alive
- * WITHOUT mobile internet, and automatically sending offline cellular SMS
- * with the last known GPS coordinates to ALL trusted contacts when battery
- * drops to the configured low (10%) or critical (5%) thresholds.
+ * Persistent Foreground Service keeping offline satellite GPS tracking alive
+ * WITHOUT mobile internet.
+ *
+ * - In `autosms` flavor (when SEND_SMS is granted): automatically sends offline
+ *   cellular SMS with last known GPS coordinates to ALL trusted contacts at
+ *   10% and 5% battery thresholds.
+ * - In `safe` flavor (Play Protect friendly, zero SEND_SMS permission): posts
+ *   a high-priority notification with a one-tap "Send GPS SMS" button that
+ *   opens Android's native Messages app pre-filled for ALL trusted contacts.
  */
 class LifelineJourneyService : Service() {
 
     companion object {
         const val CHANNEL_ID = "lifeline_journey_channel"
+        const val ALERT_CHANNEL_ID = "lifeline_alert_channel"
         const val NOTIF_ID = 1001
+        const val ALERT_NOTIF_ID = 1002
         const val EXTRA_LABEL = "extra_label"
         const val PREFS_NAME = "lifeline_ws_prefs"
         const val KEY_CONTACTS_JSON = "trusted_contacts_json"
@@ -80,17 +88,17 @@ class LifelineJourneyService : Service() {
 
             if (pct <= 5 && !sent5PctAlert) {
                 sent5PctAlert = true
-                sendOfflineSmsToAllContacts("CRITICAL BATTERY ($pct%) — Final Location Attempt", pct)
+                handleBatteryAlert("CRITICAL BATTERY ($pct%) — Final Location Attempt", pct)
             } else if (pct <= 10 && !sent10PctAlert) {
                 sent10PctAlert = true
-                sendOfflineSmsToAllContacts("LOW BATTERY ($pct%) — Location Update", pct)
+                handleBatteryAlert("LOW BATTERY ($pct%) — Location Update", pct)
             }
         }
     }
 
     override fun onCreate() {
         super.onCreate()
-        createChannel()
+        createChannels()
         registerReceiver(batteryReceiver, IntentFilter(Intent.ACTION_BATTERY_CHANGED))
         startOfflineGpsUpdates()
     }
@@ -128,9 +136,7 @@ class LifelineJourneyService : Service() {
         if (!fine) return
         try {
             locationManager = getSystemService(Context.LOCATION_SERVICE) as LocationManager
-            // Seed immediately from cached GPS fix if available
             locationManager?.getLastKnownLocation(LocationManager.GPS_PROVIDER)?.let { saveLastLocation(it) }
-            // Periodically receive satellite GPS fixes (works with ZERO internet!)
             locationManager?.requestLocationUpdates(
                 LocationManager.GPS_PROVIDER,
                 30_000L,
@@ -151,60 +157,123 @@ class LifelineJourneyService : Service() {
             .apply()
     }
 
-    private fun sendOfflineSmsToAllContacts(statusText: String, batteryPct: Int) {
-        val hasSms = ContextCompat.checkSelfPermission(this, Manifest.permission.SEND_SMS) == PackageManager.PERMISSION_GRANTED
-        if (!hasSms) return
-
+    private fun getSavedPhones(): List<String> {
         val prefs = getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
         val raw = prefs.getString(KEY_CONTACTS_JSON, "[]") ?: "[]"
+        val list = mutableListOf<String>()
+        try {
+            val arr = JSONArray(raw)
+            for (i in 0 until arr.length()) {
+                val phone = arr.getJSONObject(i).optString("phone", "").replace(Regex("[^+0-9]"), "")
+                if (phone.length >= 7) list.add(phone)
+            }
+        } catch (_: Exception) {
+        }
+        return list
+    }
+
+    private fun buildAlertMessage(statusText: String, batteryPct: Int): String {
+        val prefs = getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
         val userName = prefs.getString(KEY_USER_NAME, "Registered User") ?: "Registered User"
-        val lat = prefs.getString(KEY_LAST_LAT, null) ?: return
-        val lng = prefs.getString(KEY_LAST_LNG, null) ?: return
+        val lat = prefs.getString(KEY_LAST_LAT, null)
+        val lng = prefs.getString(KEY_LAST_LNG, null)
         val time = prefs.getString(KEY_LAST_TIME, "Unknown") ?: "Unknown"
 
-        val message = buildString {
+        return buildString {
             appendLine("LIFELINE SAFETY ALERT")
             appendLine("User: $userName")
             appendLine("Status: $statusText")
             appendLine("Battery: $batteryPct%")
-            appendLine("Last Known Location:")
-            appendLine("Latitude: $lat")
-            appendLine("Longitude: $lng")
-            appendLine("Updated: $time")
-            appendLine("Please check on the user.")
-            append("Map: https://www.google.com/maps?q=$lat,$lng")
-        }
-
-        val smsManager: SmsManager = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            getSystemService(SmsManager::class.java)
-        } else {
-            @Suppress("DEPRECATION")
-            SmsManager.getDefault()
-        }
-
-        try {
-            val arr = JSONArray(raw)
-            val parts = smsManager.divideMessage(message)
-            for (i in 0 until arr.length()) {
-                val phone = arr.getJSONObject(i).optString("phone", "").replace(Regex("[^+0-9]"), "")
-                if (phone.length >= 7) {
-                    smsManager.sendMultipartTextMessage(phone, null, parts, null, null)
-                }
+            if (lat != null && lng != null) {
+                appendLine("Last Known Location:")
+                appendLine("Latitude: $lat")
+                appendLine("Longitude: $lng")
+                appendLine("Updated: $time")
+                appendLine("Please check on the user.")
+                append("Map: https://www.google.com/maps?q=$lat,$lng")
+            } else {
+                appendLine("GPS fix unavailable — please check on the user immediately.")
             }
-        } catch (_: Exception) {
         }
     }
 
-    private fun createChannel() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            val channel = NotificationChannel(
-                CHANNEL_ID,
-                getString(R.string.notif_channel_name),
-                NotificationManager.IMPORTANCE_LOW
-            ).apply {
-                description = getString(R.string.notif_channel_desc)
+    private fun handleBatteryAlert(statusText: String, batteryPct: Int) {
+        val phones = getSavedPhones()
+        val message = buildAlertMessage(statusText, batteryPct)
+
+        // If built with `autosms` flavor and SEND_SMS granted, send automatically
+        val hasSms = BuildConfig.AUTO_SMS_ENABLED &&
+            ContextCompat.checkSelfPermission(this, Manifest.permission.SEND_SMS) == PackageManager.PERMISSION_GRANTED
+
+        if (hasSms && phones.isNotEmpty()) {
+            try {
+                val smsManager: SmsManager = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                    getSystemService(SmsManager::class.java)
+                } else {
+                    @Suppress("DEPRECATION")
+                    SmsManager.getDefault()
+                }
+                val parts = smsManager.divideMessage(message)
+                phones.forEach { phone ->
+                    smsManager.sendMultipartTextMessage(phone, null, parts, null, null)
+                }
+            } catch (_: Exception) {
+                postOneTapSmsAlert(statusText, phones, message)
             }
-            getSystemService(NotificationManager::class.java)?.createNotificationChannel(channel)
+            return
+        }
+
+        // Safe mode: high-priority notification with one-tap offline SMS to ALL trusted contacts
+        postOneTapSmsAlert(statusText, phones, message)
+    }
+
+    private fun postOneTapSmsAlert(title: String, phones: List<String>, message: String) {
+        val recipients = phones.joinToString(",")
+        val smsIntent = Intent(Intent.ACTION_SENDTO, Uri.parse("smsto:$recipients")).apply {
+            putExtra("sms_body", message)
+            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        }
+        val smsPending = PendingIntent.getActivity(
+            this,
+            2,
+            smsIntent,
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        )
+
+        val alertNotif = NotificationCompat.Builder(this, ALERT_CHANNEL_ID)
+            .setContentTitle(title)
+            .setContentText("Tap to send offline GPS SMS to your trusted contact(s).")
+            .setSmallIcon(R.drawable.ic_lifeline)
+            .setPriority(NotificationCompat.PRIORITY_HIGH)
+            .setContentIntent(smsPending)
+            .addAction(R.drawable.ic_lifeline, "Send GPS SMS", smsPending)
+            .setAutoCancel(true)
+            .build()
+
+        getSystemService(NotificationManager::class.java)?.notify(ALERT_NOTIF_ID, alertNotif)
+    }
+
+    private fun createChannels() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            val nm = getSystemService(NotificationManager::class.java) ?: return
+            nm.createNotificationChannel(
+                NotificationChannel(
+                    CHANNEL_ID,
+                    getString(R.string.notif_channel_name),
+                    NotificationManager.IMPORTANCE_LOW
+                ).apply {
+                    description = getString(R.string.notif_channel_desc)
+                }
+            )
+            nm.createNotificationChannel(
+                NotificationChannel(
+                    ALERT_CHANNEL_ID,
+                    getString(R.string.alert_channel_name),
+                    NotificationManager.IMPORTANCE_HIGH
+                ).apply {
+                    description = getString(R.string.alert_channel_desc)
+                }
+            )
         }
     }
 

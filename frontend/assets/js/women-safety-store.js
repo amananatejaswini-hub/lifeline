@@ -355,23 +355,39 @@
       note = "Dispatched via online notification channel (simulated FCM + API link).";
     } else if (cellularOn) {
       channel = "cellular_sms";
-      if (window.LIFELINE_NATIVE && typeof window.LIFELINE_NATIVE.sendSms === "function" && contacts.length) {
-        let sentCount = 0;
-        let openedCount = 0;
-        contacts.forEach((c) => {
-          const smsRes = window.LIFELINE_NATIVE.sendSms(c.phone, smsBody);
-          if (smsRes === "sent") sentCount++;
-          else if (smsRes === "composer_opened") openedCount++;
-        });
-        if (sentCount > 0) {
-          deliveryStatus = "sent";
-          note = "Real offline cellular SMS sent via Android SmsManager to " + sentCount + " of " + contacts.length + " trusted contact(s).";
-        } else if (openedCount > 0) {
-          deliveryStatus = "queued";
-          note = "Opened Android SMS app pre-filled with GPS link (grant SEND_SMS permission for automatic background sending).";
-        } else {
-          deliveryStatus = "queued";
-          note = "Native SMS attempt failed; queued locally for retry.";
+      if (window.LIFELINE_NATIVE && contacts.length) {
+        const autoEnabled =
+          typeof window.LIFELINE_NATIVE.isAutoSmsEnabled === "function" &&
+          window.LIFELINE_NATIVE.isAutoSmsEnabled();
+
+        if (autoEnabled && typeof window.LIFELINE_NATIVE.sendSms === "function") {
+          let sentCount = 0;
+          let openedCount = 0;
+          contacts.forEach((c) => {
+            const smsRes = window.LIFELINE_NATIVE.sendSms(c.phone, smsBody);
+            if (smsRes === "sent") sentCount++;
+            else if (smsRes === "composer_opened") openedCount++;
+          });
+          if (sentCount > 0) {
+            deliveryStatus = "sent";
+            note = "Offline cellular SMS sent automatically to " + sentCount + " of " + contacts.length + " trusted contact(s).";
+          } else if (openedCount > 0) {
+            deliveryStatus = "sent";
+            note = "Opened Android Messages pre-filled with GPS link for your trusted contact(s) — tap Send.";
+          } else {
+            deliveryStatus = "queued";
+            note = "Native SMS attempt failed; queued locally for retry.";
+          }
+        } else if (typeof window.LIFELINE_NATIVE.openMultiContactSms === "function") {
+          const phonesCsv = contacts.map((c) => c.phone).join(",");
+          const res = window.LIFELINE_NATIVE.openMultiContactSms(phonesCsv, smsBody);
+          if (res === "composer_opened") {
+            deliveryStatus = "sent";
+            note = "Opened Android Messages pre-filled for ALL " + contacts.length + " trusted contact(s) with offline GPS & Maps link — tap Send.";
+          } else {
+            deliveryStatus = "queued";
+            note = "Could not open Messages app (" + res + "); saved to offline queue.";
+          }
         }
       } else {
         deliveryStatus = "sent";

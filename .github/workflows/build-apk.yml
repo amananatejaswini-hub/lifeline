@@ -50,32 +50,61 @@ jobs:
           mkdir -p android/app/src/main/assets/www
           cp -r frontend/* android/app/src/main/assets/www/
 
-      - name: Build Debug APK (LIFELINE.apk)
+      - name: Generate temporary release signing keystore
+        run: |
+          KEYSTORE_PASS="LifelineRelease2027!"
+          KEYSTORE_FILE="$RUNNER_TEMP/lifeline-release.jks"
+          keytool -genkeypair -v \
+            -keystore "$KEYSTORE_FILE" \
+            -storetype PKCS12 \
+            -alias lifeline \
+            -keyalg RSA \
+            -keysize 2048 \
+            -validity 10000 \
+            -storepass "$KEYSTORE_PASS" \
+            -keypass "$KEYSTORE_PASS" \
+            -dname "CN=LIFELINE, OU=Safety, O=LIFELINE, L=Visakhapatnam, ST=AP, C=IN"
+          echo "LIFELINE_KEYSTORE_PATH=$KEYSTORE_FILE" >> "$GITHUB_ENV"
+          echo "LIFELINE_KEYSTORE_PASSWORD=$KEYSTORE_PASS" >> "$GITHUB_ENV"
+          echo "LIFELINE_KEY_ALIAS=lifeline" >> "$GITHUB_ENV"
+          echo "LIFELINE_KEY_PASSWORD=$KEYSTORE_PASS" >> "$GITHUB_ENV"
+
+      - name: Build signed Release APKs (Safe & AutoSMS)
         working-directory: android
-        run: gradle assembleDebug --no-daemon --stacktrace
+        run: gradle assembleSafeRelease assembleAutosmsRelease --no-daemon --stacktrace
 
-      - name: Rename APK
-        run: cp android/app/build/outputs/apk/debug/app-debug.apk LIFELINE.apk
+      - name: Collect APKs
+        run: |
+          cp android/app/build/outputs/apk/safe/release/app-safe-release.apk LIFELINE-Safe.apk
+          cp android/app/build/outputs/apk/autosms/release/app-autosms-release.apk LIFELINE-AutoSMS.apk
+          ls -lh LIFELINE-Safe.apk LIFELINE-AutoSMS.apk
 
-      - name: Upload APK Artifact
+      - name: Upload APK Artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: LIFELINE-apk
-          path: LIFELINE.apk
+          name: LIFELINE-APKs-v1.1
+          path: |
+            LIFELINE-Safe.apk
+            LIFELINE-AutoSMS.apk
           retention-days: 30
 
-      - name: Publish GitHub Release with LIFELINE.apk
+      - name: Publish GitHub Release v1.1-apk
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0-apk
-          name: LIFELINE Android APK (v1.0)
+          tag_name: v1.1-apk
+          name: LIFELINE Android APKs (v1.1 — Hardened & Safe)
           body: |
-            Installable Android APK for **LIFELINE** (all 21 offline-bundled pages + native Kotlin GPS, Battery Monitor, Foreground Journey Service, and Cellular SMS fallback to all trusted contacts).
+            Two hardened, release-signed APKs built with `WebViewAssetLoader` (HTTPS virtual origin, `usesCleartextTraffic=false`, `allowFileAccess=false`):
 
-            **How to install on Android:**
-            1. Download **LIFELINE.apk** below on your phone.
-            2. Tap the file and allow **"Install unknown apps"** if prompted.
-            3. Grant **Location**, **Notifications**, and (for automatic offline SMS) **SMS** permissions when asked.
-          files: LIFELINE.apk
+            ### 1. `LIFELINE-Safe.apk` (Recommended — No SMS Permission Block)
+            - Contains **all 21 offline pages**, **offline satellite GPS**, **battery monitoring (20% / 10% / 5%)**, **foreground journey service**, and **one-tap offline SMS pre-filled to ALL trusted contacts** via Android's own Messages app.
+            - Does **not** declare the restricted `SEND_SMS` permission, avoiding Play Protect's sensitive-SMS fraud block.
+
+            ### 2. `LIFELINE-AutoSMS.apk` (Optional Demo Build — Automatic Background SMS)
+            - Identical features **plus** `SEND_SMS` for silent background SMS at 10% / 5% battery.
+            - *Note:* Google Play Protect / Android 13+ warns on sideloaded APKs requesting `SEND_SMS`. To install this build manually, allow **Restricted settings** in App Info.
+          files: |
+            LIFELINE-Safe.apk
+            LIFELINE-AutoSMS.apk
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -20,6 +20,7 @@ import android.webkit.GeolocationPermissions
 import android.webkit.JavascriptInterface
 import android.webkit.WebChromeClient
 import android.webkit.WebResourceRequest
+import android.webkit.WebResourceResponse
 import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
@@ -27,22 +28,30 @@ import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
+import androidx.webkit.WebViewAssetLoader
 import org.json.JSONObject
 
 /**
- * LIFELINE Android App Shell.
- * Bundles the offline HTML/CSS/JS platform inside assets/www/ and exposes
- * real native hardware hooks (GPS, Battery, Connectivity, Cellular SMS,
- * and Foreground Journey Service) via `window.LIFELINE_NATIVE`.
+ * LIFELINE Hardened Android Shell.
+ * - Uses WebViewAssetLoader (virtual HTTPS origin, zero file:// exposure).
+ * - Uses real offline satellite GPS + real battery & connectivity checks.
+ * - `safe` build: zero dangerous SEND_SMS permission; opens Android's native
+ *   Messages app pre-filled with ALL trusted contacts + GPS + Maps link.
+ * - `autosms` build: uses SmsManager when SEND_SMS is granted.
  */
 class MainActivity : AppCompatActivity() {
 
     private lateinit var webView: WebView
+    private lateinit var assetLoader: WebViewAssetLoader
     private val permRequestCode = 7001
 
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        assetLoader = WebViewAssetLoader.Builder()
+            .addPathHandler("/assets/", WebViewAssetLoader.AssetsPathHandler(this))
+            .build()
 
         webView = WebView(this)
         setContentView(webView)
@@ -51,23 +60,36 @@ class MainActivity : AppCompatActivity() {
         settings.javaScriptEnabled = true
         settings.domStorageEnabled = true
         settings.databaseEnabled = true
-        settings.allowFileAccess = true
-        settings.allowContentAccess = true
+        settings.allowFileAccess = false
+        settings.allowContentAccess = false
         settings.setGeolocationEnabled(true)
         settings.loadWithOverviewMode = true
         settings.useWideViewPort = true
         settings.builtInZoomControls = false
+        settings.mixedContentMode = WebSettings.MIXED_CONTENT_NEVER_ALLOW
 
         webView.addJavascriptInterface(LifelineNativeBridge(this), "LIFELINE_NATIVE")
 
         webView.webViewClient = object : WebViewClient() {
+            override fun shouldInterceptRequest(
+                view: WebView?,
+                request: WebResourceRequest?
+            ): WebResourceResponse? {
+                val uri = request?.url ?: return null
+                return assetLoader.shouldInterceptRequest(uri)
+            }
+
             override fun shouldOverrideUrlLoading(
                 view: WebView?,
                 request: WebResourceRequest?
             ): Boolean {
                 val url = request?.url ?: return false
                 val scheme = url.scheme ?: return false
-                return if (scheme == "http" || scheme == "https" || scheme == "tel" || scheme == "mailto" || scheme == "sms") {
+                val host = url.host ?: ""
+                // Keep bundled app assets inside WebView
+                if (host == "appassets.androidplatform.net") return false
+
+                return if (scheme == "https" || scheme == "http" || scheme == "tel" || scheme == "mailto" || scheme == "sms" || scheme == "smsto") {
                     try {
                         startActivity(Intent(Intent.ACTION_VIEW, url))
                     } catch (_: Exception) {
@@ -101,8 +123,8 @@ class MainActivity : AppCompatActivity() {
             }
         })
 
-        // Open LIFELINE offline bundle immediately (zero internet required)
-        webView.loadUrl("file:///android_asset/www/index.html")
+        // Serve bundled LIFELINE offline over hardened virtual HTTPS origin
+        webView.loadUrl("https://appassets.androidplatform.net/assets/www/index.html")
     }
 
     private fun hasLocationPermission(): Boolean {
@@ -118,9 +140,11 @@ class MainActivity : AppCompatActivity() {
     private fun requestEssentialPermissions() {
         val perms = mutableListOf(
             Manifest.permission.ACCESS_FINE_LOCATION,
-            Manifest.permission.ACCESS_COARSE_LOCATION,
-            Manifest.permission.SEND_SMS
+            Manifest.permission.ACCESS_COARSE_LOCATION
         )
+        if (BuildConfig.AUTO_SMS_ENABLED) {
+            perms.add(Manifest.permission.SEND_SMS)
+        }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             perms.add(Manifest.permission.POST_NOTIFICATIONS)
         }
@@ -136,6 +160,9 @@ class MainActivity : AppCompatActivity() {
 
         @JavascriptInterface
         fun isNativeApp(): Boolean = true
+
+        @JavascriptInterface
+        fun isAutoSmsEnabled(): Boolean = BuildConfig.AUTO_SMS_ENABLED
 
         @JavascriptInterface
         fun getBatteryPercent(): Int {
@@ -220,11 +247,9 @@ class MainActivity : AppCompatActivity() {
             val cleanPhone = phone.replace(Regex("[^+0-9]"), "")
             if (cleanPhone.isEmpty()) return "invalid_phone"
 
-            val hasSmsPerm = ContextCompat.checkSelfPermission(
-                ctx, Manifest.permission.SEND_SMS
-            ) == PackageManager.PERMISSION_GRANTED
-
-            if (hasSmsPerm) {
+            if (BuildConfig.AUTO_SMS_ENABLED &&
+                ContextCompat.checkSelfPermission(ctx, Manifest.permission.SEND_SMS) == PackageManager.PERMISSION_GRANTED
+            ) {
                 return try {
                     val smsManager: SmsManager = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                         ctx.getSystemService(SmsManager::class.java)
@@ -242,9 +267,20 @@ class MainActivity : AppCompatActivity() {
             return openSmsComposer(cleanPhone, message)
         }
 
-        private fun openSmsComposer(phone: String, message: String): String {
+        @JavascriptInterface
+        fun openMultiContactSms(phonesCsv: String, message: String): String {
+            val cleaned = phonesCsv
+                .split(",")
+                .map { it.replace(Regex("[^+0-9]"), "") }
+                .filter { it.length >= 7 }
+                .joinToString(",")
+            if (cleaned.isEmpty()) return "invalid_phone"
+            return openSmsComposer(cleaned, message)
+        }
+
+        private fun openSmsComposer(recipients: String, message: String): String {
             return try {
-                val intent = Intent(Intent.ACTION_SENDTO, Uri.parse("smsto:$phone")).apply {
+                val intent = Intent(Intent.ACTION_SENDTO, Uri.parse("smsto:$recipients")).apply {
                     putExtra("sms_body", message)
                     addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                 }
