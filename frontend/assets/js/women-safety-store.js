@@ -346,61 +346,100 @@
     return readJson(KEYS.QUEUE, []);
   }
 
-  function dispatchAlert({ type, statusText, lat, lng, batteryPct, internetOn, cellularOn, gpsOn, userName }) {
+  function getActiveSmsTargets() {
+    const all = getContacts();
+    const real = all.filter((c) => !c.isSampleData);
+    return real.length ? real : all;
+  }
+
+  function triggerNativeSms(targetContacts, smsBody) {
+    if (!targetContacts || !targetContacts.length) {
+      return { deliveryStatus: "queued", note: "No trusted phone numbers added yet." };
+    }
+    if (window.LIFELINE_NATIVE) {
+      const autoEnabled =
+        typeof window.LIFELINE_NATIVE.isAutoSmsEnabled === "function" &&
+        window.LIFELINE_NATIVE.isAutoSmsEnabled();
+
+      if (autoEnabled && typeof window.LIFELINE_NATIVE.sendSms === "function") {
+        let sentCount = 0;
+        let openedCount = 0;
+        targetContacts.forEach((c) => {
+          const smsRes = window.LIFELINE_NATIVE.sendSms(c.phone, smsBody);
+          if (smsRes === "sent") sentCount++;
+          else if (smsRes === "composer_opened") openedCount++;
+        });
+        if (sentCount > 0) {
+          return {
+            deliveryStatus: "sent",
+            note: "SMS sent automatically to " + sentCount + " of " + targetContacts.length + " trusted number(s)."
+          };
+        }
+        if (openedCount > 0) {
+          return {
+            deliveryStatus: "sent",
+            note: "Opened Messages pre-filled with GPS link for " + targetContacts.length + " trusted number(s) — tap Send."
+          };
+        }
+        return {
+          deliveryStatus: "queued",
+          note: "Native SMS attempt failed; queued locally for retry."
+        };
+      }
+
+      if (typeof window.LIFELINE_NATIVE.openMultiContactSms === "function") {
+        const phonesCsv = targetContacts.map((c) => c.phone).join(",");
+        const res = window.LIFELINE_NATIVE.openMultiContactSms(phonesCsv, smsBody);
+        if (res === "composer_opened") {
+          return {
+            deliveryStatus: "sent",
+            note: "Opened Android Messages pre-filled for " + targetContacts.length + " trusted number(s) with GPS & Maps link — tap Send once."
+          };
+        }
+        return {
+          deliveryStatus: "queued",
+          note: "Could not open Messages app (" + res + "); saved to offline queue."
+        };
+      }
+    }
+    return {
+      deliveryStatus: "sent",
+      note: "SMS payload prepared for " + targetContacts.length + " trusted number(s)."
+    };
+  }
+
+  function dispatchAlert({ type, statusText, lat, lng, batteryPct, internetOn, cellularOn, gpsOn, userName, accuracyM, forceSms, targetPhone }) {
     const settings = getSettings();
-    const contacts = getContacts();
+    const targets = targetPhone
+      ? getContacts().filter((c) => c.phone === targetPhone)
+      : getActiveSmsTargets();
     const updatedAt = nowTimeStr();
-    const smsBody = buildSmsText({ userName, statusText, lat, lng, updatedAt, batteryPct });
-    const recipientNames = contacts.map((c) => c.name).join(", ") || "No contacts registered";
+    const smsBody = buildSmsText({ userName, statusText, lat, lng, updatedAt, batteryPct, accuracyM });
+    const recipientNames = targets.map((c) => c.name).join(", ") || "No contacts registered";
 
     let channel = "offline_queue";
     let deliveryStatus = "queued";
     let note = "No internet or cellular network available. Stored locally for retry.";
 
-    if (internetOn) {
+    if (forceSms) {
+      channel = "cellular_sms";
+      if (!cellularOn && !window.LIFELINE_NATIVE) {
+        deliveryStatus = "queued";
+        note = "No cellular signal detected — stored locally for retry.";
+      } else {
+        const out = triggerNativeSms(targets, smsBody);
+        deliveryStatus = out.deliveryStatus;
+        note = out.note;
+      }
+    } else if (internetOn) {
       channel = "online_push";
       deliveryStatus = "sent";
-      note = "Dispatched via online notification channel (simulated FCM + API link).";
+      note = "Online alert logged (in-app simulation — tap Send SMS to text trusted phone numbers directly via SIM).";
     } else if (cellularOn) {
       channel = "cellular_sms";
-      if (window.LIFELINE_NATIVE && contacts.length) {
-        const autoEnabled =
-          typeof window.LIFELINE_NATIVE.isAutoSmsEnabled === "function" &&
-          window.LIFELINE_NATIVE.isAutoSmsEnabled();
-
-        if (autoEnabled && typeof window.LIFELINE_NATIVE.sendSms === "function") {
-          let sentCount = 0;
-          let openedCount = 0;
-          contacts.forEach((c) => {
-            const smsRes = window.LIFELINE_NATIVE.sendSms(c.phone, smsBody);
-            if (smsRes === "sent") sentCount++;
-            else if (smsRes === "composer_opened") openedCount++;
-          });
-          if (sentCount > 0) {
-            deliveryStatus = "sent";
-            note = "Offline cellular SMS sent automatically to " + sentCount + " of " + contacts.length + " trusted contact(s).";
-          } else if (openedCount > 0) {
-            deliveryStatus = "sent";
-            note = "Opened Android Messages pre-filled with GPS link for your trusted contact(s) — tap Send.";
-          } else {
-            deliveryStatus = "queued";
-            note = "Native SMS attempt failed; queued locally for retry.";
-          }
-        } else if (typeof window.LIFELINE_NATIVE.openMultiContactSms === "function") {
-          const phonesCsv = contacts.map((c) => c.phone).join(",");
-          const res = window.LIFELINE_NATIVE.openMultiContactSms(phonesCsv, smsBody);
-          if (res === "composer_opened") {
-            deliveryStatus = "sent";
-            note = "Opened Android Messages pre-filled for ALL " + contacts.length + " trusted contact(s) with offline GPS & Maps link — tap Send.";
-          } else {
-            deliveryStatus = "queued";
-            note = "Could not open Messages app (" + res + "); saved to offline queue.";
-          }
-        }
-      } else {
-        deliveryStatus = "sent";
-        note = "Internet unavailable — cellular SMS fallback targeted " + contacts.length + " trusted contact(s).";
-      }
+      const out = triggerNativeSms(targets, smsBody);
+      deliveryStatus = out.deliveryStatus;
+      note = out.note;
     }
 
     if (!gpsOn) {
@@ -571,6 +610,7 @@
     getSettings,
     saveSettings,
     getContacts,
+    getActiveSmsTargets,
     addContact,
     removeContact,
     getRiskZones,

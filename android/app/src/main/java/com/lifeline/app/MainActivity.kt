@@ -322,26 +322,42 @@ class MainActivity : AppCompatActivity() {
 
         @JavascriptInterface
         fun openMultiContactSms(phonesCsv: String, message: String): String {
+            val sep = if (Build.MANUFACTURER.equals("samsung", ignoreCase = true)) ";" else ","
             val cleaned = phonesCsv
-                .split(",")
+                .split(",", ";")
                 .map { it.replace(Regex("[^+0-9]"), "") }
                 .filter { it.length >= 7 }
-                .joinToString(",")
+                .distinct()
+                .joinToString(sep)
             if (cleaned.isEmpty()) return "invalid_phone"
             return openSmsComposer(cleaned, message)
         }
 
         private fun openSmsComposer(recipients: String, message: String): String {
-            return try {
-                val intent = Intent(Intent.ACTION_SENDTO, Uri.parse("smsto:$recipients")).apply {
+            val attempts = listOf(
+                Intent(Intent.ACTION_SENDTO, Uri.parse("smsto:$recipients")).apply {
+                    putExtra("sms_body", message)
+                    putExtra("address", recipients)
+                    addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                },
+                Intent(Intent.ACTION_SENDTO, Uri.parse("sms:$recipients")).apply {
+                    putExtra("sms_body", message)
+                    putExtra("address", recipients)
+                    addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                },
+                Intent(Intent.ACTION_VIEW, Uri.parse("smsto:$recipients")).apply {
                     putExtra("sms_body", message)
                     addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                 }
-                ctx.startActivity(intent)
-                "composer_opened"
-            } catch (_: Exception) {
-                "failed"
+            )
+            for (intent in attempts) {
+                try {
+                    ctx.startActivity(intent)
+                    return "composer_opened"
+                } catch (_: Exception) {
+                }
             }
+            return "no_sms_app"
         }
 
         @JavascriptInterface

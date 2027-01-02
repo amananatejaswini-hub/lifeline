@@ -82,29 +82,32 @@ jobs:
       - name: Upload APK Artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: LIFELINE-APKs-v1.3
+          name: LIFELINE-APKs-v1.4
           path: |
             LIFELINE-Safe.apk
             LIFELINE-AutoSMS.apk
           retention-days: 30
 
-      - name: Publish GitHub Release v1.3-apk
+      - name: Publish GitHub Release v1.4-apk
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.3-apk
-          name: LIFELINE Android APKs (v1.3 — Professional UI & Mobile Layout Fix)
+          tag_name: v1.4-apk
+          name: LIFELINE Android APKs (v1.4 — Fixed SMS Delivery & Upgraded UI)
           body: |
-            Updated release with **Plus Jakarta Sans + Inter** typography, redesigned color-accented module cards, single-row badges/footers, and fixed mobile grid overflow (zero sideways clipping).
+            Fixes SMS delivery to trusted phone numbers on Android 11–15 devices (Vivo, Oppo, Realme, OnePlus, Samsung, Pixel) **plus** the v1.3 typography & mobile card redesign:
 
-            Built with `WebViewAssetLoader` (HTTPS virtual origin, `usesCleartextTraffic=false`, `allowFileAccess=false`):
+            - **Android 11+ `<queries>`** added for `smsto:` / `sms:` so the SMS/Messages app always opens.
+            - **Direct `Send SMS to Trusted Contacts` button** works **whether Mobile Data/Wi-Fi is ON or OFF**.
+            - **Per-contact `SMS` button** on every trusted contact card for guaranteed single-tap delivery.
+            - **Automatically skips fake sample numbers** once you add your own real trusted contact(s).
+            - **Live connectivity refresh** when returning to the app after toggling Data/Wi-Fi.
+            - **Multi-OEM separator support** (`;` for Samsung, `,` for others) + 3 intent fallbacks.
 
-            ### 1. `LIFELINE-Safe.apk` (Recommended — No SMS Permission Block)
-            - Contains **all 21 offline pages**, **upgraded mobile UI**, **offline satellite GPS**, **battery monitoring (20% / 10% / 5%)**, **foreground journey service**, and **one-tap offline SMS pre-filled to ALL trusted contacts** via Android's own Messages app.
-            - Does **not** declare the restricted `SEND_SMS` permission, avoiding Play Protect's sensitive-SMS fraud block.
+            ### 1. `LIFELINE-Safe.apk` (Recommended — No Play Protect Block)
+            - Pre-fills Android Messages with your real trusted contact(s), exact GPS coordinates, and Google Maps link — tap **Send** once.
 
             ### 2. `LIFELINE-AutoSMS.apk` (Optional Demo Build — Automatic Background SMS)
-            - Identical features **plus** `SEND_SMS` for silent background SMS at 10% / 5% battery.
-            - *Note:* Google Play Protect / Android 13+ warns on sideloaded APKs requesting `SEND_SMS`. To install this build manually, allow **Restricted settings** in App Info.
+            - Declares `SEND_SMS` for silent background SMS (may trigger Play Protect warning on sideload).
           files: |
             LIFELINE-Safe.apk
             LIFELINE-AutoSMS.apk

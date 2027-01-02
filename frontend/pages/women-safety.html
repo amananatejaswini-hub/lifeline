@@ -371,8 +371,9 @@
               <pre class="ws-sms-preview" id="smsPreviewBox"></pre>
 
               <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:0.9rem;">
-                <button type="button" class="btn btn-ws btn-sm" id="btnTestAlert">Send Test Safety Alert</button>
-                <button type="button" class="btn btn-outline btn-sm" id="btnRetryQueue">Retry Offline Queue (<span id="queueCount">0</span>)</button>
+                <button type="button" class="btn btn-ws btn-sm" id="btnSendSmsNow">Send SMS to Trusted Contacts</button>
+                <button type="button" class="btn btn-primary btn-sm" id="btnTestAlert">Test Alert Engine</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btnRetryQueue">Retry Queue (<span id="queueCount">0</span>)</button>
                 <button type="button" class="btn btn-outline btn-sm" id="btnCopySms">Copy SMS Text</button>
               </div>
             </div>
@@ -394,9 +395,11 @@
         <div data-wpanel="contacts" hidden style="display:grid;gap:1.5rem;">
           <div class="split-2" style="align-items:start;">
             <div class="panel">
-              <div class="panel-header">
+              <div class="panel-header" style="flex-wrap:wrap;gap:0.5rem;">
                 <h2 class="panel-title">Emergency Contacts</h2>
+                <button type="button" class="btn btn-ws btn-sm" id="btnSendSmsFromContacts">Send GPS SMS</button>
               </div>
+              <p style="margin:0 0 0.75rem;font-size:var(--text-xs);color:var(--slate-600);">Once you add your own real phone number(s), alerts automatically skip the demo sample contacts.</p>
               <div id="contactsList" style="display:grid;gap:0.65rem;margin-bottom:1.1rem;"></div>
               <form id="addContactForm" style="border-top:1px solid var(--slate-200);padding-top:1rem;">
                 <h3 style="margin:0 0 0.65rem;font-size:var(--text-sm);color:var(--navy-900);">Add Trusted Contact</h3>
@@ -494,7 +497,8 @@
 
       // Automatically sync real hardware telemetry when running inside LIFELINE.apk
       const nativeApp = window.LIFELINE_NATIVE || null;
-      if (nativeApp) {
+      function syncNativeTelemetry() {
+        if (!nativeApp) return;
         try {
           const realBat = nativeApp.getBatteryPercent();
           if (realBat >= 0) device.battery = realBat;
@@ -504,6 +508,11 @@
           if (typeof conn.gpsEnabled === "boolean") device.gpsOn = conn.gpsEnabled;
         } catch (_e) {}
       }
+      syncNativeTelemetry();
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) { syncNativeTelemetry(); renderAll(); }
+      });
+      window.addEventListener("focus", () => { syncNativeTelemetry(); renderAll(); });
 
       const user = auth.getCurrentUser();
       const userName = (user && user.fullName) || "Registered User";
@@ -783,10 +792,13 @@
           ? contacts.map((c) => `
               <div class="ws-contact-card">
                 <div>
-                  <strong>${auth.escapeHtml(c.name)} ${c.isPrimary ? '<span class="badge ws-badge-pink">Primary</span>' : ""}</strong>
+                  <strong>${auth.escapeHtml(c.name)} ${c.isPrimary ? '<span class="badge ws-badge-pink">Primary</span>' : ""} ${c.isSampleData ? '<span class="sample-tag">Sample</span>' : ""}</strong>
                   <p>${auth.escapeHtml(c.relation)} · ${auth.escapeHtml(c.phone)}</p>
                 </div>
-                <button type="button" class="btn btn-outline btn-sm" data-del-contact="${auth.escapeHtml(c.id)}">Remove</button>
+                <div style="display:flex;gap:0.4rem;flex-shrink:0;">
+                  <button type="button" class="btn btn-ws btn-sm" data-sms-contact="${auth.escapeHtml(c.phone)}">SMS</button>
+                  <button type="button" class="btn btn-outline btn-sm" data-del-contact="${auth.escapeHtml(c.id)}">Remove</button>
+                </div>
               </div>`).join("")
           : '<p style="margin:0;font-size:var(--text-sm);color:var(--slate-500);">Add at least one trusted emergency contact.</p>';
 
@@ -1019,13 +1031,53 @@
         });
       });
 
-      document.getElementById("btnTestAlert").addEventListener("click", () => {
+      function sendRealSms(targetPhone) {
+        syncNativeTelemetry();
         const cur = currentCoords();
+        const activeJ = ws.getActiveJourney();
+        const targets = targetPhone
+          ? ws.getContacts().filter((c) => c.phone === targetPhone)
+          : ws.getActiveSmsTargets();
+        if (!targets.length) {
+          auth.showToast("Add a trusted phone number in Contacts first.", "warning");
+          switchTab("contacts");
+          return;
+        }
+        const entry = ws.dispatchAlert({
+          type: "manual_sms",
+          statusText: "LIFELINE Location Alert",
+          lat: cur.lat,
+          lng: cur.lng,
+          accuracyM: activeJ ? activeJ.accuracyM : null,
+          batteryPct: device.battery,
+          internetOn: device.internetOn,
+          cellularOn: device.cellularOn,
+          gpsOn: device.gpsOn,
+          userName,
+          forceSms: true,
+          targetPhone: targetPhone || null
+        });
+        if (!nativeApp) {
+          const phones = targets.map((c) => c.phone.replace(/[^+0-9]/g, "")).join(",");
+          window.location.href = "sms:" + phones + "?body=" + encodeURIComponent(entry.smsBody);
+        }
+        auth.showToast(entry.note, entry.deliveryStatus === "queued" ? "warning" : "success");
+        renderAll();
+      }
+
+      document.getElementById("btnSendSmsNow").addEventListener("click", () => sendRealSms(null));
+      document.getElementById("btnSendSmsFromContacts").addEventListener("click", () => sendRealSms(null));
+
+      document.getElementById("btnTestAlert").addEventListener("click", () => {
+        syncNativeTelemetry();
+        const cur = currentCoords();
+        const activeJ = ws.getActiveJourney();
         const entry = ws.dispatchAlert({
           type: "manual_test",
           statusText: "Journey Safety Alert (Test)",
           lat: cur.lat,
           lng: cur.lng,
+          accuracyM: activeJ ? activeJ.accuracyM : null,
           batteryPct: device.battery,
           internetOn: device.internetOn,
           cellularOn: device.cellularOn,
@@ -1087,6 +1139,11 @@
       });
 
       document.getElementById("contactsList").addEventListener("click", (e) => {
+        const smsBtn = e.target.closest("[data-sms-contact]");
+        if (smsBtn) {
+          sendRealSms(smsBtn.getAttribute("data-sms-contact"));
+          return;
+        }
         const del = e.target.closest("[data-del-contact]");
         if (!del) return;
         ws.removeContact(del.getAttribute("data-del-contact"));

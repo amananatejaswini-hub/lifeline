@@ -160,16 +160,21 @@ class LifelineJourneyService : Service() {
     private fun getSavedPhones(): List<String> {
         val prefs = getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
         val raw = prefs.getString(KEY_CONTACTS_JSON, "[]") ?: "[]"
-        val list = mutableListOf<String>()
+        val realList = mutableListOf<String>()
+        val allList = mutableListOf<String>()
         try {
             val arr = JSONArray(raw)
             for (i in 0 until arr.length()) {
-                val phone = arr.getJSONObject(i).optString("phone", "").replace(Regex("[^+0-9]"), "")
-                if (phone.length >= 7) list.add(phone)
+                val obj = arr.getJSONObject(i)
+                val phone = obj.optString("phone", "").replace(Regex("[^+0-9]"), "")
+                if (phone.length >= 7) {
+                    allList.add(phone)
+                    if (!obj.optBoolean("isSampleData", false)) realList.add(phone)
+                }
             }
         } catch (_: Exception) {
         }
-        return list
+        return if (realList.isNotEmpty()) realList.distinct() else allList.distinct()
     }
 
     private fun buildAlertMessage(statusText: String, batteryPct: Int): String {
@@ -228,9 +233,11 @@ class LifelineJourneyService : Service() {
     }
 
     private fun postOneTapSmsAlert(title: String, phones: List<String>, message: String) {
-        val recipients = phones.joinToString(",")
+        val sep = if (Build.MANUFACTURER.equals("samsung", ignoreCase = true)) ";" else ","
+        val recipients = phones.joinToString(sep)
         val smsIntent = Intent(Intent.ACTION_SENDTO, Uri.parse("smsto:$recipients")).apply {
             putExtra("sms_body", message)
+            putExtra("address", recipients)
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         }
         val smsPending = PendingIntent.getActivity(
