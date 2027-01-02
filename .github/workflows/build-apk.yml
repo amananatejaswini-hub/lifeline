@@ -82,22 +82,24 @@ jobs:
       - name: Upload APK Artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: LIFELINE-APKs-v1.1
+          name: LIFELINE-APKs-v1.3
           path: |
             LIFELINE-Safe.apk
             LIFELINE-AutoSMS.apk
           retention-days: 30
 
-      - name: Publish GitHub Release v1.2-apk
+      - name: Publish GitHub Release v1.3-apk
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.2-apk
-          name: LIFELINE Android APKs (v1.2 — Accuracy & Hardened Safe Release)
+          tag_name: v1.3-apk
+          name: LIFELINE Android APKs (v1.3 — Professional UI & Mobile Layout Fix)
           body: |
-            Two hardened, release-signed APKs built with `WebViewAssetLoader` (HTTPS virtual origin, `usesCleartextTraffic=false`, `allowFileAccess=false`):
+            Updated release with **Plus Jakarta Sans + Inter** typography, redesigned color-accented module cards, single-row badges/footers, and fixed mobile grid overflow (zero sideways clipping).
+
+            Built with `WebViewAssetLoader` (HTTPS virtual origin, `usesCleartextTraffic=false`, `allowFileAccess=false`):
 
             ### 1. `LIFELINE-Safe.apk` (Recommended — No SMS Permission Block)
-            - Contains **all 21 offline pages**, **offline satellite GPS**, **battery monitoring (20% / 10% / 5%)**, **foreground journey service**, and **one-tap offline SMS pre-filled to ALL trusted contacts** via Android's own Messages app.
+            - Contains **all 21 offline pages**, **upgraded mobile UI**, **offline satellite GPS**, **battery monitoring (20% / 10% / 5%)**, **foreground journey service**, and **one-tap offline SMS pre-filled to ALL trusted contacts** via Android's own Messages app.
             - Does **not** declare the restricted `SEND_SMS` permission, avoiding Play Protect's sensitive-SMS fraud block.
 
             ### 2. `LIFELINE-AutoSMS.apk` (Optional Demo Build — Automatic Background SMS)

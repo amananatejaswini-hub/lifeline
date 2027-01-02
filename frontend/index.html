@@ -8,6 +8,12 @@
     name="description"
     content="LIFELINE is a unified emergency preparedness, safe-zone discovery, resource management, community assistance, and recovery platform."
   />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
   <link rel="stylesheet" href="assets/css/variables.css" />
   <link rel="stylesheet" href="assets/css/style.css" />
   <link rel="stylesheet" href="assets/css/app.css" />
@@ -346,15 +352,15 @@
               <li>Preparedness checklists &amp; awareness quizzes</li>
             </ul>
             <div class="module-card-footer">
-              <span style="font-size:0.75rem;color:#86EFAC;font-weight:700;">Live · Phase 3</span>
+              <span class="module-status module-status-light">Active · 10 Hazards</span>
               <a href="pages/emergency-intelligence.html" class="btn btn-white btn-sm">
-                Open Module 1
+                Open Module 1 &rarr;
               </a>
             </div>
           </article>
 
           <!-- Module 2 -->
-          <article class="module-card">
+          <article class="module-card module-accent-blue">
             <div class="module-card-top">
               <div class="module-icon blue" aria-hidden="true">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -374,15 +380,15 @@
               <li>Official road closures &amp; hazard zones</li>
             </ul>
             <div class="module-card-footer">
-              <span style="font-size:0.75rem;color:var(--green-700);font-weight:700;">Live · Phase 4</span>
+              <span class="module-status">Active · Verified Map</span>
               <a href="pages/safe-zones.html" class="btn btn-primary btn-sm">
-                Open Module 2
+                Open Module 2 &rarr;
               </a>
             </div>
           </article>
 
           <!-- Module 3 -->
-          <article class="module-card">
+          <article class="module-card module-accent-orange">
             <div class="module-card-top">
               <div class="module-icon orange" aria-hidden="true">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -403,15 +409,15 @@
               <li>Provider inventory &amp; priority matching</li>
             </ul>
             <div class="module-card-footer">
-              <span style="font-size:0.75rem;color:var(--green-700);font-weight:700;">Live · Phase 5</span>
+              <span class="module-status">Active · 7 Supplies</span>
               <a href="pages/resources.html" class="btn btn-primary btn-sm">
-                Open Module 3
+                Open Module 3 &rarr;
               </a>
             </div>
           </article>
 
           <!-- Module 4 -->
-          <article class="module-card">
+          <article class="module-card module-accent-red">
             <div class="module-card-top">
               <div class="module-icon red" aria-hidden="true">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -433,15 +439,15 @@
               <li>Food, clothing &amp; medicine donations</li>
             </ul>
             <div class="module-card-footer">
-              <span style="font-size:0.75rem;color:var(--green-700);font-weight:700;">Live · Phase 6</span>
+              <span class="module-status">Active · Privacy-First</span>
               <a href="pages/community.html" class="btn btn-primary btn-sm">
-                Open Module 4
+                Open Module 4 &rarr;
               </a>
             </div>
           </article>
 
           <!-- Module 5 -->
-          <article class="module-card">
+          <article class="module-card module-accent-green">
             <div class="module-card-top">
               <div class="module-icon green" aria-hidden="true">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -461,38 +467,38 @@
               <li>Photo-backed damage &amp; loss reports</li>
             </ul>
             <div class="module-card-footer">
-              <span style="font-size:0.75rem;color:var(--green-700);font-weight:700;">Live · Phase 7</span>
+              <span class="module-status">Active · Relief Guides</span>
               <a href="pages/recovery.html" class="btn btn-primary btn-sm">
-                Open Module 5
+                Open Module 5 &rarr;
               </a>
             </div>
           </article>
 
           <!-- Module 6: Women Safety & Offline Location Assistance -->
-          <article class="module-card" style="grid-column:span 3;background:linear-gradient(135deg,#1E1B4B 0%,#4C1D95 60%,#9D174D 100%);color:#FFFFFF;border-color:#6D28D9;">
+          <article class="module-card module-card-safety">
             <div class="module-card-top">
-              <div class="module-icon" style="background:rgba(255,255,255,0.16);color:#FBCFE8;" aria-hidden="true">
+              <div class="module-icon" aria-hidden="true">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
                   <circle cx="12" cy="11" r="3" />
                 </svg>
               </div>
-              <span class="badge" style="background:rgba(251,207,232,0.2);color:#FBCFE8;border:1px solid rgba(251,207,232,0.4);">New · Module 6 · Battery &amp; Offline-Aware</span>
+              <span class="badge module-badge-safety">Module 6 · Offline &amp; Battery-Aware</span>
             </div>
-            <h3 style="color:#FFFFFF;">Women Safety &amp; Offline Location Assistance</h3>
-            <p style="color:#F3E8FF;max-width:72ch;">
+            <h3>Women Safety &amp; Offline Location Assistance</h3>
+            <p>
               Proactive safe journey monitoring for late-night and solo travel — combining verified high-risk area warnings, adaptive battery protection (20% / 10% / 5%), internet-independent cellular SMS fallback, trusted contact alerts, and safe arrival check-ins.
             </p>
-            <ul class="module-list" style="color:#FCE7F3;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:0.4rem 1.25rem;">
+            <ul class="module-list">
               <li>GPS journey monitoring &amp; deviation checks</li>
               <li>Verified risk-zone map &amp; safety reports</li>
               <li>Battery-aware last-location preservation</li>
               <li>Offline SMS payload &amp; retry queue</li>
             </ul>
-            <div class="module-card-footer" style="border-top-color:rgba(255,255,255,0.18);">
-              <span style="font-size:0.75rem;color:#F9A8D4;font-weight:700;">Live · Integrated with Admin Dashboard</span>
+            <div class="module-card-footer">
+              <span class="module-status module-status-pink">Active · Admin Synced</span>
               <a href="pages/women-safety.html" class="btn btn-white btn-sm">
-                Open Women Safety Hub &rarr;
+                Open Safety Hub &rarr;
               </a>
             </div>
           </article>
